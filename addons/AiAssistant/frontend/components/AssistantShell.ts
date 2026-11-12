@@ -25,6 +25,10 @@ import {
   setAssistantDeepThinkEnabled,
 } from '../core/AssistantDeepThink';
 import {
+  isAssistantAgentModeSelected,
+  setAssistantAgentModeSelected,
+} from '../core/AssistantAgentMode';
+import {
   ASSISTANT_SET_DISMISSED_EVENT,
   dispatchAssistantDismissedChange,
   isAssistantDismissedDetail,
@@ -108,6 +112,9 @@ export class AssistantShell {
   private pageTitle = '';
   private codeLanguage = 'cpp';
   private deepThinkEnabled = false;
+  private agentAvailable = false;
+  private agentMode = false;
+  private agentBtn!: HTMLButtonElement;
   private activeReference: AssistantQuote | null = null;
   private hasPendingSelection = false;
   private lastMessages: AssistantMessage[] = [];
@@ -207,6 +214,9 @@ export class AssistantShell {
                   <i class="fas fa-brain" aria-hidden="true"></i>
                   <span class="cf-assistant-deepthink-label">深度思考</span>
                 </button>
+                <button type="button" class="cf-assistant-agent-mode" hidden aria-pressed="false" title="切换为 AI Agent：按需查阅代码和提交，不会自动改代码">
+                  <span>Agent</span>
+                </button>
               </div>
             </footer>
           </div>
@@ -258,6 +268,7 @@ export class AssistantShell {
     this.hintLinkEl = this.root.querySelector('.cf-assistant-hint-link') as HTMLButtonElement;
     this.hintPrefixEl = this.root.querySelector('.cf-assistant-hint-prefix') as HTMLElement;
     this.deepthinkBtn = this.root.querySelector('.cf-assistant-deepthink') as HTMLButtonElement;
+    this.agentBtn = this.root.querySelector('.cf-assistant-agent-mode') as HTMLButtonElement;
     this.headerCodeLangEl = this.root.querySelector('.cf-assistant-code-lang--header') as HTMLElement;
     this.addSelectionBtn = this.root.querySelector('.cf-assistant-add-selection') as HTMLButtonElement;
     this.codingHelperBtn = this.root.querySelector('.cf-assistant-coding-helper') as HTMLButtonElement;
@@ -387,6 +398,7 @@ export class AssistantShell {
     });
     this.composer.addEventListener('input', () => this.syncComposerHeight());
     this.deepthinkBtn.addEventListener('click', () => this.toggleDeepThink());
+    this.agentBtn.addEventListener('click', () => this.toggleAgentMode());
     this.addSelectionBtn.addEventListener('click', () => {
       this.callbacks.onAddSelectionClick?.();
     });
@@ -411,6 +423,48 @@ export class AssistantShell {
 
   isDeepThinkEnabled() {
     return this.deepThinkEnabled;
+  }
+
+  isAgentMode() {
+    return this.agentAvailable && this.agentMode;
+  }
+
+  setAgentAvailable(available: boolean) {
+    this.agentAvailable = available;
+    this.agentBtn.hidden = !available;
+    this.agentMode = available && isAssistantAgentModeSelected();
+    this.syncAgentChrome();
+  }
+
+  private headerLabel() {
+    return this.isAgentMode() ? 'AI Agent' : (this.config.title || 'AI 助教');
+  }
+
+  private syncAgentChrome() {
+    const on = this.isAgentMode();
+    this.agentBtn.classList.toggle('cf-assistant-agent-mode--active', on);
+    this.agentBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.agentBtn.title = on
+      ? '正在使用 AI Agent，点击回到对话助教'
+      : '切换为 AI Agent：按需查阅代码和提交，不会自动改代码';
+    if (!this.historyOpen) this.panelTitleEl.textContent = this.headerLabel();
+    const launcherLabel = this.launcher.querySelector('.cf-assistant-launcher-label');
+    if (launcherLabel) launcherLabel.textContent = this.headerLabel();
+    this.launcher.setAttribute('aria-label', this.headerLabel());
+    this.launcher.setAttribute('title', this.headerLabel());
+    if (!this.accessNotice) {
+      this.emptyTextEl.textContent = on
+        ? '我会在需要时查看你的代码、最近运行和本人提交，再回答。不会自动修改代码或提交。'
+        : (this.config.description || this.emptyTextEl.textContent);
+      this.emptyTitleEl.textContent = on ? 'AI Agent' : (this.config.title || '有什么可以帮你？');
+    }
+  }
+
+  private toggleAgentMode() {
+    if (!this.agentAvailable) return;
+    this.agentMode = !this.agentMode;
+    setAssistantAgentModeSelected(this.agentMode);
+    this.syncAgentChrome();
   }
 
   private syncDeepThinkToggle() {
@@ -765,7 +819,7 @@ export class AssistantShell {
     this.historyOpen = false;
     this.panel.classList.remove('cf-assistant-panel--history');
     this.historyBtn.classList.remove('cf-assistant-icon-btn--active');
-    this.panelTitleEl.textContent = this.config.title || 'AI 助教';
+    this.panelTitleEl.textContent = this.headerLabel();
   }
 
   setPageTitle(title: string) {
@@ -779,7 +833,8 @@ export class AssistantShell {
   setAccessNotice(notice?: string | null) {
     this.accessNotice = notice?.trim() || null;
     this.root.classList.toggle('cf-assistant-root--access-blocked', Boolean(this.accessNotice));
-    this.emptyTextEl.textContent = this.accessNotice || this.config.description || this.emptyTextEl.textContent;
+    if (this.accessNotice) this.emptyTextEl.textContent = this.accessNotice;
+    else this.syncAgentChrome();
     const blocked = Boolean(this.accessNotice);
     this.composer.disabled = blocked || this.busy;
     this.sendBtn.disabled = blocked && !this.busy;

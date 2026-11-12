@@ -236,9 +236,15 @@ export async function buildAcmAssistantContext(input: {
    * 追问轮次应传 false：仅刷新 IDE 代码、自测、运行摘要等动态段，降低 token 压力。
    */
   includeStaticProblemContext?: boolean;
+  /**
+   * 默认 true，供聊天助教注入代码状态、自测、运行和提交。
+   * Agent 传 false：题面仍在，动态材料改由工具按需读取。
+   */
+  includeDynamicMaterials?: boolean;
 }): Promise<BuiltAcmAssistantContext> {
   const snapshot = input.snapshot || {};
   const includeStatic = input.includeStaticProblemContext !== false;
+  const includeDynamic = input.includeDynamicMaterials !== false;
   const { permissions, policy, psid, bankType, pdoc } = await resolveAcmAssistantAccess({
     domainId: input.domainId,
     viewerUid: input.viewerUid,
@@ -345,35 +351,44 @@ export async function buildAcmAssistantContext(input: {
     ? snapshot.ide?.customTestInput
     : undefined;
 
-  if (codeLanguage) parts.push('', '## 当前 IDE 语言', codeLanguage);
-  parts.push('', '## 当前 IDE 代码状态');
-  if (ideCodeStatus === 'present') {
-    parts.push('- 状态：已读取，有内容（完整代码见下方消息，不在此重复）');
-  } else if (ideCodeStatus === 'empty') {
-    parts.push('- 状态：已读取，编辑器当前为空（无任何代码）');
-    parts.push('- 约束：不得使用历史对话中的旧代码进行分析或引用');
+  if (includeDynamic) {
+    if (codeLanguage) parts.push('', '## 当前 IDE 语言', codeLanguage);
+    parts.push('', '## 当前 IDE 代码状态');
+    if (ideCodeStatus === 'present') {
+      parts.push('- 状态：已读取，有内容（完整代码见下方消息，不在此重复）');
+    } else if (ideCodeStatus === 'empty') {
+      parts.push('- 状态：已读取，编辑器当前为空（无任何代码）');
+      parts.push('- 约束：不得使用历史对话中的旧代码进行分析或引用');
+    } else {
+      parts.push('- 状态：未能读取编辑器（无权限或 IDE 未就绪）');
+      parts.push('- 约束：不得臆造用户代码，也不得把历史代码当成当前 IDE 代码');
+    }
+    if (customTestInput) {
+      parts.push('', '## 当前自测输入', '```', truncate(customTestInput, 4000), '```');
+    }
+
+    await appendRuntimeSection(parts, {
+      domainId: input.domainId,
+      viewerUid: input.viewerUid,
+      pdoc,
+      snapshot,
+      permissions,
+    });
+
+    await appendSubmissionHistorySection(parts, {
+      domainId: input.domainId,
+      viewerUid: input.viewerUid,
+      pdoc,
+      permissions,
+    });
   } else {
-    parts.push('- 状态：未能读取编辑器（无权限或 IDE 未就绪）');
-    parts.push('- 约束：不得臆造用户代码，也不得把历史代码当成当前 IDE 代码');
+    parts.push(
+      '',
+      '## 动态材料',
+      '代码、自测输入、最近运行和提交记录不在本题面中。需要时调用工具读取。',
+      '不得臆造代码、评测状态、编译输出或用例结果。',
+    );
   }
-  if (customTestInput) {
-    parts.push('', '## 当前自测输入', '```', truncate(customTestInput, 4000), '```');
-  }
-
-  await appendRuntimeSection(parts, {
-    domainId: input.domainId,
-    viewerUid: input.viewerUid,
-    pdoc,
-    snapshot,
-    permissions,
-  });
-
-  await appendSubmissionHistorySection(parts, {
-    domainId: input.domainId,
-    viewerUid: input.viewerUid,
-    pdoc,
-    permissions,
-  });
 
   parts.push('', '## 权限摘要（服务端校验，不可绕过）');
   parts.push(`- 可读题面：${permissions.resource.canReadStatement ? '是' : '否'}`);

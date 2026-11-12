@@ -538,6 +538,150 @@ async function chatStream(
   return { content: fullText, raw: { fullText, usage: lastUsage }, usage: lastUsage };
 }
 
+export type ToolFunctionSpec = {
+  type: 'function';
+  function: {
+    name: string;
+    description: string;
+    parameters: Record<string, unknown>;
+  };
+};
+
+export type ToolRoundMessage =
+  | { role: 'system' | 'user'; content: string }
+  | {
+    role: 'assistant';
+    content: string;
+    tool_calls?: Array<{
+      id: string;
+      type: 'function';
+      function: { name: string; arguments: string };
+    }>;
+  }
+  | { role: 'tool'; tool_call_id: string; content: string };
+
+export type ToolRoundRequest = {
+  model?: string;
+  provider?: ChatRequest['provider'];
+  messages: ToolRoundMessage[];
+  tools?: ToolFunctionSpec[];
+  temperature?: number;
+  max_tokens?: number;
+  apiKey?: string;
+  apiUrl?: string;
+  abortSignal?: AbortSignal;
+};
+
+export type ToolRoundResponse = {
+  content: string;
+  toolCalls: Array<{ id: string; name: string; arguments: string }>;
+};
+
+function normalizeToolArguments(value: unknown): string {
+  if (typeof value === 'string') return value || '{}';
+  if (value && typeof value === 'object') {
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return '{}';
+    }
+  }
+  return '{}';
+}
+
+/**
+ * 非流式函数调用。只给 Agent 循环用；现有 chat / chatStream 不传 tools。
+ */
+export async function chatWithTools(req: ToolRoundRequest): Promise<ToolRoundResponse> {
+  for (const message of req.messages || []) {
+    if (message.role !== 'user') continue;
+    const hit = scanUnsafeText(message.content);
+    if (hit) throw new ContentModerationError('input', hit);
+  }
+  const apiKey = requireApiKey({ messages: [], apiKey: req.apiKey });
+  const provider = resolveProvider({
+    provider: req.provider,
+    model: req.model,
+    messages: [],
+  });
+  const apiUrl = resolveProviderApiUrl(provider, { messages: [], apiUrl: req.apiUrl });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const onExternalAbort = () => {
+    try { controller.abort(); } catch { /* ignore */ }
+  };
+  if (req.abortSignal) {
+    if (req.abortSignal.aborted) onExternalAbort();
+    else req.abortSignal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+
+  const body: Record<string, unknown> = {
+    model: req.model ?? DEFAULT_MODEL,
+    messages: req.messages.map((message) => {
+      if (message.role === 'tool') {
+        return {
+          role: 'tool',
+          tool_call_id: message.tool_call_id,
+          content: message.content,
+        };
+      }
+      if (message.role === 'assistant' && message.tool_calls?.length) {
+        return {
+          role: 'assistant',
+          content: message.content || null,
+          tool_calls: message.tool_calls,
+        };
+      }
+      return { role: message.role, content: message.content };
+    }),
+    temperature: req.temperature ?? 0.2,
+    max_tokens: req.max_tokens ?? 1024,
+  };
+  if (req.tools?.length) body.tools = req.tools;
+
+  let res: Response;
+  try {
+    res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (req.abortSignal?.aborted) {
+      const err = new Error('CLIENT_ABORTED') as Error & { code?: string; name?: string };
+      err.code = 'CLIENT_ABORTED';
+      err.name = 'AbortError';
+      throw err;
+    }
+    throwProviderNetworkError(provider, error);
+  } finally {
+    clearTimeout(timer);
+    req.abortSignal?.removeEventListener?.('abort', onExternalAbort);
+  }
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throwProviderApiError(provider, res.status, res.statusText, text);
+  }
+
+  const data = await res.json();
+  const message = data?.choices?.[0]?.message || {};
+  const content = String(message.content || message.reasoning_content || '');
+  if (content) assertOutputSafe(content);
+  const rawCalls = Array.isArray(message.tool_calls) ? message.tool_calls : [];
+  const toolCalls = rawCalls.map((call: any, index: number) => ({
+    id: String(call?.id || `call_${index}`),
+    name: String(call?.function?.name || call?.name || ''),
+    arguments: normalizeToolArguments(call?.function?.arguments ?? call?.arguments),
+  })).filter((call: { name: string }) => Boolean(call.name));
+
+  return { content, toolCalls };
+}
+
 export const deepseekModel = { chat, chatStream };
 
 // 挂载到全局对象（可选）

@@ -5,6 +5,7 @@ import {
 } from './backend/AssistantHistoryHandler';
 import { AssistantConversationService } from './backend/AssistantConversationService';
 import { AssistantStreamHandler } from './backend/AssistantStreamHandler';
+import { AgentStreamHandler } from './backend/AgentStreamHandler';
 import { AcmAssistantCapabilityHandler } from './backend/AcmAssistantCapabilityHandler';
 import { AiAssistantAdminHandler } from './handler/assistantAdmin';
 import { bindAssistantOnProblemIde } from './hooks/problemIde';
@@ -12,6 +13,7 @@ import { bindAssistantOnProblemIde } from './hooks/problemIde';
 export async function apply(ctx: Context) {
     await AssistantConversationService.ensureIndexes();
     ctx.Route('fish_ai_assistant_stream', '/ai-assistant/stream', AssistantStreamHandler);
+    ctx.Route('fish_ai_assistant_agent_stream', '/ai-assistant/agent/stream', AgentStreamHandler);
     ctx.Route(
         'fish_ai_assistant_acm_capability',
         '/ai-assistant/acm/capability',

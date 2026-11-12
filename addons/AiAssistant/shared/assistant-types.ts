@@ -109,6 +109,7 @@ export type AssistantSseErrorEvent = {
 export type AssistantSseEvent = AssistantSseHtmlEvent | AssistantSseDoneEvent | AssistantSseErrorEvent;
 
 export const ASSISTANT_STREAM_URL = '/ai-assistant/stream';
+export const ASSISTANT_AGENT_STREAM_URL = '/ai-assistant/agent/stream';
 
 export {
   UNRELATED_QUESTION_REPLY,

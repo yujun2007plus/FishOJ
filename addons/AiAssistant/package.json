@@ -4,7 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "test": "ts-node --transpile-only backend/AssistantLocalRelevanceGuard.test.ts && ts-node --transpile-only backend/assistant-text-utils.test.ts && ts-node --transpile-only backend/AssistantOutputFormatPolicy.test.ts && ts-node --transpile-only shared/assistant-history.test.ts && ts-node --transpile-only shared/assistant-code-language.test.ts && ts-node --transpile-only backend/assistant-stream-content.test.ts && ts-node --transpile-only frontend/registry/assistant-route-matcher.test.ts && ts-node --transpile-only backend/AcmAssistantPromptBuilder.test.ts"
+    "test": "ts-node --transpile-only backend/AssistantLocalRelevanceGuard.test.ts && ts-node --transpile-only backend/assistant-text-utils.test.ts && ts-node --transpile-only backend/AssistantOutputFormatPolicy.test.ts && ts-node --transpile-only shared/assistant-history.test.ts && ts-node --transpile-only shared/assistant-code-language.test.ts && ts-node --transpile-only backend/assistant-stream-content.test.ts && ts-node --transpile-only frontend/registry/assistant-route-matcher.test.ts && ts-node --transpile-only backend/AcmAssistantPromptBuilder.test.ts && ts-node --transpile-only backend/agent/agentLoop.test.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

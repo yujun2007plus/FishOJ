@@ -14,7 +14,13 @@ export type {
     PlatformLlmConfig,
     StreamCallback,
     StreamChunkMeta,
+    ToolFunctionSpec,
+    ToolRoundMessage,
+    ToolRoundRequest,
+    ToolRoundResponse,
 } from './aiChatClient';
+
+export { chatWithTools } from './aiChatClient';
 
 import { deepseekModel } from './aiChatClient';
 import type { ChatRequest, ChatResponse, StreamCallback } from './aiChatClient';

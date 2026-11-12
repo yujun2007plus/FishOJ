@@ -15,6 +15,8 @@ import {
   fetchAssistantHistoryList,
 } from './AssistantHistoryClient';
 import { runAssistantStream } from './AssistantTransport';
+import { isAgentAssistantEnabled } from './AssistantAgentMode';
+import { ASSISTANT_AGENT_STREAM_URL } from '../../shared/assistant-types';
 import { requestAssistantLogin } from './requestAssistantLogin';
 import type { AIAssistantConfig } from '../../shared/assistant-config.types';
 import { getAssistantSessionKey } from '../../shared/assistant-storage';
@@ -114,6 +116,7 @@ export class AssistantController {
       this.config,
     );
     this.shell.setPageTitle(ctx.title);
+    this.shell.setAgentAvailable(isAgentAssistantEnabled());
     this.syncLanguageOptionsFromAdapter();
 
     this.initSelection();
@@ -334,6 +337,14 @@ export class AssistantController {
     const signal = this.abortController.signal;
     const history = this.store.getHistoryForRequest();
     const includeStaticProblemContext = this.needFullStaticContext || history.length === 0;
+    const useAgent = this.shell.isAgentMode();
+    const toolLines: string[] = [];
+    let answerHtml = '';
+    const paint = () => {
+      if (!isCurrent() || this.streamingMsgId !== assistantMsg.id) return;
+      const steps = renderAgentSteps(toolLines);
+      this.shell?.updateStreamingHtml(assistantMsg.id, steps + answerHtml);
+    };
     let result: Awaited<ReturnType<typeof runAssistantStream>>;
     const streamPromise = runAssistantStream({
       question,
@@ -345,9 +356,25 @@ export class AssistantController {
       history,
       conversationId: this.store.getConversationId() || undefined,
       signal,
+      url: useAgent ? ASSISTANT_AGENT_STREAM_URL : undefined,
+      onTool: useAgent
+        ? (event) => {
+          const label = agentToolLabel(event.name);
+          if (event.phase === 'done') {
+            const pending = `正在查阅${label}…`;
+            const idx = toolLines.lastIndexOf(pending);
+            const done = event.summary ? `已查阅${label}：${event.summary}` : `已查阅${label}`;
+            if (idx >= 0) toolLines[idx] = done;
+            else toolLines.push(done);
+          } else {
+            toolLines.push(`正在查阅${label}…`);
+          }
+          paint();
+        }
+        : undefined,
       onHtml: (html) => {
-        if (!isCurrent() || this.streamingMsgId !== assistantMsg.id) return;
-        this.shell?.updateStreamingHtml(assistantMsg.id, html);
+        answerHtml = html;
+        paint();
       },
       onStreamControl: (ctrl) => {
         this.streamCancel = ctrl ? () => ctrl.cancel() : null;
@@ -413,15 +440,16 @@ export class AssistantController {
     } else if (result.error) {
       const isQuota = result.code === 'QUOTA_EXCEEDED';
       const quotaPath = result.quotaCenterPath || result.aiQuota?.quotaCenterPath || '/ai-quota';
-      const errorHtml = isQuota
+      const errorHtml = (isQuota
         ? `<p style="color:#cf1322;">${escapeHtml(result.error)} <a href="${escapeHtml(quotaPath)}" target="_blank" rel="noopener noreferrer">前往额度中心</a></p>`
-        : `<p style="color:#cf1322;">${escapeHtml(result.error)}</p>`;
+        : `<p style="color:#cf1322;">${escapeHtml(result.error)}</p>`);
+      const withSteps = renderAgentSteps(toolLines) + errorHtml;
       this.store.updateAssistantMessage(finishedMsgId, {
-        contentHtml: errorHtml,
+        contentHtml: withSteps,
         isStreaming: false,
         finishReason: isQuota ? 'quota_exceeded' : 'failed',
       });
-      this.shell?.finalizeStreamingMessage(finishedMsgId, errorHtml);
+      this.shell?.finalizeStreamingMessage(finishedMsgId, withSteps);
       this.shell?.renderMessages(this.store.getMessages());
       if (isQuota) void this.refreshQuotaDisplay();
     } else {
@@ -496,6 +524,27 @@ export class AssistantController {
     this.floatingButton = null;
     this.selectionService = null;
     this.shell = null;
+  }
+}
+
+function renderAgentSteps(lines: string[]): string {
+  if (!lines.length) return '';
+  const items = lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+  return `<div class="cf-assistant-agent-steps"><ul>${items}</ul></div>`;
+}
+
+function agentToolLabel(name: string): string {
+  switch (name) {
+    case 'read_current_code':
+      return '当前代码';
+    case 'read_latest_run':
+      return '最近运行';
+    case 'list_my_submissions':
+      return '本人提交';
+    case 'read_submission':
+      return '某次提交';
+    default:
+      return name || '材料';
   }
 }
 

@@ -71,7 +71,10 @@ export async function runAssistantStream(input: {
   history?: AssistantHistoryMessage[];
   conversationId?: string;
   signal?: AbortSignal;
+  /** 默认走聊天助教；Agent 模式传入自己的地址 */
+  url?: string;
   onHtml?: (html: string) => void;
+  onTool?: (event: { phase: string; name: string; summary: string }) => void;
   /** 拿到 body reader 后回调；结束时传 null 清理 */
   onStreamControl?: (ctrl: AssistantStreamControl | null) => void;
 }): Promise<AssistantStreamResult> {
@@ -83,7 +86,7 @@ export async function runAssistantStream(input: {
       if (isAborted()) {
         return abortedResult();
       }
-      res = await fetch(ASSISTANT_STREAM_URL, {
+      res = await fetch(input.url || ASSISTANT_STREAM_URL, {
         method: 'POST',
         credentials: 'same-origin',
         headers: {
@@ -213,6 +216,12 @@ export async function runAssistantStream(input: {
             const ev = JSON.parse(line.slice(5).trim()) as Record<string, unknown>;
             if (ev.type === 'html' && typeof ev.html === 'string') {
               queueStreamHtml(ev.html);
+            } else if (ev.type === 'tool') {
+              input.onTool?.({
+                phase: String(ev.phase || ''),
+                name: String(ev.name || ''),
+                summary: String(ev.summary || ''),
+              });
             } else if (ev.type === 'done') {
               donePayload = ev as AssistantSseDoneEvent;
             } else if (ev.type === 'error') {

@@ -16,6 +16,10 @@
         <input type="checkbox" name="enabled" value="1"{% if stored.enabled %} checked{% endif %}>
         全站启用 AI 助教（未登录用户仍不可见）
       </label>
+      <label>
+        <input type="checkbox" name="agent_enabled" value="1"{% if stored.agentEnabled %} checked{% endif %}>
+        额外启用 AI Agent 助教（默认关闭；开启后，做题页浮层里可切换。原有聊天助教保持不变）
+      </label>
       <label>大模型 API Key（DeepSeek）
         <input type="password" name="api_key" autocomplete="off" spellcheck="false"
                placeholder="{% if apiKeyMasked %}已保存 {{ apiKeyMasked }}，留空不修改请原样提交{% else %}留空则使用环境变量 DEEPSEEK_API_KEY{% endif %}">

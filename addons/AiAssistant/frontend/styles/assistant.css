@@ -1267,6 +1267,50 @@
   background: rgba(47, 107, 255, 0.14);
 }
 
+.cf-assistant-agent-mode {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--assistant-text-tertiary);
+  font-size: var(--assistant-font-xs);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cf-assistant-agent-mode[hidden] {
+  display: none;
+}
+
+.cf-assistant-agent-mode:hover {
+  color: var(--assistant-text-secondary);
+  border-color: var(--assistant-border-soft);
+  background: var(--assistant-surface-muted);
+}
+
+.cf-assistant-agent-mode--active {
+  color: var(--assistant-accent);
+  border-color: rgba(47, 107, 255, 0.35);
+  background: rgba(47, 107, 255, 0.1);
+}
+
+.cf-assistant-agent-steps {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--assistant-border-soft);
+  border-radius: 8px;
+  background: var(--assistant-surface-muted);
+  color: var(--assistant-text-secondary);
+  font-size: var(--assistant-font-xs);
+}
+
+.cf-assistant-agent-steps ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
 .cf-assistant-deepthink i {
   font-size: 13px;
 }

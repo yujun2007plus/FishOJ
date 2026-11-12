@@ -44,10 +44,12 @@ export class AiAssistantAdminHandler extends Handler {
         this.checkPriv(PRIV.PRIV_EDIT_SYSTEM);
         const a = this.args as Record<string, unknown>;
         const enabled = a.enabled === '1' || a.enabled === true || a.enabled === 'on';
+        const agentEnabled = a.agent_enabled === '1' || a.agent_enabled === true || a.agent_enabled === 'on';
         // 密码框留空表示不改已保存密钥（表单总会提交该字段）
         const rawApiKey = typeof a.api_key === 'string' ? a.api_key.trim() : '';
         await saveAssistantSettings({
             enabled,
+            agentEnabled,
             ...(rawApiKey ? { apiKey: rawApiKey } : {}),
         });
         this.back();

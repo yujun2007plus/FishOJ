@@ -1,5 +1,5 @@
 import { Context } from 'hydrooj';
-import { isAssistantEnabledFromSettings } from '../lib/assistantSettings';
+import { isAgentEnabledFromSettings, isAssistantEnabledFromSettings } from '../lib/assistantSettings';
 
 async function readProblemAssistFlags(ctx: Context, domainId: string, pid: string) {
     try {
@@ -33,7 +33,9 @@ export function bindAssistantOnProblemIde(ctx: Context) {
             const enabled = perProblem;
             body.aiAssistant = {
                 enabled,
+                agentEnabled: enabled && isAgentEnabledFromSettings(),
                 streamUrl: '/ai-assistant/stream',
+                agentStreamUrl: '/ai-assistant/agent/stream',
                 historyUrl: '/ai-assistant/history',
                 scene: 'acm-problem',
             };
