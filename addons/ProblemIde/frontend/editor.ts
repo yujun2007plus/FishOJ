@@ -1,6 +1,6 @@
 import { FS_KEY, THEME_KEY } from './constants';
 import { mapMonacoLang } from './monaco';
-import { resolveUserCodeTemplateString } from './codeTemplate';
+import { resolveInitialCode } from './codeTemplate';
 
 declare const UiContext: {
     codeTemplate?: Record<string, string> | string;
@@ -23,10 +23,7 @@ export function setupMonacoEditor(opts: {
         monaco, monacoEl, langEl, fontInput, themeSelect, settingsBtn, settingsPanel,
         resetBtn, defaultLang, codeKey, langKey,
     } = opts;
-    const templateFor = (lang: string) => {
-        if (!UiContext.codeTemplate) return '';
-        return resolveUserCodeTemplateString(lang, UiContext.codeTemplate) || '';
-    };
+    const templateFor = (lang: string) => resolveInitialCode(lang, UiContext.codeTemplate);
     const savedCode = localStorage.getItem(codeKey(defaultLang));
     const initialCode = savedCode ?? templateFor(defaultLang);
     const fontSize = Math.min(28, Math.max(10, parseInt(localStorage.getItem(FS_KEY) || '14', 10) || 14));

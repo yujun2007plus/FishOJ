@@ -15,7 +15,7 @@ import { setupIdeDrawer } from './drawer';
 import { applyProblemModeTags, setupMonacoEditor } from './editor';
 import { initExpMode } from './expMode';
 import { setupJudgeSession } from './judge/session';
-import { resolveUserCodeTemplateString } from './codeTemplate';
+import { resolveInitialCode } from './codeTemplate';
 import { installProblemIdeHost } from './learningHost';
 import { loadMonacoEditor } from './monaco';
 import { setupIdePsetDrawer } from './psetDrawer';
@@ -154,11 +154,16 @@ addPage(new NamedPage(['problem_ide'], async () => {
     let monaco: typeof import('monaco-editor');
     try {
         monaco = await monacoPromise;
-    } catch {
+    } catch (err) {
+        // 保留具体失败原因，便于区分“网络拿不到 Monaco”和“Monaco 本身报错”
+        console.error('[ProblemIde] Monaco 加载失败:', err);
         const pending = document.getElementById('problemIdeRightPending');
         if (pending) {
             const text = pending.querySelector('.problem-ide-right__pending-text');
-            if (text) text.textContent = '编辑器加载失败，请刷新页面重试';
+            if (text) {
+                const reason = err instanceof Error ? err.message : String(err);
+                text.textContent = `编辑器加载失败，请刷新页面重试（${reason}）`;
+            }
         }
         return;
     }
@@ -172,10 +177,7 @@ addPage(new NamedPage(['problem_ide'], async () => {
         editor,
         langEl,
         getCases: () => cases,
-        templateFor: (lang) => {
-            if (!UiContext.codeTemplate) return '';
-            return resolveUserCodeTemplateString(lang, UiContext.codeTemplate) || '';
-        },
+        templateFor: (lang) => resolveInitialCode(lang, UiContext.codeTemplate),
         persistCode: (lang, code) => localStorage.setItem(codeKey(lang), code),
     });
     revealIde();

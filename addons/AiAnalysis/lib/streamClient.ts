@@ -183,9 +183,12 @@ function ensureMonacoForSubmitCode(): Promise<any | null> {
 
     submitCodeMonacoPromise = (async () => {
         const bases = [
+            // 与 ProblemIde 的 MONACO_VS_SOURCES 保持一致：自托管 → 国内镜像 → 境外兜底
             '/monaco/vs',
+            'https://registry.npmmirror.com/monaco-editor/0.54.0/files/min/vs',
             'https://cdn.jsdelivr.net/npm/monaco-editor@0.54.0/min/vs',
             'https://unpkg.com/monaco-editor@0.54.0/min/vs',
+            'https://cdn.bootcdn.net/ajax/libs/monaco-editor/0.53.0/min/vs',
         ];
         for (const base of bases) {
             try {

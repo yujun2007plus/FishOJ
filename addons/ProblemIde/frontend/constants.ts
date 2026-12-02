@@ -31,7 +31,11 @@ export const LABEL: Record<string, string> = {
 };
 
 export const MONACO_VS_SOURCES = [
+    // 1) 自托管：期望由部署脚本把 monaco-editor/min/vs 放到 static/monaco/vs
     '/monaco/vs',
+    // 2) 国内 npm 镜像（npmmirror 同时提供 npm 包内文件直出），大陆可达性最好
+    'https://registry.npmmirror.com/monaco-editor/0.54.0/files/min/vs',
+    // 3) 以下为境外兜底，仅在前面全部失败时才会用到
     'https://cdn.jsdelivr.net/npm/monaco-editor@0.54.0/min/vs',
     'https://unpkg.com/monaco-editor@0.54.0/min/vs',
     'https://cdn.bootcdn.net/ajax/libs/monaco-editor/0.53.0/min/vs',
