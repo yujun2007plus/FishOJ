@@ -1,0 +1,55 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+<div class="apple-auth">
+  <div class="apple-auth__card" role="region" aria-label="{{ _('Sign Up') }}">
+    <div class="apple-auth__header">
+      <div class="apple-auth__emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.14"/>
+          <path fill="currentColor" d="M8.6 18c0-3.6 4.3-6.8 9-6.8 2.1 0 3.9.65 5.35 1.7l4.05-2.05v5.85c.65.65 1.05 1.4 1.05 2.25s-.4 1.6-1.05 2.25v5.85l-4.05-2.05c-1.45 1.05-3.25 1.7-5.35 1.7-4.7 0-9-3.2-9-6.8zm5.7-1.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/>
+        </svg>
+      </div>
+      <h1 class="apple-auth__title">创建你的 FishOJ 账号</h1>
+      <p class="apple-auth__subtitle">只需一个账号，即可使用 FishOJ 题库、评测与 AI 助教</p>
+    </div>
+
+    <form method="POST" captcha class="apple-auth__form">
+      <div class="apple-auth__field">
+        <input
+          id="appleRegisterMail"
+          class="apple-auth__input"
+          name="mail"
+          type="text"
+          inputmode="email"
+          placeholder=" "
+          autofocus
+          required
+          autocomplete="email"
+        >
+        <label class="apple-auth__label" for="appleRegisterMail">{{ _('Email') }}</label>
+      </div>
+
+      {% if captcha %}
+      <div class="apple-auth__captcha">
+        {{ captcha|safe }}
+      </div>
+      {% endif %}
+
+      <button id="submit" type="submit" class="apple-auth__submit">
+        <span>{{ _('Send Verification Email') }}</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 10h11"/>
+          <path d="M11 5.5 15.5 10 11 14.5"/>
+        </svg>
+      </button>
+
+      <div class="apple-auth__links">
+        <div class="apple-auth__signup-row">
+          <span>已有 FishOJ 账号？</span>
+          <a href="{{ url('user_login') }}" class="apple-auth__link">立即登录 ↗</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
