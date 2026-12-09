@@ -43,7 +43,9 @@ export function initAppleLogin(): void {
     const btn = (ev.target as Element | null)?.closest?.('[data-apple-pw-toggle]') as HTMLButtonElement | null;
     if (!btn) return;
     const field = btn.closest('.apple-auth__field');
-    const input = field?.querySelector<HTMLInputElement>('input[name="password"]');
+    const input = field?.querySelector<HTMLInputElement>(
+      'input[data-apple-pw-input], input[name="password"], input[name="verifyPassword"]',
+    );
     if (!input) return;
 
     const nextVisible = input.type === 'password';

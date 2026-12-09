@@ -1,7 +1,7 @@
 /* ============================================================
-   FishOJ · Apple 官网风格登录页 & 登录弹窗 (login_apple.css)
+   FishOJ · Apple 官网风格登录 / 注册页 & 登录弹窗 (login_apple.css)
    作用范围：
-     1. 独立登录页 html.page--user_login / .apple-auth
+     1. 独立登录/注册页 html.page--user_login / .page--user_register / .page--user_register_with_code
      2. 站内登录弹窗 .dialog--signin.apple-signin-dialog
    设计语言：Apple ID (account.apple.com) 极简光感卡片 + 浮动标签 + 系统蓝 #0071e3
    ============================================================ */
@@ -51,11 +51,19 @@
   --apple-secondary-hover: #3a3a3c;
 }
 
-/* —— 独立登录页：覆盖 Hydro layout/immersive 默认深色渐变背景 —— */
+/* —— 独立登录/注册页：覆盖 Hydro layout/immersive 默认深色渐变背景 —— */
 html.page--user_login,
 html.page--user_login body,
 .page--user_login #panel,
-.page--user_login .main {
+.page--user_login .main,
+html.page--user_register,
+html.page--user_register body,
+.page--user_register #panel,
+.page--user_register .main,
+html.page--user_register_with_code,
+html.page--user_register_with_code body,
+.page--user_register_with_code #panel,
+.page--user_register_with_code .main {
   background: #f5f5f7 !important;
   background-image: none !important;
 }
@@ -64,15 +72,33 @@ html.page--user_login body,
 .theme--dark.page--user_login body,
 .theme--dark.page--user_login #panel,
 .theme--dark.page--user_login .main,
+.theme--dark.page--user_register,
+.theme--dark.page--user_register body,
+.theme--dark.page--user_register #panel,
+.theme--dark.page--user_register .main,
+.theme--dark.page--user_register_with_code,
+.theme--dark.page--user_register_with_code body,
+.theme--dark.page--user_register_with_code #panel,
+.theme--dark.page--user_register_with_code .main,
 [data-mantine-color-scheme="dark"].page--user_login,
 [data-mantine-color-scheme="dark"].page--user_login body,
 [data-mantine-color-scheme="dark"].page--user_login #panel,
-[data-mantine-color-scheme="dark"].page--user_login .main {
+[data-mantine-color-scheme="dark"].page--user_login .main,
+[data-mantine-color-scheme="dark"].page--user_register,
+[data-mantine-color-scheme="dark"].page--user_register body,
+[data-mantine-color-scheme="dark"].page--user_register #panel,
+[data-mantine-color-scheme="dark"].page--user_register .main,
+[data-mantine-color-scheme="dark"].page--user_register_with_code,
+[data-mantine-color-scheme="dark"].page--user_register_with_code body,
+[data-mantine-color-scheme="dark"].page--user_register_with_code #panel,
+[data-mantine-color-scheme="dark"].page--user_register_with_code .main {
   background: #000000 !important;
   background-image: none !important;
 }
 
-.page--user_login .main {
+.page--user_login .main,
+.page--user_register .main,
+.page--user_register_with_code .main {
   min-height: calc(100vh - 50px);
   display: flex;
   flex-direction: column;
@@ -80,14 +106,20 @@ html.page--user_login body,
   padding: 24px 16px 40px !important;
 }
 
-.page--user_login .footer {
+.page--user_login .footer,
+.page--user_register .footer,
+.page--user_register_with_code .footer {
   background: transparent !important;
   border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
   color: #6e6e73 !important;
 }
 
 .theme--dark.page--user_login .footer,
-[data-mantine-color-scheme="dark"].page--user_login .footer {
+.theme--dark.page--user_register .footer,
+.theme--dark.page--user_register_with_code .footer,
+[data-mantine-color-scheme="dark"].page--user_login .footer,
+[data-mantine-color-scheme="dark"].page--user_register .footer,
+[data-mantine-color-scheme="dark"].page--user_register_with_code .footer {
   border-top-color: rgba(255, 255, 255, 0.1) !important;
   color: #a1a1a6 !important;
 }
@@ -200,6 +232,20 @@ html.page--user_login body,
 
 .apple-auth__input:hover {
   border-color: var(--apple-border-hover) !important;
+}
+
+.apple-auth__input:disabled,
+.apple-auth__input[readonly] {
+  background: var(--apple-secondary-bg) !important;
+  color: var(--apple-muted) !important;
+  border-color: var(--apple-card-border) !important;
+  cursor: default;
+}
+
+.apple-auth__captcha {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
 }
 
 /* 覆盖 pages_gilded.css 的全局金边 focus */
@@ -507,7 +553,9 @@ html.page--user_login body,
 
 /* —— 移动端适配 —— */
 @media (max-width: 640px) {
-  .page--user_login .main {
+  .page--user_login .main,
+  .page--user_register .main,
+  .page--user_register_with_code .main {
     padding: 16px 12px 28px !important;
   }
 
