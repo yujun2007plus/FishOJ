@@ -9,6 +9,9 @@ import './contest_gilded.css';
 import './homework_gilded.css';
 import './discussion_gilded.css';
 import './manage_gilded.css';
+import './login_apple.css';
+// Apple 风格登录页与登录弹窗交互增强（密码显隐/自动填充浮动标签）
+import { initAppleLogin } from './login_apple';
 // 讨论页状态增强（空状态三步引导/鎏金创建卡/节点磁贴/排序Tab）
 import { initDiscussionStatus } from './discussion_status';
 // 比赛列表页状态增强（三态徽标/倒计时/赛制分色/RATED火焰/人数热门）
@@ -78,4 +81,13 @@ if (typeof document !== 'undefined') {
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDiscussionStatus);
     else mountDiscussionStatus();
+}
+
+// Apple 风格登录页 / 登录弹窗交互增强
+if (typeof document !== 'undefined') {
+    const mountAppleLogin = () => {
+        try { initAppleLogin(); } catch { /* 登录增强异常不影响正常提交 */ }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAppleLogin);
+    else mountAppleLogin();
 }

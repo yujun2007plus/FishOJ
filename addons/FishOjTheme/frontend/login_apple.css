@@ -1,0 +1,523 @@
+/* ============================================================
+   FishOJ · Apple 官网风格登录页 & 登录弹窗 (login_apple.css)
+   作用范围：
+     1. 独立登录页 html.page--user_login / .apple-auth
+     2. 站内登录弹窗 .dialog--signin.apple-signin-dialog
+   设计语言：Apple ID (account.apple.com) 极简光感卡片 + 浮动标签 + 系统蓝 #0071e3
+   ============================================================ */
+
+.apple-auth,
+.apple-signin-dialog {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --apple-bg: #f5f5f7;
+  --apple-card: #ffffff;
+  --apple-text: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-subtle: #86868b;
+  --apple-border: #d2d2d7;
+  --apple-border-hover: #86868b;
+  --apple-divider: rgba(0, 0, 0, 0.08);
+  --apple-card-border: rgba(0, 0, 0, 0.06);
+  --apple-card-shadow: 0 20px 56px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.03);
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-link: #0066cc;
+  --apple-focus-ring: 0 0 0 4px rgba(0, 113, 227, 0.16);
+  --apple-secondary-bg: #f5f5f7;
+  --apple-secondary-hover: #ebebf0;
+  font-family: var(--apple-font);
+}
+
+.theme--dark .apple-auth,
+.theme--dark .apple-signin-dialog,
+[data-mantine-color-scheme="dark"] .apple-auth,
+[data-mantine-color-scheme="dark"] .apple-signin-dialog {
+  --apple-bg: #000000;
+  --apple-card: #1c1c1e;
+  --apple-text: #f5f5f7;
+  --apple-muted: #a1a1a6;
+  --apple-subtle: #86868b;
+  --apple-border: #3a3a3c;
+  --apple-border-hover: #636366;
+  --apple-divider: rgba(255, 255, 255, 0.12);
+  --apple-card-border: rgba(255, 255, 255, 0.12);
+  --apple-card-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --apple-blue: #0a84ff;
+  --apple-blue-hover: #2492ff;
+  --apple-blue-link: #2997ff;
+  --apple-focus-ring: 0 0 0 4px rgba(10, 132, 255, 0.24);
+  --apple-secondary-bg: #2c2c2e;
+  --apple-secondary-hover: #3a3a3c;
+}
+
+/* —— 独立登录页：覆盖 Hydro layout/immersive 默认深色渐变背景 —— */
+html.page--user_login,
+html.page--user_login body,
+.page--user_login #panel,
+.page--user_login .main {
+  background: #f5f5f7 !important;
+  background-image: none !important;
+}
+
+.theme--dark.page--user_login,
+.theme--dark.page--user_login body,
+.theme--dark.page--user_login #panel,
+.theme--dark.page--user_login .main,
+[data-mantine-color-scheme="dark"].page--user_login,
+[data-mantine-color-scheme="dark"].page--user_login body,
+[data-mantine-color-scheme="dark"].page--user_login #panel,
+[data-mantine-color-scheme="dark"].page--user_login .main {
+  background: #000000 !important;
+  background-image: none !important;
+}
+
+.page--user_login .main {
+  min-height: calc(100vh - 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 16px 40px !important;
+}
+
+.page--user_login .footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #6e6e73 !important;
+}
+
+.theme--dark.page--user_login .footer,
+[data-mantine-color-scheme="dark"].page--user_login .footer {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+  color: #a1a1a6 !important;
+}
+
+/* —— 居中容器与卡片 —— */
+.apple-auth {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.apple-auth__card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 40px 36px;
+  background: var(--apple-card);
+  color: var(--apple-text);
+  border: 1px solid var(--apple-card-border);
+  border-radius: 24px;
+  box-shadow: var(--apple-card-shadow);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.apple-auth__card--modal {
+  max-width: 420px;
+  padding: 40px 36px 32px;
+}
+
+/* —— 头部品牌与标题 —— */
+.apple-auth__header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.apple-auth__header--compact {
+  margin-bottom: 24px;
+}
+
+.apple-auth__emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--apple-text);
+  margin-bottom: 14px;
+}
+
+.apple-auth__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--apple-font) !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.022em !important;
+  color: var(--apple-text) !important;
+}
+
+.apple-auth__card--modal .apple-auth__title {
+  font-size: 25px !important;
+}
+
+.apple-auth__subtitle {
+  margin: 8px 0 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--apple-muted) !important;
+  letter-spacing: -0.005em;
+}
+
+/* —— Apple 浮动标签输入框 —— */
+.apple-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apple-auth__field {
+  position: relative;
+  width: 100%;
+}
+
+.apple-auth__input {
+  width: 100% !important;
+  height: 54px !important;
+  margin: 0 !important;
+  padding: 20px 16px 6px !important;
+  box-sizing: border-box !important;
+  background: var(--apple-card) !important;
+  color: var(--apple-text) !important;
+  font-family: var(--apple-font) !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  border: 1px solid var(--apple-border) !important;
+  border-radius: 12px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.apple-auth__field--password .apple-auth__input {
+  padding-right: 46px !important;
+}
+
+.apple-auth__input:hover {
+  border-color: var(--apple-border-hover) !important;
+}
+
+/* 覆盖 pages_gilded.css 的全局金边 focus */
+.apple-auth .apple-auth__input:focus,
+.apple-signin-dialog .apple-auth__input:focus {
+  border-color: var(--apple-blue) !important;
+  box-shadow: var(--apple-focus-ring) !important;
+}
+
+.apple-auth__label {
+  position: absolute !important;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: var(--apple-subtle) !important;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.16s ease;
+}
+
+.apple-auth__input:focus ~ .apple-auth__label,
+.apple-auth__input:not(:placeholder-shown) ~ .apple-auth__label,
+.apple-auth__input:-webkit-autofill ~ .apple-auth__label,
+.apple-auth__field.is-filled .apple-auth__label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 11.5px !important;
+  color: var(--apple-muted) !important;
+}
+
+.apple-auth__input:focus ~ .apple-auth__label {
+  color: var(--apple-blue) !important;
+}
+
+/* —— 密码显隐切换按钮 —— */
+.apple-auth__pw-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--apple-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.apple-auth__pw-toggle:hover {
+  color: var(--apple-text);
+  background: var(--apple-secondary-bg);
+}
+
+.apple-auth__pw-toggle .apple-auth__eye--hide {
+  display: none;
+}
+
+.apple-auth__pw-toggle[data-visible="true"] .apple-auth__eye--show {
+  display: none;
+}
+
+.apple-auth__pw-toggle[data-visible="true"] .apple-auth__eye--hide {
+  display: block;
+}
+
+/* —— 保持登录状态勾选框 —— */
+.apple-auth__options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.apple-auth__remember {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 0 !important;
+  padding: 4px 2px;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--apple-text) !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.apple-auth__checkbox {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+.apple-auth__checkbox-ui {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid var(--apple-border);
+  background: var(--apple-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple-auth__checkbox:focus-visible + .apple-auth__checkbox-ui {
+  border-color: var(--apple-blue);
+  box-shadow: var(--apple-focus-ring);
+}
+
+.apple-auth__checkbox:checked + .apple-auth__checkbox-ui {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+}
+
+.apple-auth__checkbox:checked + .apple-auth__checkbox-ui::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* —— 主按钮 —— */
+.apple-auth__submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--apple-blue);
+  color: #ffffff;
+  font-family: var(--apple-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease;
+}
+
+.apple-auth__submit:hover {
+  background: var(--apple-blue-hover);
+}
+
+.apple-auth__submit:active {
+  transform: scale(0.99);
+}
+
+.apple-auth__submit:focus-visible {
+  outline: none;
+  box-shadow: var(--apple-focus-ring);
+}
+
+/* —— OAuth 第三方登录 —— */
+.apple-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 2px;
+  color: var(--apple-subtle);
+  font-size: 12px;
+}
+
+.apple-auth__divider::before,
+.apple-auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--apple-divider);
+}
+
+.apple-auth__oauth-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apple-auth__oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--apple-secondary-bg);
+  border: 1px solid var(--apple-card-border);
+  color: var(--apple-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease;
+}
+
+.apple-auth__oauth-btn:hover {
+  background: var(--apple-secondary-hover);
+  color: var(--apple-text) !important;
+}
+
+/* —— 底部文字链接 —— */
+.apple-auth__links {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--apple-divider);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--apple-muted);
+}
+
+.apple-auth__signup-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.apple-auth .apple-auth__link,
+.apple-signin-dialog .apple-auth__link {
+  color: var(--apple-blue-link) !important;
+  text-decoration: none !important;
+  font-weight: 400;
+}
+
+.apple-auth .apple-auth__link:hover,
+.apple-signin-dialog .apple-auth__link:hover {
+  color: var(--apple-blue-hover) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* —— 站内登录弹窗覆盖 Hydro 默认 .dialog--signin —— */
+.dialog--signin.apple-signin-dialog {
+  background: rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  padding: 16px !important;
+}
+
+.dialog--signin.apple-signin-dialog .dialog__content.apple-signin-dialog__content {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  justify-content: center;
+}
+
+.apple-signin-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--apple-secondary-bg);
+  color: var(--apple-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-signin-dialog__close:hover {
+  background: var(--apple-secondary-hover);
+  color: var(--apple-text);
+}
+
+/* —— 移动端适配 —— */
+@media (max-width: 640px) {
+  .page--user_login .main {
+    padding: 16px 12px 28px !important;
+  }
+
+  .apple-auth__card,
+  .apple-auth__card--modal {
+    padding: 34px 22px 28px;
+    border-radius: 20px;
+  }
+
+  .apple-auth__title {
+    font-size: 24px !important;
+  }
+}

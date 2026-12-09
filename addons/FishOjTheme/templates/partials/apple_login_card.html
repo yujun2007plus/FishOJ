@@ -1,0 +1,122 @@
+{% macro render_apple_login_card(opts) %}
+{% set is_modal = opts.is_modal | default(false) %}
+{% set id_prefix = 'appleDialog' if is_modal else 'appleLogin' %}
+<div class="apple-auth__card{% if is_modal %} apple-auth__card--modal{% endif %}" role="region" aria-label="{{ _('Login') }}">
+  {% if is_modal %}
+  <button type="button" class="apple-signin-dialog__close" name="dialog--signin__close" aria-label="{{ _('CLOSE') }}">
+    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M5 5l10 10M15 5 5 15"/>
+    </svg>
+  </button>
+  {% endif %}
+
+  <div class="apple-auth__header{% if is_modal %} apple-auth__header--compact{% endif %}">
+    <div class="apple-auth__emblem" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="{{ 34 if is_modal else 40 }}" height="{{ 34 if is_modal else 40 }}" fill="none">
+        <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.14"/>
+        <path fill="currentColor" d="M8.6 18c0-3.6 4.3-6.8 9-6.8 2.1 0 3.9.65 5.35 1.7l4.05-2.05v5.85c.65.65 1.05 1.4 1.05 2.25s-.4 1.6-1.05 2.25v5.85l-4.05-2.05c-1.45 1.05-3.25 1.7-5.35 1.7-4.7 0-9-3.2-9-6.8zm5.7-1.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/>
+      </svg>
+    </div>
+    <h1 class="apple-auth__title{% if is_modal %} dialog--signin__title{% endif %}">登录 FishOJ</h1>
+    <p class="apple-auth__subtitle{% if is_modal %} dialog--signin__note{% endif %}">
+      {% if is_modal %}
+        {{ _('Using your {0} universal account').format(model.system.get('server.name')) }}
+      {% else %}
+        使用你的 FishOJ 账号访问题库、评测与 AI 助教
+      {% endif %}
+    </p>
+  </div>
+
+  <form {% if is_modal %}action="{{ url('user_login') }}" method="post"{% else %}method="POST"{% endif %} class="apple-auth__form">
+    {% if model.system.get('server.login') %}
+    <div class="apple-auth__field">
+      <input
+        id="{{ id_prefix }}Uname"
+        class="apple-auth__input"
+        name="uname"
+        type="text"
+        placeholder=" "
+        {% if is_modal %}data-autofocus{% else %}autofocus{% endif %}
+        required
+        autocomplete="username webauthn"
+      >
+      <label class="apple-auth__label" for="{{ id_prefix }}Uname">{{ _('Username') }}</label>
+    </div>
+
+    <div class="apple-auth__field apple-auth__field--password">
+      <input
+        id="{{ id_prefix }}Password"
+        class="apple-auth__input"
+        name="password"
+        type="password"
+        placeholder=" "
+        required
+        autocomplete="current-password"
+      >
+      <label class="apple-auth__label" for="{{ id_prefix }}Password">{{ _('Password') }}</label>
+      <button
+        type="button"
+        class="apple-auth__pw-toggle"
+        data-apple-pw-toggle
+        aria-label="显示密码"
+        aria-pressed="false"
+      >
+        <svg class="apple-auth__eye apple-auth__eye--show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg class="apple-auth__eye apple-auth__eye--hide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/>
+          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="apple-auth__options">
+      <label class="apple-auth__remember">
+        <input type="checkbox" name="rememberme" class="checkbox apple-auth__checkbox">
+        <span class="apple-auth__checkbox-ui" aria-hidden="true"></span>
+        <span>{{ _('Remember me') }}</span>
+      </label>
+    </div>
+
+    <input type="hidden" name="tfa" value="">
+    <input type="hidden" name="authnChallenge" value="">
+
+    <button type="submit" name="login_submit" class="apple-auth__submit">
+      <span>{{ _('Login') }}</span>
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 10h11"/>
+        <path d="M11 5.5 15.5 10 11 14.5"/>
+      </svg>
+    </button>
+    {% endif %}
+
+    {% set methods = loginMethods|default(handler.loginMethods) %}
+    {% if methods and methods|length %}
+    <div class="apple-auth__divider"><span>或</span></div>
+    <div class="apple-auth__oauth-list">
+      {%- for v in methods -%}
+        <a href="{{ url('user_oauth', type=v.id, query={redirect: handler.request.path if is_modal else redirect}) }}" class="apple-auth__oauth-btn">{{ _(v.text) }}</a>
+      {%- endfor -%}
+    </div>
+    {% endif %}
+
+    <div class="apple-auth__links">
+      {% if is_modal and not model.system.get('smtp.user') %}
+        <a data-lostpass href="#" class="apple-auth__link">{{ _('Forgot password or username?') }} ↗</a>
+      {% else %}
+        <a href="{{ url('user_lostpass') }}" class="apple-auth__link">{{ _('Forgot password or username?') }} ↗</a>
+      {% endif %}
+      {% if handler.user.hasPriv(PRIV.PRIV_REGISTER_USER) and model.system.get('server.login') %}
+        <div class="apple-auth__signup-row">
+          <span>没有 FishOJ 账号？</span>
+          <a href="{{ url('user_register') }}" class="apple-auth__link">立即创建你的账号 ↗</a>
+        </div>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endmacro %}

@@ -1,0 +1,7 @@
+{% import "partials/apple_login_card.html" as apple_login with context %}
+{% extends "layout/immersive.html" %}
+{% block content %}
+<div class="apple-auth">
+  {{ apple_login.render_apple_login_card({ is_modal: false }) }}
+</div>
+{% endblock %}
