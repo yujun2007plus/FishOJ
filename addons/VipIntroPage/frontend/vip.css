@@ -757,3 +757,221 @@ html.theme--dark.page--vip .cb-card {
 .theme--dark .vip-ico-wrap svg { filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55)); }
 .vip-th-label { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .vip-pay-ico { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ============================================================
+   FishOJ VIP · Apple Studio 质感升级覆盖层
+   保留全部交互状态类（.plan.active / .pay.selected / .modal.show / .faq-item.active）
+   ============================================================ */
+html.page--vip {
+  --vip-ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --vip-ap-card: #ffffff;
+  --vip-ap-card-soft: #f8fafc;
+  --vip-ap-text: #1d1d1f;
+  --vip-ap-muted: #6e6e73;
+  --vip-ap-border: rgba(15, 23, 42, 0.08);
+  --vip-ap-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --vip-ap-blue: #0071e3;
+  --vip-ap-blue-hover: #0077ed;
+  --vip-ap-blue-soft: rgba(0, 113, 227, 0.08);
+}
+
+html.theme--dark.page--vip,
+html[data-mantine-color-scheme="dark"].page--vip {
+  --vip-ap-card: #121826;
+  --vip-ap-card-soft: #171f31;
+  --vip-ap-text: #f5f5f7;
+  --vip-ap-muted: #a1a1a6;
+  --vip-ap-border: rgba(255, 255, 255, 0.10);
+  --vip-ap-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --vip-ap-blue: #0a84ff;
+  --vip-ap-blue-hover: #2492ff;
+  --vip-ap-blue-soft: rgba(10, 132, 255, 0.18);
+}
+
+html.page--vip .vip-intro {
+  font-family: var(--vip-ap-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.page--vip .head {
+  margin: 8px 0 26px !important;
+  gap: 16px !important;
+}
+
+html.page--vip .head .logo {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #1d1d1f 0%, #0b2447 100%) !important;
+  box-shadow: 0 10px 24px -10px rgba(11, 36, 71, 0.45);
+}
+
+html.page--vip .head-title {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  color: var(--vip-ap-text) !important;
+}
+
+html.page--vip .head-sub {
+  font-size: 15px !important;
+  color: var(--vip-ap-muted) !important;
+  margin-top: 6px !important;
+}
+
+html.page--vip .vip-notice {
+  border-radius: 16px !important;
+  padding: 13px 18px !important;
+  background: var(--vip-ap-blue-soft) !important;
+  border: 1px solid rgba(0, 113, 227, 0.18) !important;
+  color: var(--vip-ap-text) !important;
+  font-size: 13.5px !important;
+}
+
+html.page--vip .cb-card,
+html.page--vip .card {
+  background: var(--vip-ap-card) !important;
+  border: 1px solid var(--vip-ap-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--vip-ap-shadow) !important;
+}
+
+html.page--vip .card-hd {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--vip-ap-border) !important;
+  color: var(--vip-ap-text) !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+}
+
+html.page--vip .card-bd {
+  padding: 18px 20px !important;
+}
+
+/* 套餐卡：Apple 精选蓝框 + 柔和微浮 */
+html.page--vip .plan {
+  background: var(--vip-ap-card) !important;
+  border: 1.5px solid var(--vip-ap-border) !important;
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html.page--vip .plan:hover {
+  border-color: rgba(0, 113, 227, 0.35) !important;
+  transform: translateY(-2px);
+}
+
+html.page--vip .plan.active {
+  border-color: var(--vip-ap-blue) !important;
+  background: var(--vip-ap-blue-soft) !important;
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.14) !important;
+}
+
+html.page--vip .plan .badge {
+  background: var(--vip-ap-blue) !important;
+  font-weight: 600;
+  padding: 3px 10px !important;
+}
+
+html.page--vip .plan .price,
+html.page--vip .order-price .num {
+  color: var(--vip-ap-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+html.page--vip .btn-primary,
+html.page--vip .modal__btn,
+html.page--vip .cb-item-pill {
+  background: var(--vip-ap-blue) !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.24) !important;
+  transition: background-color 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease !important;
+}
+
+html.page--vip .btn-primary:hover,
+html.page--vip .modal__btn:hover,
+html.page--vip .cb-item-pill:hover {
+  background: var(--vip-ap-blue-hover) !important;
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.32) !important;
+}
+
+html.page--vip .btn-primary:disabled {
+  background: #9ca3af !important;
+  box-shadow: none !important;
+}
+
+html.page--vip .table {
+  border: 1px solid var(--vip-ap-border);
+  border-radius: 16px !important;
+}
+
+html.page--vip .table table {
+  background: var(--vip-ap-card) !important;
+}
+
+html.page--vip .table thead th {
+  background: var(--vip-ap-card-soft) !important;
+  color: var(--vip-ap-muted) !important;
+  border-bottom: 1px solid var(--vip-ap-border) !important;
+}
+
+html.page--vip .table tbody tr:nth-child(odd) td {
+  background: transparent !important;
+}
+
+html.page--vip .table tbody td {
+  color: var(--vip-ap-text) !important;
+  border-bottom: 1px solid var(--vip-ap-border) !important;
+}
+
+html.page--vip .faq-card {
+  max-width: 960px;
+  margin: 12px auto 32px !important;
+  padding: 24px 28px !important;
+  background: var(--vip-ap-card) !important;
+  border: 1px solid var(--vip-ap-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--vip-ap-shadow) !important;
+}
+
+html.page--vip .faq-title {
+  color: var(--vip-ap-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+html.page--vip .faq-item {
+  border-bottom-color: var(--vip-ap-border) !important;
+}
+
+html.page--vip .faq-question {
+  color: var(--vip-ap-text) !important;
+  font-size: 16px !important;
+}
+
+html.page--vip .faq-question:hover,
+html.page--vip .faq-item.active .faq-toggle {
+  color: var(--vip-ap-blue) !important;
+}
+
+html.page--vip .faq-answer {
+  color: var(--vip-ap-muted) !important;
+  font-size: 14.5px !important;
+}
+
+html.page--vip .modal__overlay {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.page--vip .modal__dialog {
+  background: var(--vip-ap-card) !important;
+  border: 1px solid var(--vip-ap-border);
+  border-radius: 22px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+}

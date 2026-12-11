@@ -1,0 +1,726 @@
+/* ============================================================
+   FishOJ · 全站 Apple Studio 统一视觉系统 (apple_global.css)
+   覆盖范围：
+     1. 全站通用基座（卡片 / 标题 / 表格 / 表单 / 按钮 / 分页 / 侧栏 / 页脚）
+     2. 训练页 (/training)、比赛页 (/contest)、作业页 (/homework)、
+        讨论页 (/discuss)、排名页 (/ranking)、记录页 (/record)、用户页与管理页
+   安全边界：
+     - 显式排除 .page--problem_ide（保持做题 IDE 全屏布局与专用配色）
+     - 不干扰 .page--user_login / .page--user_register* / .page--user_lostpass*
+     - 显式排除 .section.transparent（兼容 /vip 透明布局容器）
+   ============================================================ */
+
+:root {
+  --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ap-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ap-bg: #f5f5f7;
+  --ap-card: #ffffff;
+  --ap-card-soft: #f8fafc;
+  --ap-input-bg: #f3f4f7;
+  --ap-text: #0f172a;
+  --ap-text-2: #475569;
+  --ap-muted: #64748b;
+  --ap-border: rgba(15, 23, 42, 0.08);
+  --ap-row-border: rgba(15, 23, 42, 0.055);
+  --ap-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --ap-shadow-hover: 0 18px 40px -22px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --ap-blue: #0071e3;
+  --ap-blue-hover: #0077ed;
+  --ap-blue-link: #0066cc;
+  --ap-blue-soft: rgba(0, 113, 227, 0.085);
+  --ap-row-hover: rgba(0, 113, 227, 0.042);
+  --ap-chip-bg: #f2f4f8;
+  --ap-chip-border: rgba(15, 23, 42, 0.065);
+  --ap-focus-ring: 0 0 0 3.5px rgba(0, 113, 227, 0.16);
+}
+
+.theme--dark,
+[data-mantine-color-scheme="dark"] {
+  --ap-bg: #0b0f19;
+  --ap-card: #121826;
+  --ap-card-soft: #171f31;
+  --ap-input-bg: #1a2336;
+  --ap-text: #f1f5f9;
+  --ap-text-2: #cbd5e1;
+  --ap-muted: #94a3b8;
+  --ap-border: rgba(255, 255, 255, 0.09);
+  --ap-row-border: rgba(255, 255, 255, 0.06);
+  --ap-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --ap-shadow-hover: 0 22px 48px -20px rgba(0, 0, 0, 0.85);
+  --ap-blue: #0a84ff;
+  --ap-blue-hover: #2492ff;
+  --ap-blue-link: #60a5fa;
+  --ap-blue-soft: rgba(10, 132, 255, 0.18);
+  --ap-row-hover: rgba(59, 130, 246, 0.095);
+  --ap-chip-bg: rgba(255, 255, 255, 0.065);
+  --ap-chip-border: rgba(255, 255, 255, 0.10);
+  --ap-focus-ring: 0 0 0 3.5px rgba(10, 132, 255, 0.24);
+}
+
+/* ============================================================
+   1. 全站基础画布、卡片、标题、链接、表单、按钮
+   ============================================================ */
+
+html:not(.page--problem_ide),
+html:not(.page--problem_ide) body {
+  background: var(--ap-bg) !important;
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 所有使用 layout/basic 的页面统一顶部留白，永不被 46px 固定顶栏遮挡 */
+html.layout--basic:not(.page--problem_ide) .main {
+  padding-top: 68px !important;
+  padding-bottom: 44px !important;
+}
+
+@media only screen and (max-width: 600px) {
+  html.layout--basic:not(.page--problem_ide) .main {
+    padding-top: 16px !important;
+  }
+}
+
+/* 全站主卡片与侧栏卡片（排除 IDE 与透明容器） */
+html:not(.page--problem_ide) .section:not(.transparent) {
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--ap-shadow) !important;
+  overflow: hidden;
+}
+
+html:not(.page--problem_ide) .section:not(.transparent) .section__header {
+  padding: 18px 22px 14px !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+  background: transparent !important;
+}
+
+html:not(.page--problem_ide) .section:not(.transparent) .section__body:not(.no-padding) {
+  padding: 18px 22px 22px !important;
+}
+
+/* 区块标题：去掉生硬 2px 粗黄线与粗黄竖条，改为清爽现代排版 */
+html:not(.page--problem_ide) .section__title {
+  border-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-bottom: 0 !important;
+  color: var(--ap-text) !important;
+  font-family: var(--ap-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(.page--problem_ide) .section__title::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 卡片悬停不再发黄描边 */
+html:not(.page--problem_ide) .paper:hover,
+html:not(.page--problem_ide) .card:hover {
+  border-color: var(--ap-border) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+/* 全站正文链接悬停统一为柔和 Apple 蓝（不再刺眼变橙） */
+html:not(.page--problem_ide) a:hover {
+  color: var(--ap-blue-hover) !important;
+}
+
+/* 全站输入框、下拉框、文本域聚焦统一 Apple 蓝光环 */
+html:not(.page--problem_ide) input[type="text"],
+html:not(.page--problem_ide) input[type="search"],
+html:not(.page--problem_ide) input[type="email"],
+html:not(.page--problem_ide) input[type="password"],
+html:not(.page--problem_ide) input[type="number"],
+html:not(.page--problem_ide) select,
+html:not(.page--problem_ide) textarea {
+  border-radius: 10px !important;
+  border-color: var(--ap-border) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+html:not(.page--problem_ide) input:focus,
+html:not(.page--problem_ide) select:focus,
+html:not(.page--problem_ide) textarea:focus {
+  border-color: var(--ap-blue) !important;
+  box-shadow: var(--ap-focus-ring) !important;
+  outline: none !important;
+}
+
+/* 通用按钮圆角与主按钮 Apple 蓝 */
+html:not(.page--problem_ide) .button {
+  border-radius: 10px !important;
+  font-family: var(--ap-font) !important;
+  font-weight: 500 !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease !important;
+}
+
+html:not(.page--problem_ide) .button.primary {
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+html:not(.page--problem_ide) .button.primary:hover {
+  background: var(--ap-blue-hover) !important;
+  border-color: var(--ap-blue-hover) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.25) !important;
+}
+
+/* 全站侧栏菜单：胶囊式激活与悬停（告别黄色左竖条） */
+html:not(.page--problem_ide) .side .menu,
+html:not(.page--problem_ide) .section.side .menu {
+  padding: 6px !important;
+}
+
+html:not(.page--problem_ide) .side .menu__link,
+html:not(.page--problem_ide) .section.side .menu__link {
+  border-radius: 10px !important;
+  margin: 2px 0 !important;
+  padding: 9px 12px !important;
+  color: var(--ap-text-2) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html:not(.page--problem_ide) .side .menu__link:hover,
+html:not(.page--problem_ide) .section.side .menu__link:hover {
+  background: var(--ap-chip-bg) !important;
+  color: var(--ap-text) !important;
+  box-shadow: none !important;
+}
+
+html:not(.page--problem_ide) .side .menu__item--active > .menu__link,
+html:not(.page--problem_ide) .menu .menu__item--active > .menu__link,
+html:not(.page--problem_ide) .side a.active,
+html:not(.page--problem_ide) .menu a.active {
+  background: var(--ap-blue-soft) !important;
+  color: var(--ap-blue-link) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* 全站通用数据表格（排名 / 记录 / 比赛榜单 / 题单 / 管理表） */
+html:not(.page--problem_ide) .data-table {
+  border-collapse: collapse;
+  background: transparent !important;
+}
+
+html:not(.page--problem_ide) .data-table thead th {
+  background: var(--ap-card-soft) !important;
+  color: var(--ap-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr:hover {
+  background-color: var(--ap-row-hover) !important;
+  box-shadow: none !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody td {
+  padding: 13px 16px !important;
+  vertical-align: middle !important;
+  color: var(--ap-text-2);
+}
+
+/* 全站分页栏 */
+html:not(.page--problem_ide) ul.pager {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 18px !important;
+  margin: 0 !important;
+  list-style: none;
+}
+
+html:not(.page--problem_ide) ul.pager .pager__item {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ap-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html:not(.page--problem_ide) ul.pager a.pager__item:hover {
+  background: var(--ap-chip-bg) !important;
+  color: var(--ap-text) !important;
+}
+
+html:not(.page--problem_ide) ul.pager .pager__item.current {
+  background: var(--ap-blue) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+
+/* 全站页脚极简克制 */
+html:not(.page--problem_ide) .footer {
+  background: transparent !important;
+  border-top: 1px solid var(--ap-row-border) !important;
+  color: var(--ap-muted) !important;
+  font-size: 12.5px !important;
+}
+
+html:not(.page--problem_ide) .footer a {
+  color: var(--ap-muted) !important;
+}
+
+html:not(.page--problem_ide) .footer a:hover {
+  color: var(--ap-text) !important;
+}
+
+/* ============================================================
+   2. 头部搜索 / 筛选工具条统一（训练 / 比赛 / 作业）
+   ============================================================ */
+
+.page--training_main .section__header,
+.page--contest_main .section__header,
+.page--homework_main .section__header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page--training_main .section__tools,
+.page--contest_main .section__tools,
+.page--homework_main .section__tools {
+  position: static !important;
+  float: none !important;
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.page--training_main .section__tools form,
+.page--contest_main .section__tools form,
+.page--homework_main .section__tools form {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+.page--training_main .section__tools input.textbox,
+.page--contest_main .section__tools input.textbox,
+.page--homework_main .section__tools input.textbox {
+  height: 36px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  background: var(--ap-input-bg) !important;
+  color: var(--ap-text) !important;
+  border: 1px solid transparent !important;
+  font-size: 13.5px !important;
+}
+
+.page--training_main .section__tools input.textbox:focus,
+.page--contest_main .section__tools input.textbox:focus,
+.page--homework_main .section__tools input.textbox:focus {
+  background: var(--ap-card) !important;
+  border-color: var(--ap-blue) !important;
+}
+
+.page--training_main .section__tools select.select,
+.page--contest_main .section__tools select.select,
+.page--homework_main .section__tools select.select {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 26px 0 10px !important;
+  background-color: var(--ap-card) !important;
+  color: var(--ap-text-2) !important;
+  border: 1px solid var(--ap-border) !important;
+  font-size: 13px !important;
+}
+
+.page--training_main .section__tools button.button,
+.page--contest_main .section__tools button.button,
+.page--homework_main .section__tools button.button {
+  height: 36px !important;
+  line-height: 34px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   3. 训练页 (/training) · 比赛页 (/contest) · 作业页 (/homework) 卡片升级
+   ============================================================ */
+
+.training__list,
+.contest__list,
+.homework__list,
+.discussion__list {
+  padding: 16px 20px 20px !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.section__list.all > .training__item,
+.training__list.primary > .training__item,
+.contest__item,
+.homework__item {
+  border-radius: 18px !important;
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.10) !important;
+  padding: 20px 22px !important;
+  margin: 0 0 14px !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+.section__list.all > .training__item:last-child,
+.training__list.primary > .training__item:last-child,
+.contest__item:last-child,
+.homework__item:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 移除粗重的 4px 橙黄顶部条 */
+.section__list.all > .training__item::before,
+.training__list.primary > .training__item::before,
+.contest__item::before,
+.homework__item::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 优雅微浮 + Apple 淡蓝细描边 */
+.section__list.all > .training__item:hover,
+.training__list.primary > .training__item:hover,
+.contest__item:hover,
+.homework__item:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+/* 卡片标题 */
+.training__item .training__title,
+.contest__item .contest__title,
+.homework__item .homework__title {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.35 !important;
+}
+
+.training__item .training__title a,
+.contest__item .contest__title a,
+.homework__item .homework__title a {
+  color: var(--ap-text) !important;
+  text-decoration: none !important;
+}
+
+.training__item .training__title a:hover,
+.contest__item .contest__title a:hover,
+.homework__item .homework__title a:hover {
+  color: var(--ap-blue-link) !important;
+}
+
+/* 比赛页左侧日期块 → Apple 日历柔和方块 */
+.contest__item .media__left {
+  width: 78px !important;
+  min-height: 78px !important;
+  border-radius: 14px !important;
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: none !important;
+}
+
+.contest__item .contest__date .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+}
+
+.contest__item .contest__date .numbox__text {
+  color: var(--ap-blue-link) !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em !important;
+  margin-top: 4px !important;
+}
+
+/* 训练页人数徽标 & 作业页日期徽标 → 清爽中性/冰蓝胶囊 */
+.section__list.all > .training__item .media__left,
+.training__list.primary > .training__item .media__left,
+.homework__item .media__left {
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+  border-radius: 12px !important;
+  padding: 8px 14px !important;
+}
+
+.training__item .training__participants .numbox__num,
+.homework__item .homework__date .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.training__item .training__participants .numbox__text,
+.homework__item .homework__date .numbox__text {
+  color: var(--ap-muted) !important;
+}
+
+/* 筛选 Tab（train_status / discussion_status 注入）改为 Apple 轻胶囊分段 */
+.fish-train-tabs,
+.fish-sort-tabs {
+  display: inline-flex !important;
+  gap: 6px !important;
+  padding: 4px !important;
+  margin: 12px 20px 0 !important;
+  border-radius: 12px !important;
+  background: var(--ap-input-bg) !important;
+  border: 1px solid var(--ap-row-border) !important;
+}
+
+.fish-train-tab,
+.fish-sort-tab {
+  padding: 6px 14px !important;
+  border-radius: 9px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ap-muted) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.fish-train-tab--on,
+.fish-sort-tab--on,
+.fish-train-tab.is-active {
+  background: var(--ap-card) !important;
+  color: var(--ap-text) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* ============================================================
+   4. 讨论页 (/discuss) · 现代社区卡片
+   ============================================================ */
+
+.page--discussion_main .discussion__item,
+body.page--discussion_main .section__list__item,
+body.page--discussion_main .group-list > * {
+  border-radius: 16px !important;
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.10) !important;
+  padding: 18px 20px !important;
+  margin: 0 0 12px !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* 移除 4px 粗黄左侧条 */
+.page--discussion_main .discussion__item::before,
+body.page--discussion_main .section__list__item::before,
+body.page--discussion_main .group-list > *::before {
+  display: none !important;
+  content: none !important;
+}
+
+.page--discussion_main .discussion__item:hover,
+body.page--discussion_main .section__list__item:hover,
+body.page--discussion_main .group-list > *:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+.page--discussion_main .discussion__replies.numbox {
+  min-width: 60px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--ap-card-soft);
+  border: 1px solid var(--ap-border);
+  text-align: center;
+}
+
+.page--discussion_main .discussion__replies .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+}
+
+.page--discussion_main .discussion__replies .numbox__text {
+  color: var(--ap-muted) !important;
+  font-size: 11px !important;
+  margin-top: 3px;
+}
+
+.page--discussion_main .discussion__title a {
+  color: var(--ap-text) !important;
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.page--discussion_main .discussion__title a:hover {
+  color: var(--ap-blue-link) !important;
+}
+
+.discussion-node-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px !important;
+  border-radius: 999px !important;
+  background: var(--ap-blue-soft) !important;
+  border: 1px solid rgba(0, 113, 227, 0.18) !important;
+  color: var(--ap-blue-link) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.discussion-node-tag:hover {
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   5. 排名页 (/ranking) · 前三名奖牌圆标 + 等宽清晰排行表
+   ============================================================ */
+
+.page--ranking [data-fragment-id="ranking"] .data-table thead th {
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.page--ranking td.col--rank {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ap-muted) !important;
+  text-align: center;
+  width: 68px;
+}
+
+/* 前三名精致奖牌微标 */
+.page--ranking tbody tr:nth-child(1) td.col--rank {
+  color: #b45309 !important;
+  background: radial-gradient(circle at center, rgba(251, 191, 36, 0.24) 0%, rgba(251, 191, 36, 0.08) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.page--ranking tbody tr:nth-child(2) td.col--rank {
+  color: #475569 !important;
+  background: radial-gradient(circle at center, rgba(148, 163, 184, 0.24) 0%, rgba(148, 163, 184, 0.08) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.page--ranking tbody tr:nth-child(3) td.col--rank {
+  color: #9a3412 !important;
+  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.22) 0%, rgba(251, 146, 60, 0.07) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.theme--dark.page--ranking tbody tr:nth-child(1) td.col--rank { color: #fcd34d !important; }
+.theme--dark.page--ranking tbody tr:nth-child(2) td.col--rank { color: #cbd5e1 !important; }
+.theme--dark.page--ranking tbody tr:nth-child(3) td.col--rank { color: #fdba74 !important; }
+
+.page--ranking td.col--rp {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ap-blue-link) !important;
+}
+
+.page--ranking td.col--detail,
+.page--ranking td.col--ac {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-text-2) !important;
+}
+
+.page--ranking td.col--bio {
+  color: var(--ap-muted) !important;
+  font-size: 13px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page--ranking .user-profile-avatar {
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 2px var(--ap-card), 0 0 0 3px var(--ap-border);
+}
+
+/* ============================================================
+   6. 评测记录页 (/record) & 详情页状态胶囊润色
+   ============================================================ */
+
+.page--record_main td.col--status,
+.page--record_detail .record-status--text {
+  font-weight: 600;
+}
+
+.page--record_main td.col--memory,
+.page--record_main td.col--time,
+.page--record_main td.col--submit-at {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+/* ============================================================
+   7. 用户主页 (/user/:uid) 头像与卡片质感
+   ============================================================ */
+
+.page--user_detail .profile-header {
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: var(--ap-shadow) !important;
+}
+
+.page--user_detail .user-profile-avatar {
+  border-radius: 50% !important;
+}
