@@ -45,67 +45,7 @@
   --mantine-primary-color-9: var(--mantine-color-blue-9) !important;
 }
 
-/* —— 顶部导航：深海渐变 + 鎏金品牌 —— */
-.nav {
-  background: linear-gradient(90deg, #0b2447 0%, #19376d 55%, #1f57e6 100%) !important;
-  border-bottom: 1px solid rgba(255, 196, 94, 0.35) !important;
-}
-
-.nav__logo-link {
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  text-decoration: none !important;
-  padding: 0 4px 0 0;
-}
-
-.nav__logo,
-.nav__logo--fishoj {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  color: var(--fishoj-gold) !important;
-  font-weight: 700 !important;
-  text-shadow: 0 1px 10px rgba(255, 196, 94, 0.35) !important;
-  line-height: 1;
-}
-
-.nav__logo-mark {
-  display: block;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 1px 8px rgba(255, 196, 94, 0.35));
-}
-
-.nav__logo-text {
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  color: #fff !important;
-  text-shadow: none !important;
-}
-
-.nav__logo-text > span {
-  color: var(--fishoj-gold) !important;
-}
-
-/* 暗色主题下导航仍为深蓝渐变，保持鎏金品牌对比度 */
-.theme--dark .nav__logo-text {
-  color: #f5f7ff !important;
-}
-
-.nav__item,
-.nav .nav__item--round {
-  color: #fff !important;
-}
-
-.nav__item.nav--active {
-  color: var(--fishoj-gold) !important;
-  box-shadow: inset 0 -3px 0 var(--fishoj-gold) !important;
-}
-
-.nav__item:hover {
-  color: var(--fishoj-gold) !important;
-}
+/* —— 顶部导航样式已独立抽离至 nav_apple.css（Apple 毛玻璃极简导航）—— */
 
 /* —— 下拉菜单选中 / 悬停 —— */
 .menu__item--active > .menu__link,
@@ -136,25 +76,6 @@ a:hover {
 .pagination__item--active {
   color: var(--fishoj-blue) !important;
   border-color: var(--fishoj-blue) !important;
-}
-
-/* —— 移动端顶栏：与桌面端保持统一深海鎏金品牌 —— */
-.header--mobile-fishoj {
-  background: linear-gradient(90deg, #0b2447 0%, #19376d 60%, #1f57e6 100%) !important;
-  border-bottom: 1px solid rgba(255, 196, 94, 0.35) !important;
-}
-
-.header--mobile-fishoj .header--mobile__brand {
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  text-decoration: none !important;
-}
-
-.header--mobile-fishoj .hamburger-inner,
-.header--mobile-fishoj .hamburger-inner::before,
-.header--mobile-fishoj .hamburger-inner::after {
-  background-color: #ffffff !important;
 }
 
 /* 管理页：沿用首页的深海蓝、鎏金与轻量卡片语言（自动适配暗色令牌） */

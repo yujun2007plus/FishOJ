@@ -1,0 +1,410 @@
+/* ============================================================
+   FishOJ · 现代毛玻璃顶部导航栏 (nav_apple.css)
+   设计语言：Apple / macOS 通透毛玻璃 + 微圆角柔光胶囊 + 克制精巧的选中指示
+   兼顾亮色（默认）与暗色模式（.theme--dark），高度保持 46px 与 ProblemIde 严丝合缝。
+   ============================================================ */
+
+/* —— 全局容器与毛玻璃材质 —— */
+.nav {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02), 0 8px 24px -18px rgba(15, 23, 42, 0.16) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme--dark .nav,
+[data-mantine-color-scheme="dark"] .nav {
+  background: rgba(15, 20, 32, 0.80) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 28px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+.nav--shadow {
+  display: none !important;
+}
+
+/* —— 品牌 Logo —— */
+.nav__logo-link {
+  display: inline-flex !important;
+  align-items: center;
+  height: 30px;
+  text-decoration: none !important;
+  padding: 0 14px 0 0 !important;
+  margin-right: 6px;
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+  transition: opacity 0.18s ease;
+}
+
+.nav__logo-link:hover {
+  opacity: 0.85;
+}
+
+.theme--dark .nav__logo-link,
+[data-mantine-color-scheme="dark"] .nav__logo-link {
+  border-right-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav__logo,
+.nav__logo--fishoj {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.nav__logo-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.24));
+}
+
+.nav__logo-text {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+.nav__logo-text > span {
+  color: #0071e3 !important;
+}
+
+.theme--dark .nav__logo-text,
+[data-mantine-color-scheme="dark"] .nav__logo-text {
+  color: #f8fafc !important;
+}
+
+.theme--dark .nav__logo-text > span,
+[data-mantine-color-scheme="dark"] .nav__logo-text > span {
+  color: #60a5fa !important;
+}
+
+/* —— 桌面端 Flex 布局与胶囊导航项（保持 46px 高度与 ProblemIde 对齐） —— */
+@media only screen and (min-width: 601px) {
+  .nav {
+    height: 46px !important;
+  }
+
+  .nav--placeholder {
+    height: 46px !important;
+  }
+
+  .nav > .row {
+    height: 100%;
+  }
+
+  .nav > .row > .columns {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px !important;
+    gap: 12px;
+  }
+
+  .nav > .row > .columns::before,
+  .nav > .row > .columns::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .nav__list--main,
+  .nav__list--secondary {
+    float: none !important;
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+  }
+
+  .nav__list--main::before,
+  .nav__list--main::after,
+  .nav__list--secondary::before,
+  .nav__list--secondary::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .nav__list-item {
+    float: none !important;
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  /* 清除 Hydro 原生粉红顶线 / 发光伪元素 / 粗黄底线 / 生硬灰块 */
+  .nav .nav__item,
+  .nav .nav__item--round {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px !important;
+    line-height: 30px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: rgba(15, 23, 42, 0.72) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.12s ease !important;
+  }
+
+  .nav .nav__item::before,
+  .nav .nav__item.nav--active::before,
+  .nav .nav__item:hover::before {
+    display: none !important;
+    content: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 悬停态：柔和透明灰胶囊，绝不出现通顶大灰块 */
+  .nav .nav__item:hover {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.055) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 选中态：柔和冰蓝胶囊 + 底部居中 16px 精致圆角短指示条 */
+  .nav .nav__item.nav--active,
+  .nav .nav__item.nav--active:hover {
+    color: #0066cc !important;
+    font-weight: 600 !important;
+    background: rgba(0, 113, 227, 0.09) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .nav .nav__item.nav--active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 2px;
+    border-radius: 999px;
+    background: #0071e3;
+    pointer-events: none;
+  }
+
+  /* 暗色模式导航项 */
+  .theme--dark .nav .nav__item,
+  .theme--dark .nav .nav__item--round,
+  [data-mantine-color-scheme="dark"] .nav .nav__item,
+  [data-mantine-color-scheme="dark"] .nav .nav__item--round {
+    color: rgba(241, 245, 249, 0.74) !important;
+  }
+
+  .theme--dark .nav .nav__item:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+  }
+
+  .theme--dark .nav .nav__item.nav--active,
+  .theme--dark .nav .nav__item.nav--active:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active:hover {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.18) !important;
+  }
+
+  .theme--dark .nav .nav__item.nav--active::after,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active::after {
+    background: #60a5fa;
+  }
+
+  /* 右侧「登录」按钮：Apple 系统蓝精致胶囊主按钮，与普通导航项拉开层级 */
+  .nav .nav__item[name="nav_login"] {
+    background: #0071e3 !important;
+    color: #ffffff !important;
+    padding: 0 15px !important;
+    font-weight: 500 !important;
+  }
+
+  .nav .nav__item[name="nav_login"]:hover {
+    background: #0077ed !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28) !important;
+  }
+
+  .nav .nav__item[name="nav_login"]:active {
+    transform: scale(0.97);
+  }
+
+  .theme--dark .nav .nav__item[name="nav_login"],
+  [data-mantine-color-scheme="dark"] .nav .nav__item[name="nav_login"] {
+    background: #0a84ff !important;
+    color: #ffffff !important;
+  }
+
+  .theme--dark .nav .nav__item[name="nav_login"]:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item[name="nav_login"]:hover {
+    background: #2492ff !important;
+    box-shadow: 0 4px 14px rgba(10, 132, 255, 0.35) !important;
+  }
+
+  /* 图标微调 */
+  .nav .nav__item .icon {
+    font-size: 14px;
+    opacity: 0.78;
+    line-height: 1;
+  }
+}
+
+/* —— 下拉菜单：macOS 毛玻璃悬浮卡片风格 —— */
+.nav__dropdown.menu,
+.nav__dropdown .menu {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+  min-width: 156px;
+}
+
+.theme--dark .nav__dropdown.menu,
+.theme--dark .nav__dropdown .menu,
+[data-mantine-color-scheme="dark"] .nav__dropdown.menu,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu {
+  background: rgba(28, 28, 30, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+.nav__dropdown .menu__link {
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  font-size: 13.5px !important;
+  color: #1d1d1f !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.nav__dropdown .menu__link:hover {
+  background: rgba(0, 113, 227, 0.10) !important;
+  color: #0066cc !important;
+}
+
+.theme--dark .nav__dropdown .menu__link,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__link {
+  color: #f5f5f7 !important;
+}
+
+.theme--dark .nav__dropdown .menu__link:hover,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__link:hover {
+  background: rgba(10, 132, 255, 0.22) !important;
+  color: #60a5fa !important;
+}
+
+.nav__dropdown .menu__seperator {
+  margin: 5px 8px !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+.theme--dark .nav__dropdown .menu__seperator,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__seperator {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* —— 移动端顶栏与侧滑抽屉 —— */
+.header--mobile-fishoj {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.header--mobile-fishoj .header--mobile__brand {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  text-decoration: none !important;
+}
+
+.header--mobile-fishoj .hamburger-inner,
+.header--mobile-fishoj .hamburger-inner::before,
+.header--mobile-fishoj .hamburger-inner::after {
+  background-color: #1d1d1f !important;
+}
+
+.theme--dark .header--mobile-fishoj,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj {
+  background: rgba(15, 20, 32, 0.86) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.theme--dark .header--mobile-fishoj .hamburger-inner,
+.theme--dark .header--mobile-fishoj .hamburger-inner::before,
+.theme--dark .header--mobile-fishoj .hamburger-inner::after,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner::before,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner::after {
+  background-color: #f5f5f7 !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .nav.slideout-menu {
+    background: #161b26 !important;
+    border-bottom: 0 !important;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.35) !important;
+    padding-top: 8px;
+  }
+
+  .nav.slideout-menu .nav__logo-link {
+    display: none !important;
+  }
+
+  .nav.slideout-menu .nav__item {
+    color: rgba(241, 245, 249, 0.82) !important;
+    border: 0 !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .nav.slideout-menu .nav__item::before,
+  .nav.slideout-menu .nav__item::after {
+    display: none !important;
+  }
+
+  .nav.slideout-menu .nav__item:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .nav.slideout-menu .nav__item.nav--active {
+    color: #60a5fa !important;
+    border-left-color: #0a84ff !important;
+    background: rgba(10, 132, 255, 0.14) !important;
+    font-weight: 600 !important;
+  }
+}
