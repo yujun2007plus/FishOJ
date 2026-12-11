@@ -1,0 +1,98 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+<div class="apple-auth">
+  <div class="apple-auth__card apple-auth__card--sudo" role="region" aria-label="{{ _('Confirm Access') }}">
+    <div class="apple-auth__header">
+      <div class="apple-auth__emblem apple-auth__emblem--security" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="42" height="42" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-opacity="0.22"/>
+          <path d="M18 8.5 10.5 11.7v5.7c0 4.85 3.18 9.28 7.5 10.6 4.32-1.32 7.5-5.75 7.5-10.6v-5.7L18 8.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M15.2 18.2 17.1 20.1 21 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="apple-auth__title">{{ _('Confirm Access') }}</h1>
+      <p class="apple-auth__subtitle">为保护你的 FishOJ 账号安全，请验证身份以继续</p>
+    </div>
+
+    <form method="POST" class="apple-auth__form">
+      {% if UserContext.authn %}
+      <div class="sudo-div confirm-div nojs--hide apple-sudo__block" data-sudo="authn">
+        <input type="button" value="{{ _('Use Authenticator') }}" class="apple-auth__submit apple-auth__submit--input" name="webauthn_verify">
+        <input type="hidden" name="authnChallenge" value="">
+      </div>
+      {% endif %}
+
+      {% if UserContext.tfa %}
+      <div class="sudo-div apple-sudo__block" data-sudo="tfa" style="display:none">
+        <div class="apple-auth__field">
+          <input
+            id="appleSudoTfa"
+            class="apple-auth__input"
+            name="tfa"
+            type="number"
+            inputmode="numeric"
+            placeholder=" "
+            autocomplete="one-time-code"
+          >
+          <label class="apple-auth__label" for="appleSudoTfa">{{ _('Two Factor Authentication Code') }}</label>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="sudo-div apple-sudo__block" data-sudo="password">
+        <div class="apple-auth__field apple-auth__field--password">
+          <input
+            id="appleSudoPassword"
+            class="apple-auth__input"
+            name="password"
+            type="password"
+            placeholder=" "
+            autofocus
+            autocomplete="current-password"
+            data-apple-pw-input
+          >
+          <label class="apple-auth__label" for="appleSudoPassword">{{ _('Password') }}</label>
+          <button
+            type="button"
+            class="apple-auth__pw-toggle"
+            data-apple-pw-toggle
+            aria-label="显示密码"
+            aria-pressed="false"
+          >
+            <svg class="apple-auth__eye apple-auth__eye--show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="apple-auth__eye apple-auth__eye--hide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="confirm-div apple-sudo__confirm">
+        <input type="submit" value="{{ _('Confirm') }}" class="apple-auth__submit apple-auth__submit--input" name="confirm">
+      </div>
+    </form>
+
+    <div class="apple-auth__info-box apple-sudo__tip">
+      <p class="apple-auth__info-title">{{ _('Tip: You are entering sudo mode.')|safe }}</p>
+      <p class="apple-auth__info-desc">{{ _("After you've performed a sudo-protected action, you'll only be asked to re-authenticate again after a few hours of inactivity.") }}</p>
+    </div>
+
+    {% if UserContext.authn or UserContext.tfa %}
+    <div class="apple-sudo__methods nojs--hide">
+      <div class="apple-auth__divider"><span>{{ _('Or use other methods:') }}</span></div>
+      <ol class="apple-sudo__switch-list">
+        {% if UserContext.authn %}<li class="sudo-switch" data-sudo="authn"><a class="apple-auth__oauth-btn" href="javascript:;">{{ _('Use Authenticator') }}</a></li>{% endif %}
+        {% if UserContext.tfa %}<li class="sudo-switch" data-sudo="tfa"><a class="apple-auth__oauth-btn" href="javascript:;">{{ _('Use TFA Code') }}</a></li>{% endif %}
+        <li class="sudo-switch" data-sudo="password" style="display:none"><a class="apple-auth__oauth-btn" href="javascript:;">{{ _('Use Password') }}</a></li>
+      </ol>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -72,7 +72,11 @@ html.page--user_lostpass body,
 html.page--user_lostpass_with_code,
 html.page--user_lostpass_with_code body,
 .page--user_lostpass_with_code #panel,
-.page--user_lostpass_with_code .main {
+.page--user_lostpass_with_code .main,
+html.page--user_sudo,
+html.page--user_sudo body,
+.page--user_sudo #panel,
+.page--user_sudo .main {
   background: #f5f5f7 !important;
   background-image: none !important;
 }
@@ -97,6 +101,10 @@ html.page--user_lostpass_with_code body,
 .theme--dark.page--user_lostpass_with_code body,
 .theme--dark.page--user_lostpass_with_code #panel,
 .theme--dark.page--user_lostpass_with_code .main,
+.theme--dark.page--user_sudo,
+.theme--dark.page--user_sudo body,
+.theme--dark.page--user_sudo #panel,
+.theme--dark.page--user_sudo .main,
 [data-mantine-color-scheme="dark"].page--user_login,
 [data-mantine-color-scheme="dark"].page--user_login body,
 [data-mantine-color-scheme="dark"].page--user_login #panel,
@@ -116,7 +124,11 @@ html.page--user_lostpass_with_code body,
 [data-mantine-color-scheme="dark"].page--user_lostpass_with_code,
 [data-mantine-color-scheme="dark"].page--user_lostpass_with_code body,
 [data-mantine-color-scheme="dark"].page--user_lostpass_with_code #panel,
-[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .main {
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .main,
+[data-mantine-color-scheme="dark"].page--user_sudo,
+[data-mantine-color-scheme="dark"].page--user_sudo body,
+[data-mantine-color-scheme="dark"].page--user_sudo #panel,
+[data-mantine-color-scheme="dark"].page--user_sudo .main {
   background: #000000 !important;
   background-image: none !important;
 }
@@ -125,7 +137,8 @@ html.page--user_lostpass_with_code body,
 .page--user_register .main,
 .page--user_register_with_code .main,
 .page--user_lostpass .main,
-.page--user_lostpass_with_code .main {
+.page--user_lostpass_with_code .main,
+.page--user_sudo .main {
   min-height: calc(100vh - 50px);
   display: flex;
   flex-direction: column;
@@ -137,7 +150,8 @@ html.page--user_lostpass_with_code body,
 .page--user_register .footer,
 .page--user_register_with_code .footer,
 .page--user_lostpass .footer,
-.page--user_lostpass_with_code .footer {
+.page--user_lostpass_with_code .footer,
+.page--user_sudo .footer {
   background: transparent !important;
   border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
   color: #6e6e73 !important;
@@ -148,11 +162,13 @@ html.page--user_lostpass_with_code body,
 .theme--dark.page--user_register_with_code .footer,
 .theme--dark.page--user_lostpass .footer,
 .theme--dark.page--user_lostpass_with_code .footer,
+.theme--dark.page--user_sudo .footer,
 [data-mantine-color-scheme="dark"].page--user_login .footer,
 [data-mantine-color-scheme="dark"].page--user_register .footer,
 [data-mantine-color-scheme="dark"].page--user_register_with_code .footer,
 [data-mantine-color-scheme="dark"].page--user_lostpass .footer,
-[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .footer {
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .footer,
+[data-mantine-color-scheme="dark"].page--user_sudo .footer {
   border-top-color: rgba(255, 255, 255, 0.1) !important;
   color: #a1a1a6 !important;
 }
@@ -490,6 +506,69 @@ html.page--user_lostpass_with_code body,
   color: var(--apple-muted) !important;
 }
 
+/* —— 安全确认页 (user_sudo) 专属微调 —— */
+.apple-auth__emblem--security {
+  color: var(--apple-blue);
+}
+
+input.apple-auth__submit--input {
+  width: 100% !important;
+  height: 48px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--apple-blue) !important;
+  color: #ffffff !important;
+  font-family: var(--apple-font) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 48px !important;
+  text-align: center;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input.apple-auth__submit--input:hover {
+  background: var(--apple-blue-hover) !important;
+  color: #ffffff !important;
+}
+
+input.apple-auth__submit--input:focus {
+  border: 0 !important;
+  box-shadow: var(--apple-focus-ring) !important;
+}
+
+.apple-sudo__block,
+.apple-sudo__confirm {
+  width: 100%;
+}
+
+.apple-sudo__tip {
+  margin: 22px 0 0 !important;
+  text-align: left;
+  padding: 14px 16px;
+}
+
+.apple-sudo__methods {
+  margin-top: 16px;
+}
+
+.apple-sudo__switch-list {
+  list-style: none !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apple-sudo__switch-list > li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 /* —— OAuth 第三方登录 —— */
 .apple-auth__divider {
   display: flex;
@@ -624,7 +703,8 @@ html.page--user_lostpass_with_code body,
   .page--user_register .main,
   .page--user_register_with_code .main,
   .page--user_lostpass .main,
-  .page--user_lostpass_with_code .main {
+  .page--user_lostpass_with_code .main,
+  .page--user_sudo .main {
     padding: 16px 12px 28px !important;
   }
 
