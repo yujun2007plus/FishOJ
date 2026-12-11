@@ -1,0 +1,111 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+<div class="apple-auth">
+  <div class="apple-auth__card" role="region" aria-label="{{ _('Lost Password') }}">
+    <div class="apple-auth__header">
+      <div class="apple-auth__emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.14"/>
+          <path fill="currentColor" d="M8.6 18c0-3.6 4.3-6.8 9-6.8 2.1 0 3.9.65 5.35 1.7l4.05-2.05v5.85c.65.65 1.05 1.4 1.05 2.25s-.4 1.6-1.05 2.25v5.85l-4.05-2.05c-1.45 1.05-3.25 1.7-5.35 1.7-4.7 0-9-3.2-9-6.8zm5.7-1.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/>
+        </svg>
+      </div>
+      <h1 class="apple-auth__title">重设密码</h1>
+      <p class="apple-auth__subtitle">为你的 FishOJ 账号设置一个新的安全密码</p>
+    </div>
+
+    <form method="POST" class="apple-auth__form">
+      <div class="apple-auth__field is-filled">
+        <input
+          id="appleLostpassUname"
+          class="apple-auth__input"
+          type="text"
+          value="{{ uname }}"
+          placeholder=" "
+          disabled
+        >
+        <label class="apple-auth__label" for="appleLostpassUname">{{ _('Username') }}</label>
+      </div>
+
+      <div class="apple-auth__field apple-auth__field--password">
+        <input
+          id="appleLostpassPassword"
+          class="apple-auth__input"
+          name="password"
+          type="password"
+          placeholder=" "
+          autofocus
+          required
+          autocomplete="new-password"
+          data-apple-pw-input
+        >
+        <label class="apple-auth__label" for="appleLostpassPassword">{{ _('Password') }}</label>
+        <button
+          type="button"
+          class="apple-auth__pw-toggle"
+          data-apple-pw-toggle
+          aria-label="显示密码"
+          aria-pressed="false"
+        >
+          <svg class="apple-auth__eye apple-auth__eye--show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="apple-auth__eye apple-auth__eye--hide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="apple-auth__field apple-auth__field--password">
+        <input
+          id="appleLostpassVerifyPassword"
+          class="apple-auth__input"
+          name="verifyPassword"
+          type="password"
+          placeholder=" "
+          required
+          autocomplete="new-password"
+          data-apple-pw-input
+        >
+        <label class="apple-auth__label" for="appleLostpassVerifyPassword">{{ _('Repeat Password') }}</label>
+        <button
+          type="button"
+          class="apple-auth__pw-toggle"
+          data-apple-pw-toggle
+          aria-label="显示密码"
+          aria-pressed="false"
+        >
+          <svg class="apple-auth__eye apple-auth__eye--show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="apple-auth__eye apple-auth__eye--hide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="submit" class="apple-auth__submit">
+        <span>{{ _('Reset Password') }}</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 10h11"/>
+          <path d="M11 5.5 15.5 10 11 14.5"/>
+        </svg>
+      </button>
+
+      <div class="apple-auth__links">
+        <div class="apple-auth__signup-row">
+          <span>想起密码了？</span>
+          <a href="{{ url('user_login') }}" class="apple-auth__link">返回登录 ↗</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

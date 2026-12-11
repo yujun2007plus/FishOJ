@@ -20,7 +20,7 @@
     <h1 class="apple-auth__title{% if is_modal %} dialog--signin__title{% endif %}">登录 FishOJ</h1>
     <p class="apple-auth__subtitle{% if is_modal %} dialog--signin__note{% endif %}">
       {% if is_modal %}
-        {{ _('Using your {0} universal account').format(model.system.get('server.name')) }}
+        使用你的 FishOJ 通用账号登录
       {% else %}
         使用你的 FishOJ 账号访问题库、评测与 AI 助教
       {% endif %}
