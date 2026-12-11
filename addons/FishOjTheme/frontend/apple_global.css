@@ -724,3 +724,46 @@ body.page--discussion_main .group-list > *:hover {
 .page--user_detail .user-profile-avatar {
   border-radius: 50% !important;
 }
+
+/* ============================================================
+   8. 安全设置页 (/home/security) 列表卡片与提示框润色
+   ============================================================ */
+
+.page--home_security .platform-list,
+.page--home_security .autherlist,
+.page--home_security .sessionlist {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page--home_security .platform-list__item,
+.page--home_security .autherlist__item,
+.page--home_security .sessionlist__item {
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+}
+
+.page--home_security .sessionlist__current-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme--dark.page--home_security .sessionlist__current-session,
+[data-mantine-color-scheme="dark"].page--home_security .sessionlist__current-session {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
