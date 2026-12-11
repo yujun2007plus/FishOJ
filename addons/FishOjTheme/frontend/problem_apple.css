@@ -1,0 +1,672 @@
+/* ============================================================
+   FishOJ · Apple Studio 风格题库列表页 (problem_apple.css)
+   作用范围：html.page--problem_main / html.page--problem_category
+   设计语言：纯净留白大圆角卡片 + 一体化搜索条 + 题号等宽微标
+             + 难度分色胶囊 + 胶囊分页 + 极简分类筛选侧栏
+   兼顾亮色（默认）与暗色模式（.theme--dark），零侵入原生功能。
+   ============================================================ */
+
+.page--problem_main,
+.page--problem_category {
+  --pl-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --pl-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --pl-bg: #f5f5f7;
+  --pl-card: #ffffff;
+  --pl-card-soft: #f8fafc;
+  --pl-input-bg: #f3f4f7;
+  --pl-text: #0f172a;
+  --pl-text-2: #475569;
+  --pl-muted: #64748b;
+  --pl-border: rgba(15, 23, 42, 0.08);
+  --pl-row-border: rgba(15, 23, 42, 0.055);
+  --pl-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --pl-blue: #0071e3;
+  --pl-blue-hover: #0077ed;
+  --pl-blue-link: #0066cc;
+  --pl-blue-soft: rgba(0, 113, 227, 0.08);
+  --pl-row-hover: rgba(0, 113, 227, 0.042);
+  --pl-pid-bg: rgba(15, 23, 42, 0.055);
+  --pl-pid-text: #334155;
+  --pl-chip-bg: #f2f4f8;
+  --pl-chip-border: rgba(15, 23, 42, 0.06);
+  --pl-chip-text: #334155;
+}
+
+.theme--dark.page--problem_main,
+.theme--dark.page--problem_category,
+[data-mantine-color-scheme="dark"].page--problem_main,
+[data-mantine-color-scheme="dark"].page--problem_category {
+  --pl-bg: #0b0f19;
+  --pl-card: #121826;
+  --pl-card-soft: #171f31;
+  --pl-input-bg: #1a2336;
+  --pl-text: #f1f5f9;
+  --pl-text-2: #cbd5e1;
+  --pl-muted: #94a3b8;
+  --pl-border: rgba(255, 255, 255, 0.09);
+  --pl-row-border: rgba(255, 255, 255, 0.06);
+  --pl-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --pl-blue: #0a84ff;
+  --pl-blue-hover: #2492ff;
+  --pl-blue-link: #60a5fa;
+  --pl-blue-soft: rgba(10, 132, 255, 0.16);
+  --pl-row-hover: rgba(59, 130, 246, 0.09);
+  --pl-pid-bg: rgba(255, 255, 255, 0.08);
+  --pl-pid-text: #cbd5e1;
+  --pl-chip-bg: rgba(255, 255, 255, 0.06);
+  --pl-chip-border: rgba(255, 255, 255, 0.09);
+  --pl-chip-text: #cbd5e1;
+}
+
+/* —— 页面底色与主容器留白 —— */
+html.page--problem_main,
+html.page--problem_main body,
+html.page--problem_category,
+html.page--problem_category body {
+  background: var(--pl-bg) !important;
+  font-family: var(--pl-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page--problem_main .main,
+.page--problem_category .main {
+  padding-top: 20px !important;
+  padding-bottom: 36px !important;
+}
+
+/* —— 主卡片与右侧栏卡片 —— */
+.page--problem_main .section,
+.page--problem_category .section {
+  background: var(--pl-card) !important;
+  border: 1px solid var(--pl-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--pl-shadow) !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page--problem_main .section:hover,
+.page--problem_category .section:hover {
+  border-color: var(--pl-border) !important;
+  box-shadow: var(--pl-shadow) !important;
+}
+
+/* —— 一体化现代搜索栏 —— */
+.page--problem_main #searchForm,
+.page--problem_category #searchForm {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  background: var(--pl-card) !important;
+}
+
+.page--problem_main #searchForm .search,
+.page--problem_category #searchForm .search {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  position: relative;
+}
+
+.page--problem_main #searchForm .search input[name="q"],
+.page--problem_category #searchForm .search input[name="q"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 40px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  background: var(--pl-input-bg) !important;
+  color: var(--pl-text) !important;
+  font-family: var(--pl-font) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm .search input[name="q"]::placeholder,
+.page--problem_category #searchForm .search input[name="q"]::placeholder {
+  color: var(--pl-muted) !important;
+}
+
+.page--problem_main #searchForm .search input[name="q"]:focus,
+.page--problem_category #searchForm .search input[name="q"]:focus {
+  background: var(--pl-card) !important;
+  border-color: var(--pl-blue) !important;
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.15) !important;
+  outline: none !important;
+}
+
+.page--problem_main #searchForm [data-fragment-id="problem_stat"],
+.page--problem_category #searchForm [data-fragment-id="problem_stat"] {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.page--problem_main #searchForm [data-fragment-id="problem_stat"] p,
+.page--problem_category #searchForm [data-fragment-id="problem_stat"] p {
+  margin: 0 !important;
+  padding: 5px 11px !important;
+  border-radius: 999px;
+  background: var(--pl-chip-bg);
+  color: var(--pl-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  position: static !important;
+  line-height: 1.3 !important;
+}
+
+.page--problem_main #searchForm select.search-sort,
+.page--problem_category #searchForm select.search-sort {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 28px 0 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--pl-border) !important;
+  background-color: var(--pl-card) !important;
+  color: var(--pl-text-2) !important;
+  font-family: var(--pl-font) !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  cursor: pointer;
+  position: static !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm select.search-sort:focus,
+.page--problem_category #searchForm select.search-sort:focus {
+  border-color: var(--pl-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14) !important;
+  outline: none !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"],
+.page--problem_category #searchForm .search button[type="submit"] {
+  flex: 0 0 auto;
+  position: static !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--pl-blue) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.1s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"]:hover,
+.page--problem_category #searchForm .search button[type="submit"]:hover {
+  background: var(--pl-blue-hover) !important;
+  box-shadow: 0 6px 14px rgba(0, 113, 227, 0.28) !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"]:active,
+.page--problem_category #searchForm .search button[type="submit"]:active {
+  transform: scale(0.96);
+}
+
+/* —— 题目列表表格 —— */
+.page--problem_main [data-fragment-id="problem_list"] .data-table,
+.page--problem_category [data-fragment-id="problem_list"] .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table thead th,
+.page--problem_category [data-fragment-id="problem_list"] .data-table thead th {
+  background: var(--pl-card-soft) !important;
+  color: var(--pl-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 11px 16px !important;
+  border-top: 1px solid var(--pl-row-border) !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  white-space: nowrap;
+}
+
+/* 表头「显示/隐藏标签」轻胶囊按钮 */
+.page--problem_main .toggle-tag,
+.page--problem_category .toggle-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.page--problem_main .toggle-tag:hover,
+.page--problem_category .toggle-tag:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.25) !important;
+  color: var(--pl-blue-link) !important;
+}
+
+/* 表格行：舒适行高 + 极细分割线 + Apple 冰蓝悬停（覆盖 pages_gilded 的黄条） */
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:last-child,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover {
+  background-color: var(--pl-row-hover) !important;
+  box-shadow: none !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody td,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody td {
+  padding: 13px 16px !important;
+  vertical-align: middle !important;
+  color: var(--pl-text-2);
+  border: 0 !important;
+}
+
+/* 题号微标 + 题目标题排版 */
+.page--problem_main td.col--problem-name > a,
+.page--problem_category td.col--problem-name > a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  color: var(--pl-text) !important;
+  font-size: 14.5px !important;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.page--problem_main td.col--problem-name > a:hover,
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a,
+.page--problem_category td.col--problem-name > a:hover,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a {
+  color: var(--pl-blue-link) !important;
+}
+
+.page--problem_main td.col--problem-name > a > b,
+.page--problem_category td.col--problem-name > a > b {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-right: 4px;
+  border-radius: 6px;
+  background: var(--pl-pid-bg);
+  color: var(--pl-pid-text);
+  font-family: var(--pl-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a > b,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a > b {
+  background: var(--pl-blue-soft);
+  color: var(--pl-blue-link);
+}
+
+/* 行内题目标签 */
+.page--problem_main .problem__tags,
+.page--problem_category .problem__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 0 8px !important;
+  padding: 0 !important;
+  vertical-align: middle;
+}
+
+.page--problem_main .problem__tag,
+.page--problem_category .problem__tag {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.page--problem_main .problem__tag-link,
+.page--problem_category .problem__tag-link {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.page--problem_main .problem__tag-link:hover,
+.page--problem_category .problem__tag-link:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.25) !important;
+  color: var(--pl-blue-link) !important;
+}
+
+/* AC / Tried 等宽对齐 */
+.page--problem_main td.col--ac-tried,
+.page--problem_category td.col--ac-tried {
+  font-family: var(--pl-mono);
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--pl-muted) !important;
+  white-space: nowrap;
+}
+
+/* 难度列：分档精致胶囊（由 problem_apple.ts 无侵入标注） */
+.page--problem_main td.col--difficulty,
+.page--problem_category td.col--difficulty {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apple-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-family: var(--pl-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.apple-diff-badge--easy {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.apple-diff-badge--medium {
+  background: rgba(0, 113, 227, 0.11);
+  color: #0066cc;
+}
+
+.apple-diff-badge--hard {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+
+.apple-diff-badge--expert {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.apple-diff-badge--none {
+  background: var(--pl-chip-bg);
+  color: var(--pl-muted);
+  font-weight: 500;
+}
+
+.theme--dark .apple-diff-badge--easy,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--easy {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.theme--dark .apple-diff-badge--medium,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--medium {
+  background: rgba(56, 152, 255, 0.2);
+  color: #60a5fa;
+}
+
+.theme--dark .apple-diff-badge--hard,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--hard {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.theme--dark .apple-diff-badge--expert,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--expert {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+/* —— 胶囊分页栏 —— */
+.page--problem_main ul.pager,
+.page--problem_category ul.pager {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  list-style: none;
+  background: var(--pl-card) !important;
+}
+
+.page--problem_main ul.pager.pager-bottom,
+.page--problem_category ul.pager.pager-bottom {
+  border-top: 1px solid var(--pl-row-border) !important;
+}
+
+.page--problem_main ul.pager > li,
+.page--problem_category ul.pager > li {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex;
+}
+
+.page--problem_main ul.pager .pager__item,
+.page--problem_category ul.pager .pager__item {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--pl-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.page--problem_main ul.pager a.pager__item:hover,
+.page--problem_category ul.pager a.pager__item:hover {
+  background: var(--pl-chip-bg) !important;
+  color: var(--pl-text) !important;
+}
+
+.page--problem_main ul.pager .pager__item.current,
+.page--problem_category ul.pager .pager__item.current {
+  background: var(--pl-blue) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
+}
+
+/* —— 右侧分类筛选面板 —— */
+.page--problem_main .section.side .section__header,
+.page--problem_category .section.side .section__header {
+  padding: 18px 20px 12px !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+}
+
+.page--problem_main .section.side .section__header > .section__title,
+.page--problem_category .section.side .section__header > .section__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  color: var(--pl-text) !important;
+}
+
+.page--problem_main .section.side .section__body,
+.page--problem_category .section.side .section__body {
+  padding: 14px 18px 20px !important;
+}
+
+.page--problem_main .section.side ul.group-list,
+.page--problem_category .section.side ul.group-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page--problem_main .section.side .group-list__item,
+.page--problem_category .section.side .group-list__item {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid var(--pl-row-border);
+}
+
+.page--problem_main .section.side .group-list__item:last-child,
+.page--problem_category .section.side .group-list__item:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: 0;
+}
+
+/* 清除分类小标题下方杂乱的粗黄底线 */
+.page--problem_main .section.side .group-list__item > h2.section__title,
+.page--problem_category .section.side .group-list__item > h2.section__title {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title::before,
+.page--problem_category .section.side .group-list__item > h2.section__title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pl-blue);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title > a,
+.page--problem_category .section.side .group-list__item > h2.section__title > a {
+  color: var(--pl-text) !important;
+  text-decoration: none !important;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title > a:hover,
+.page--problem_category .section.side .group-list__item > h2.section__title > a:hover {
+  color: var(--pl-blue-link) !important;
+}
+
+/* 右侧分类标签胶囊 */
+.page--problem_main .section.side ol.chip-list,
+.page--problem_category .section.side ol.chip-list {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.page--problem_main .section.side .chip-list__item,
+.page--problem_category .section.side .chip-list__item {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex;
+}
+
+.page--problem_main .section.side .chip-list__item > a.typo-a,
+.page--problem_category .section.side .chip-list__item > a.typo-a {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-chip-text) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+
+.page--problem_main .section.side .chip-list__item > a.typo-a:hover,
+.page--problem_category .section.side .chip-list__item > a.typo-a:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  color: var(--pl-blue-link) !important;
+  transform: translateY(-1px);
+}
+
+/* —— 移动端与窄屏适配 —— */
+@media (max-width: 768px) {
+  .page--problem_main #searchForm,
+  .page--problem_category #searchForm {
+    padding: 12px 14px !important;
+  }
+
+  .page--problem_main #searchForm .search,
+  .page--problem_category #searchForm .search {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .page--problem_main #searchForm .search input[name="q"],
+  .page--problem_category #searchForm .search input[name="q"] {
+    flex: 1 1 100%;
+  }
+
+  .page--problem_main [data-fragment-id="problem_list"] .data-table tbody td,
+  .page--problem_category [data-fragment-id="problem_list"] .data-table tbody td {
+    padding: 11px 10px !important;
+  }
+}

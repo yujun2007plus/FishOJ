@@ -11,8 +11,11 @@ import './homework_gilded.css';
 import './discussion_gilded.css';
 import './manage_gilded.css';
 import './login_apple.css';
+import './problem_apple.css';
 // Apple 风格登录页与登录弹窗交互增强（密码显隐/自动填充浮动标签）
 import { initAppleLogin } from './login_apple';
+// Apple Studio 风格题库列表增强（难度分色胶囊 + 异步翻页监听）
+import { initAppleProblemList } from './problem_apple';
 // 讨论页状态增强（空状态三步引导/鎏金创建卡/节点磁贴/排序Tab）
 import { initDiscussionStatus } from './discussion_status';
 // 比赛列表页状态增强（三态徽标/倒计时/赛制分色/RATED火焰/人数热门）
@@ -91,4 +94,13 @@ if (typeof document !== 'undefined') {
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAppleLogin);
     else mountAppleLogin();
+}
+
+// Apple Studio 风格题库列表增强（仅在 problem_main / problem_category 生效）
+if (typeof document !== 'undefined') {
+    const mountAppleProblemList = () => {
+        try { initAppleProblemList(); } catch { /* 题库视觉增强异常不影响列表渲染 */ }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAppleProblemList);
+    else mountAppleProblemList();
 }
