@@ -203,8 +203,9 @@ function observeDiscussion(): void {
 export function initDiscussionStatus(): void {
     if (typeof document === 'undefined') return;
     const isDiscuss =
-        /^\/discuss(\/|$)/.test(location.pathname) ||
-        !!document.querySelector('body.page--discussion_main, .group-list, [class*="discussion_main"]');
+        /(?:^|\/d\/[^/]+)\/discuss(\/|$)/.test(location.pathname) ||
+        document.documentElement.classList.contains('page--discussion_main') ||
+        !!document.querySelector('body.page--discussion_main');
     if (!isDiscuss) return;
     if (document.documentElement.getAttribute(FISH_DISCUSS_FLAG)) {
         // 已初始化过，仅做一次增量增强（如 SPA 回到本页）

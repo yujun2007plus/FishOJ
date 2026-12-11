@@ -71,8 +71,8 @@ html.page--problem_category body {
 
 .page--problem_main .main,
 .page--problem_category .main {
-  padding-top: 20px !important;
-  padding-bottom: 36px !important;
+  padding-top: 70px !important;
+  padding-bottom: 40px !important;
 }
 
 /* —— 主卡片与右侧栏卡片 —— */
@@ -145,10 +145,18 @@ html.page--problem_category body {
   outline: none !important;
 }
 
+.page--problem_main #searchForm .search > div,
 .page--problem_main #searchForm [data-fragment-id="problem_stat"],
+.page--problem_category #searchForm .search > div,
 .page--problem_category #searchForm [data-fragment-id="problem_stat"] {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
   flex: 0 0 auto;
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
 }
 
@@ -183,6 +191,8 @@ html.page--problem_category body {
   font-weight: 500;
   cursor: pointer;
   position: static !important;
+  top: auto !important;
+  right: auto !important;
   transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
@@ -648,6 +658,13 @@ html.page--problem_category body {
 }
 
 /* —— 移动端与窄屏适配 —— */
+@media (max-width: 600px) {
+  .page--problem_main .main,
+  .page--problem_category .main {
+    padding-top: 16px !important;
+  }
+}
+
 @media (max-width: 768px) {
   .page--problem_main #searchForm,
   .page--problem_category #searchForm {
