@@ -9,8 +9,8 @@ import './train_gilded.css';
 import './contest_gilded.css';
 import './homework_gilded.css';
 import './discussion_gilded.css';
-import './manage_gilded.css';
 import './apple_global.css';
+import './manage_gilded.css';
 import './login_apple.css';
 import './problem_apple.css';
 // Apple 风格登录页与登录弹窗交互增强（密码显隐/自动填充浮动标签）
