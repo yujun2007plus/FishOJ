@@ -1,0 +1,71 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+<div class="apple-auth">
+  <div class="apple-auth__card" role="region" aria-label="{{ _('Lost Password') }}">
+    <div class="apple-auth__header">
+      <div class="apple-auth__emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.14"/>
+          <path fill="currentColor" d="M8.6 18c0-3.6 4.3-6.8 9-6.8 2.1 0 3.9.65 5.35 1.7l4.05-2.05v5.85c.65.65 1.05 1.4 1.05 2.25s-.4 1.6-1.05 2.25v5.85l-4.05-2.05c-1.45 1.05-3.25 1.7-5.35 1.7-4.7 0-9-3.2-9-6.8zm5.7-1.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/>
+        </svg>
+      </div>
+      <h1 class="apple-auth__title">找回密码</h1>
+      <p class="apple-auth__subtitle">
+        {% if not model.system.get('smtp.user') %}
+          当前站点暂未开启自助邮件找回服务
+        {% else %}
+          输入你的注册邮箱，我们将向你发送密码重置链接
+        {% endif %}
+      </p>
+    </div>
+
+    {% if not model.system.get('smtp.user') %}
+      <div class="apple-auth__info-box">
+        <p class="apple-auth__info-title">请联系老师或管理员协助重置</p>
+        <p class="apple-auth__info-desc">{{ _('Relax and try to remember your password.') }}</p>
+      </div>
+      <div class="apple-auth__form">
+        <a href="{{ url('user_login') }}" class="apple-auth__submit apple-auth__submit--link">
+          <span>返回登录</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 10h11"/>
+            <path d="M11 5.5 15.5 10 11 14.5"/>
+          </svg>
+        </a>
+      </div>
+    {% else %}
+      <form method="POST" class="apple-auth__form">
+        <div class="apple-auth__field">
+          <input
+            id="appleLostpassMail"
+            class="apple-auth__input"
+            name="mail"
+            type="text"
+            inputmode="email"
+            placeholder=" "
+            autofocus
+            required
+            autocomplete="email"
+          >
+          <label class="apple-auth__label" for="appleLostpassMail">{{ _('Email') }}</label>
+        </div>
+
+        <button type="submit" class="apple-auth__submit">
+          <span>{{ _('Send Password Reset Email') }}</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 10h11"/>
+            <path d="M11 5.5 15.5 10 11 14.5"/>
+          </svg>
+        </button>
+
+        <div class="apple-auth__links">
+          <div class="apple-auth__signup-row">
+            <span>想起密码了？</span>
+            <a href="{{ url('user_login') }}" class="apple-auth__link">返回登录 ↗</a>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

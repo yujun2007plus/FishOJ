@@ -1,24 +1,47 @@
 /* ============================================================
- * FishOJ HomePage · 深海鎏金主题 V1
- * 覆盖 Hydro 默认首页（同名路由 homepage → fishoj_home.html）
+ * FishOJ HomePage · 深海鎏金 × 现代极简 V2
+ * 覆盖 Hydro 默认首页（同名路由 homepage → templates/main.html）
+ * 完整支持亮色与暗色主题（.theme--dark / data-mantine-color-scheme="dark"）
  * ============================================================ */
 
 .fishoj-home {
+  --fh-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --fh-navy-900: #0b1f3f;
   --fh-navy-800: #123059;
   --fh-navy-700: #19376d;
-  --fh-gold-500: var(--fishoj-gold);
+  --fh-gold-500: var(--fishoj-gold, #ffc45e);
   --fh-gold-400: #f0b429;
-  --fh-gold-300: var(--fishoj-gold);
-  --fh-gold-700: var(--fishoj-gold-ink);
-  --fh-ink: #1c2b4a;
-  --fh-muted: #5b6b8c;
-  --fh-card-border: rgba(23, 42, 84, 0.08);
-  --fh-card-shadow: 0 14px 34px -16px rgba(23, 42, 84, 0.16);
+  --fh-gold-300: var(--fishoj-gold, #ffc45e);
+  --fh-gold-700: var(--fishoj-gold-ink, #92400e);
+  --fh-blue: var(--fishoj-blue, #2f6bff);
+  --fh-surface: var(--fishoj-surface, #ffffff);
+  --fh-surface-2: var(--fishoj-surface-2, #f6f9ff);
+  --fh-ink: var(--fishoj-text, #1c2b4a);
+  --fh-muted: var(--fishoj-text-muted, #5b6b8c);
+  --fh-card-border: var(--fishoj-border, rgba(23, 42, 84, 0.08));
+  --fh-card-shadow: var(--fishoj-shadow-card, 0 14px 34px -16px rgba(23, 42, 84, 0.16));
+  --fh-card-shadow-hover: 0 22px 44px -18px rgba(23, 42, 84, 0.22);
+  --fh-heading: #0b1f3f;
+  --fh-stat-divider: rgba(23, 42, 84, 0.1);
+  --fh-notice-text: #92600a;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 16px 48px;
   color: var(--fh-ink);
+  font-family: var(--fh-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme--dark .fishoj-home,
+[data-mantine-color-scheme="dark"] .fishoj-home {
+  --fh-heading: #f2f6ff;
+  --fh-navy-700: #dbe7ff;
+  --fh-navy-800: #e8f0ff;
+  --fh-navy-900: #f5f8ff;
+  --fh-card-shadow-hover: 0 24px 48px -18px rgba(0, 0, 0, 0.7);
+  --fh-stat-divider: rgba(255, 255, 255, 0.12);
+  --fh-notice-text: #ffd98a;
 }
 
 /* ============ Hero ============ */
@@ -27,117 +50,117 @@
   overflow: hidden;
   margin-top: 24px;
   border-radius: 26px;
-  padding: 54px 52px 50px;
+  padding: 52px 52px 48px;
   background:
-    radial-gradient(680px 280px at 88% -20%, rgba(255, 196, 94, 0.16), transparent 60%),
-    radial-gradient(520px 240px at 6% 120%, rgba(47, 107, 255, 0.08), transparent 60%),
-    linear-gradient(135deg, var(--fishoj-surface) 0%, var(--fishoj-surface-2) 58%, var(--fishoj-surface-2) 100%);
+    radial-gradient(680px 280px at 88% -20%, rgba(255, 196, 94, 0.18), transparent 60%),
+    radial-gradient(520px 240px at 6% 120%, rgba(47, 107, 255, 0.1), transparent 60%),
+    linear-gradient(135deg, var(--fh-surface) 0%, var(--fh-surface-2) 100%);
   color: var(--fh-ink);
   border: 1px solid var(--fh-card-border);
   box-shadow: var(--fh-card-shadow);
 }
 .fishoj-home .fh-deco {
   position: absolute;
-  right: 56px;
-  top: 46px;
-  font-size: 92px;
-  opacity: 0.07;
+  right: 48px;
+  top: 38px;
+  opacity: 0.06;
   transform: rotate(-8deg);
   pointer-events: none;
-  color: var(--fh-navy-900);
-}
-.fishoj-home .fh-deco::after {
-  content: "🐟";
+  color: var(--fh-heading);
 }
 .fishoj-home .fh-hero-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
+  gap: 7px;
+  padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
+  font-weight: 600;
   color: var(--fh-gold-700);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  background: linear-gradient(180deg, var(--fishoj-gold-soft), var(--fishoj-gold-soft));
+  background: var(--fishoj-gold-soft, #fffbeb);
   margin-bottom: 20px;
 }
-.fishoj-home .fh-hero-tag::before {
-  content: "✦";
-  color: var(--fh-gold-500);
+.fishoj-home .fh-hero-tag svg {
+  color: var(--fh-gold-400);
+  flex-shrink: 0;
 }
 .fishoj-home .fh-hero h1 {
-  font-size: 40px;
+  font-size: 42px;
   font-weight: 800;
-  letter-spacing: 1px;
-  line-height: 1.25;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
   margin: 0 0 14px;
   border: 0;
-  color: var(--fh-navy-900);
+  color: var(--fh-heading);
 }
 .fishoj-home .fh-gold {
-  background: linear-gradient(120deg, var(--fishoj-gold), var(--fh-gold-400) 45%, var(--fishoj-gold-deep));
+  background: linear-gradient(120deg, var(--fishoj-gold, #ffc45e), var(--fh-gold-400) 45%, var(--fishoj-gold-deep, #f97316));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .fishoj-home .fh-hero p {
-  font-size: 16.5px;
+  font-size: 16px;
   color: var(--fh-muted);
   max-width: 620px;
-  line-height: 1.8;
+  line-height: 1.75;
   margin: 0;
 }
 .fishoj-home .fh-hero-actions {
   display: flex;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 28px;
   flex-wrap: wrap;
 }
 .fishoj-home .fh-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 26px;
+  padding: 12px 24px;
   border-radius: 13px;
   font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: none !important;
   cursor: pointer;
   border: none;
-  transition: all 0.22s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 .fishoj-home .fh-btn-gold {
-  color: var(--fishoj-gold-ink);
-  background: linear-gradient(135deg, var(--fh-gold-300) 0%, var(--fh-gold-500) 60%, var(--fishoj-gold-deep) 100%);
-  box-shadow: 0 12px 26px -10px rgba(255, 159, 10, 0.45);
+  color: #3d2100 !important;
+  background: linear-gradient(135deg, #ffd177 0%, #ffc45e 52%, #f97316 100%);
+  box-shadow: 0 12px 26px -10px rgba(249, 115, 22, 0.5);
 }
 .fishoj-home .fh-btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -10px rgba(255, 159, 10, 0.55);
-  color: var(--fishoj-gold-ink);
+  box-shadow: 0 16px 32px -10px rgba(249, 115, 22, 0.6);
+  color: #3d2100 !important;
 }
 .fishoj-home .fh-btn-ghost {
-  color: var(--fh-navy-700);
-  background: #fff;
-  border: 1px solid rgba(23, 42, 84, 0.14);
+  color: var(--fh-ink) !important;
+  background: var(--fh-surface);
+  border: 1px solid var(--fh-card-border);
   box-shadow: 0 4px 12px -4px rgba(23, 42, 84, 0.08);
 }
 .fishoj-home .fh-btn-ghost:hover {
-  background: var(--fishoj-surface-2);
+  background: var(--fh-surface-2);
   transform: translateY(-2px);
-  color: var(--fh-navy-900);
-  border-color: rgba(47, 107, 255, 0.35);
+  color: var(--fh-heading) !important;
+  border-color: rgba(47, 107, 255, 0.4);
 }
 .fishoj-home .fh-hero-stats {
   display: flex;
-  gap: 44px;
-  margin-top: 36px;
+  gap: 36px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fh-stat-divider);
   flex-wrap: wrap;
 }
 .fishoj-home .fh-stat b {
   display: block;
   font-size: 26px;
-  color: var(--fh-navy-700);
+  letter-spacing: -0.02em;
+  color: var(--fh-heading);
   font-weight: 800;
 }
 .fishoj-home .fh-stat span {
@@ -149,144 +172,172 @@
 .fishoj-home .fh-section-head {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 14px;
-  margin: 42px 4px 20px;
+  flex-wrap: wrap;
+  margin: 42px 4px 18px;
 }
 .fishoj-home .fh-section-head h2 {
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.01em;
   margin: 0;
   border: 0;
-  background: linear-gradient(120deg, var(--fh-navy-800) 30%, var(--fh-navy-700));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--fh-heading);
+}
+.fishoj-home .fh-section-sub {
+  font-size: 13.5px;
+  color: var(--fh-muted);
 }
 
 /* ============ 双 AI 卡片 ============ */
 .fishoj-home .fh-ai-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  gap: 20px;
 }
 .fishoj-home .fh-ai-card {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 30px 30px 26px;
-  background: #fff;
+  background: var(--fh-surface);
   border: 1px solid var(--fh-card-border);
   box-shadow: var(--fh-card-shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 .fishoj-home .fh-ai-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 22px 44px -18px rgba(23, 42, 84, 0.24);
+  transform: translateY(-4px);
+  box-shadow: var(--fh-card-shadow-hover);
 }
 .fishoj-home .fh-ai-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 5px;
+  height: 4px;
 }
 .fishoj-home .fh-assistant::before {
-  background: linear-gradient(90deg, var(--fishoj-blue), #7c9bff);
+  background: linear-gradient(90deg, var(--fh-blue), #7c9bff);
 }
 .fishoj-home .fh-analysis::before {
-  background: linear-gradient(90deg, var(--fh-gold-400), var(--fishoj-gold-deep));
+  background: linear-gradient(90deg, var(--fh-gold-400), var(--fishoj-gold-deep, #f97316));
 }
 .fishoj-home .fh-ai-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 17px;
-  display: flex;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 27px;
   margin-bottom: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 22px -8px rgba(23, 42, 84, 0.3);
 }
 .fishoj-home .fh-assistant .fh-ai-icon {
-  background: linear-gradient(135deg, #eef1ff, #dde5ff);
+  background: rgba(47, 107, 255, 0.12);
+  color: var(--fh-blue);
 }
 .fishoj-home .fh-analysis .fh-ai-icon {
-  background: linear-gradient(135deg, var(--fishoj-gold-soft), var(--fishoj-gold-soft));
+  background: var(--fishoj-gold-soft, #fffbeb);
+  color: var(--fishoj-gold-deep, #f97316);
+}
+.theme--dark .fishoj-home .fh-assistant .fh-ai-icon,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-assistant .fh-ai-icon {
+  background: rgba(105, 177, 255, 0.16);
+  color: #8bb8ff;
+}
+.theme--dark .fishoj-home .fh-analysis .fh-ai-icon,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-analysis .fh-ai-icon {
+  color: #ffc45e;
 }
 .fishoj-home .fh-ai-card h3 {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   margin: 0 0 4px;
   border: 0;
+  color: var(--fh-heading);
 }
 .fishoj-home .fh-en {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--fh-muted);
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 .fishoj-home .fh-ai-card p {
   font-size: 14.5px;
   color: var(--fh-muted);
-  line-height: 1.75;
+  line-height: 1.72;
   margin: 12px 0 18px;
 }
 .fishoj-home .fh-ai-points {
   list-style: none;
   margin: 0 0 22px;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .fishoj-home .fh-ai-points li {
   font-size: 14px;
   color: var(--fh-ink);
-  padding: 4px 0 4px 26px;
+  padding: 2px 0 2px 24px;
   position: relative;
+  line-height: 1.55;
+}
+.fishoj-home .fh-ai-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 .fishoj-home .fh-assistant .fh-ai-points li::before {
-  content: "💬";
-  position: absolute;
-  left: 0;
-  top: 4px;
-  font-size: 14px;
+  background: var(--fh-blue);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.16);
 }
 .fishoj-home .fh-analysis .fh-ai-points li::before {
-  content: "📊";
-  position: absolute;
-  left: 0;
-  top: 4px;
-  font-size: 14px;
+  background: var(--fishoj-gold-deep, #f97316);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
 }
 .fishoj-home .fh-ai-go {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  padding: 10px 20px;
   border-radius: 12px;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .fishoj-home .fh-assistant .fh-ai-go {
-  color: var(--fishoj-navy-2);
-  background: rgba(79, 103, 255, 0.1);
-  border: 1px solid rgba(79, 103, 255, 0.35);
+  color: var(--fh-blue) !important;
+  background: rgba(47, 107, 255, 0.1);
+  border: 1px solid rgba(47, 107, 255, 0.28);
+}
+.theme--dark .fishoj-home .fh-assistant .fh-ai-go,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-assistant .fh-ai-go {
+  color: #8bb8ff !important;
+  background: rgba(105, 177, 255, 0.14);
+  border-color: rgba(105, 177, 255, 0.3);
 }
 .fishoj-home .fh-assistant .fh-ai-go:hover {
-  background: var(--fishoj-blue);
-  color: #fff;
+  background: var(--fh-blue);
+  border-color: var(--fh-blue);
+  color: #fff !important;
 }
 .fishoj-home .fh-analysis .fh-ai-go {
-  color: var(--fh-gold-700);
+  color: var(--fh-gold-700) !important;
   background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.35);
 }
 .fishoj-home .fh-analysis .fh-ai-go:hover {
-  background: linear-gradient(135deg, var(--fh-gold-400), var(--fishoj-gold-deep));
-  color: #fff;
+  background: linear-gradient(135deg, var(--fh-gold-400), var(--fishoj-gold-deep, #f97316));
+  border-color: transparent;
+  color: #fff !important;
 }
 .fishoj-home .fh-ai-go .fh-arr {
-  transition: transform 0.2s;
+  transition: transform 0.2s ease;
 }
 .fishoj-home .fh-ai-go:hover .fh-arr {
   transform: translateX(4px);
@@ -296,18 +347,24 @@
   top: 24px;
   right: 24px;
   font-size: 12px;
-  font-weight: 700;
-  padding: 5px 12px;
+  font-weight: 600;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 .fishoj-home .fh-assistant .fh-ai-badge {
-  color: var(--fishoj-navy-2);
-  background: rgba(79, 103, 255, 0.1);
-  border: 1px solid rgba(79, 103, 255, 0.3);
+  color: var(--fh-blue);
+  background: rgba(47, 107, 255, 0.1);
+  border: 1px solid rgba(47, 107, 255, 0.25);
+}
+.theme--dark .fishoj-home .fh-assistant .fh-ai-badge,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-assistant .fh-ai-badge {
+  color: #8bb8ff;
+  background: rgba(105, 177, 255, 0.14);
+  border-color: rgba(105, 177, 255, 0.28);
 }
 .fishoj-home .fh-analysis .fh-ai-badge {
   color: var(--fh-gold-700);
-  background: rgba(245, 158, 11, 0.12);
+  background: var(--fishoj-gold-soft, #fffbeb);
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
@@ -315,34 +372,67 @@
 .fishoj-home .fh-quick-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 .fishoj-home .fh-quick-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
-  background: #fff;
-  border-radius: 17px;
+  background: var(--fh-surface);
+  border-radius: 18px;
   padding: 22px;
   border: 1px solid var(--fh-card-border);
   box-shadow: var(--fh-card-shadow);
-  text-decoration: none;
-  color: var(--fh-ink);
-  transition: transform 0.22s, box-shadow 0.22s;
+  text-decoration: none !important;
+  color: var(--fh-ink) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .fishoj-home .fh-quick-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px -16px rgba(23, 42, 84, 0.26);
-  color: var(--fh-ink);
+  box-shadow: var(--fh-card-shadow-hover);
+  border-color: rgba(47, 107, 255, 0.35);
+  color: var(--fh-heading) !important;
 }
 .fishoj-home .fh-q-icon {
-  font-size: 26px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
 }
+.fishoj-home .fh-q-icon--blue {
+  background: rgba(47, 107, 255, 0.12);
+  color: #2f6bff;
+}
+.fishoj-home .fh-q-icon--indigo {
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+}
+.fishoj-home .fh-q-icon--teal {
+  background: rgba(14, 165, 233, 0.12);
+  color: #0284c7;
+}
+.fishoj-home .fh-q-icon--gold {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+.theme--dark .fishoj-home .fh-q-icon--blue,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-q-icon--blue { color: #8bb8ff; }
+.theme--dark .fishoj-home .fh-q-icon--indigo,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-q-icon--indigo { color: #a5b4fc; }
+.theme--dark .fishoj-home .fh-q-icon--teal,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-q-icon--teal { color: #38bdf8; }
+.theme--dark .fishoj-home .fh-q-icon--gold,
+[data-mantine-color-scheme="dark"] .fishoj-home .fh-q-icon--gold { color: #ffc45e; }
 .fishoj-home .fh-quick-card b {
   font-size: 16px;
+  font-weight: 700;
+  color: var(--fh-heading);
 }
-.fishoj-home .fh-quick-card span {
+.fishoj-home .fh-quick-card span:last-child {
   font-size: 13px;
   color: var(--fh-muted);
 }
@@ -351,15 +441,26 @@
 .fishoj-home .fh-notice {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 26px;
-  padding: 15px 22px;
-  border-radius: 15px;
-  border: 1px solid var(--fishoj-gold-soft-border);
-  background: linear-gradient(180deg, var(--fishoj-gold-soft), var(--fishoj-gold-soft));
-  box-shadow: 0 8px 20px -12px rgba(245, 158, 11, 0.45);
-  font-size: 14.5px;
-  color: #92600a;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--fishoj-gold-soft-border, #fde3a7);
+  background: var(--fishoj-gold-soft, #fffbeb);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fh-notice-text);
+}
+.fishoj-home .fh-notice-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--fishoj-gold-deep, #f97316);
 }
 .fishoj-home .fh-notice b {
   color: var(--fh-gold-700);
@@ -373,7 +474,7 @@
   font-size: 13px;
 }
 .fishoj-home .fh-footer b {
-  color: var(--fh-navy-700);
+  color: var(--fh-heading);
 }
 
 /* ============ 响应式 ============ */
@@ -385,13 +486,22 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .fishoj-home .fh-hero {
-    padding: 36px 26px 34px;
+    padding: 34px 24px 32px;
   }
   .fishoj-home .fh-hero h1 {
     font-size: 30px;
   }
+  .fishoj-home .fh-hero-stats {
+    gap: 24px;
+  }
   .fishoj-home .fh-deco {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .fishoj-home .fh-quick-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -399,7 +509,7 @@
 @keyframes fh-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -410,10 +520,10 @@
 .fishoj-home .fh-ai-card,
 .fishoj-home .fh-quick-card,
 .fishoj-home .fh-notice {
-  animation: fh-rise 0.6s ease both;
+  animation: fh-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .fishoj-home .fh-ai-card:nth-child(2) {
-  animation-delay: 0.12s;
+  animation-delay: 0.08s;
 }
 @media (prefers-reduced-motion: reduce) {
   .fishoj-home * {
