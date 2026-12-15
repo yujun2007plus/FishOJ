@@ -1,0 +1,4670 @@
+/* ===== theme.css ===== */
+/* ============================================================
+   FishOJ 全局主题 · 深海鎏金 (Deep-Sea Gilded)
+   通过覆盖 Hydro / Mantine 设计令牌，将整站默认页面
+   （题目列表、训练计划、讨论、排名、用户页等）统一为
+   深蓝 (#0b2447 ~ #2f6bff) + 鎏金 (#ffc45e / #f97316)
+   仅改配色，不改动任何功能逻辑。
+   ============================================================ */
+
+:root {
+  /* —— 鎏金点缀色（供组件引用）——
+     全部令牌加 !important，确保无论加载顺序都覆盖 Hydro 默认主题 */
+  --fishoj-gold: #ffc45e !important;
+  --fishoj-gold-deep: #f97316 !important;
+  --fishoj-navy: #0b2447 !important;
+  --fishoj-navy-2: #19376d !important;
+  --fishoj-blue: #2f6bff !important;
+
+  /* —— 覆盖 Mantine 主色阶：原 blue → 深海蓝 —— */
+  --mantine-color-blue-0: #eef3ff !important;
+  --mantine-color-blue-1: #d9e4ff !important;
+  --mantine-color-blue-2: #b9d0ff !important;
+  --mantine-color-blue-3: #8fb4ff !important;
+  --mantine-color-blue-4: #5e8dff !important;
+  --mantine-color-blue-5: #3f74ff !important;
+  --mantine-color-blue-6: #2f6bff !important; /* primary 主色 */
+  --mantine-color-blue-7: #1f57e6 !important; /* hover */
+  --mantine-color-blue-8: #1746c2 !important; /* active */
+  --mantine-color-blue-9: #0b2447 !important; /* 深海军蓝（暗色模式表面） */
+
+  /* primary 派生令牌显式跟随主色阶 */
+  --mantine-primary-color-filled: var(--mantine-color-blue-6) !important;
+  --mantine-primary-color-filled-hover: var(--mantine-color-blue-7) !important;
+  --mantine-primary-color-light: var(--mantine-color-blue-0) !important;
+  --mantine-primary-color-light-hover: var(--mantine-color-blue-1) !important;
+  --mantine-primary-color-light-color: var(--mantine-color-blue-7) !important;
+  --mantine-primary-color-0: var(--mantine-color-blue-0) !important;
+  --mantine-primary-color-1: var(--mantine-color-blue-1) !important;
+  --mantine-primary-color-2: var(--mantine-color-blue-2) !important;
+  --mantine-primary-color-3: var(--mantine-color-blue-3) !important;
+  --mantine-primary-color-4: var(--mantine-color-blue-4) !important;
+  --mantine-primary-color-5: var(--mantine-color-blue-5) !important;
+  --mantine-primary-color-6: var(--mantine-color-blue-6) !important;
+  --mantine-primary-color-7: var(--mantine-color-blue-7) !important;
+  --mantine-primary-color-8: var(--mantine-color-blue-8) !important;
+  --mantine-primary-color-9: var(--mantine-color-blue-9) !important;
+}
+
+/* —— 顶部导航样式已独立抽离至 nav_apple.css（Apple 毛玻璃极简导航）—— */
+
+/* —— 下拉菜单选中 / 悬停 —— */
+.menu__item--active > .menu__link,
+.menu__link:hover {
+  color: var(--fishoj-gold-deep) !important;
+}
+
+/* —— 正文链接悬停鎏金（基础链接色由 primary 令牌统一为深海蓝）—— */
+a:hover {
+  color: var(--fishoj-gold-deep) !important;
+}
+
+/* —— 区块标题鎏金下划线 —— */
+.section__title {
+  border-bottom: 2px solid var(--fishoj-gold) !important;
+  padding-bottom: 4px;
+}
+
+/* —— 卡片 / 面板悬停鎏金描边 —— */
+.paper:hover,
+.card:hover {
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: 0 6px 22px rgba(47, 107, 255, 0.18) !important;
+}
+
+/* —— 重点高亮（选中项、当前页指示）统一深海蓝 —— */
+.tab--active,
+.pagination__item--active {
+  color: var(--fishoj-blue) !important;
+  border-color: var(--fishoj-blue) !important;
+}
+
+/* 管理页：沿用首页的深海蓝、鎏金与轻量卡片语言（自动适配暗色令牌） */
+.fishoj-manage {
+  max-width: 1040px;
+  margin: 24px auto 48px;
+  color: var(--fishoj-text);
+}
+
+.fishoj-manage > .section__header {
+  margin-bottom: 16px;
+}
+
+.fishoj-manage > .section__header .section__title {
+  margin: 0;
+  color: var(--fishoj-text);
+  border-bottom-color: var(--fishoj-gold) !important;
+}
+
+.fishoj-manage__body {
+  padding: 28px !important;
+  border: 1px solid var(--fishoj-border);
+  border-radius: 20px;
+  background: var(--fishoj-surface);
+  box-shadow: var(--fishoj-shadow-card);
+}
+
+.fishoj-manage__intro {
+  margin: 0 0 24px;
+  color: var(--fishoj-text-muted);
+  line-height: 1.75;
+}
+
+.fishoj-manage__toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 28px;
+  border: 1px solid var(--fishoj-border-strong);
+  border-radius: 14px;
+  background: var(--fishoj-surface-2);
+}
+
+.fishoj-manage__toolbar .fishoj-manage__field {
+  flex: 1;
+  margin: 0;
+}
+
+.fishoj-manage__toolbar input,
+.fishoj-manage__form input,
+.fishoj-manage textarea {
+  border-color: var(--fishoj-border-input) !important;
+  border-radius: 10px !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.fishoj-manage__toolbar input:focus,
+.fishoj-manage__form input:focus,
+.fishoj-manage textarea:focus {
+  border-color: var(--fishoj-blue) !important;
+  box-shadow: var(--fishoj-focus-ring) !important;
+}
+
+.fishoj-manage__subtitle {
+  margin: 0 0 14px;
+  color: var(--fishoj-text-strong);
+  font-size: 19px;
+}
+
+.fishoj-manage .data-table {
+  overflow: hidden;
+  border: 1px solid var(--fishoj-border-table);
+  border-radius: 12px;
+}
+
+.fishoj-manage .data-table th {
+  color: var(--fishoj-text-strong);
+  background: var(--fishoj-surface-2);
+}
+
+.fishoj-manage__status {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--fishoj-text-muted);
+  background: var(--fishoj-surface-3);
+  font-size: 12px;
+}
+
+.fishoj-manage__status.is-on {
+  color: var(--fishoj-success);
+  background: var(--fishoj-success-soft);
+}
+
+.fishoj-manage__link { font-weight: 600; }
+
+.fishoj-manage__empty {
+  padding: 34px 20px;
+  color: var(--fishoj-text-faint);
+  text-align: center;
+  border: 1px dashed var(--fishoj-border-dashed);
+  border-radius: 12px;
+  background: var(--fishoj-surface-2);
+}
+
+.fishoj-manage__notice {
+  margin: 0 0 22px !important;
+  border-left: 4px solid var(--fishoj-gold) !important;
+  border-radius: 0 12px 12px 0;
+  background: var(--fishoj-gold-soft) !important;
+  color: var(--fishoj-gold-ink) !important;
+}
+
+.fishoj-manage__field {
+  color: var(--fishoj-text-strong);
+  font-weight: 600;
+}
+
+.fishoj-manage__field input { margin-top: 7px; font-weight: 400; }
+.fishoj-manage__help { margin: 20px 0 0; line-height: 1.7; }
+.fishoj-manage__breadcrumb { margin: 0 0 20px; color: var(--fishoj-text-faint); }
+.fishoj-manage__breadcrumb a { font-weight: 600; }
+.fishoj-manage__demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding: 16px 18px;
+  border: 1px solid var(--fishoj-gold-soft-border);
+  border-radius: 14px;
+  background: var(--fishoj-gold-soft);
+}
+.fishoj-manage__demo strong,
+.fishoj-manage__demo span { display: block; }
+.fishoj-manage__demo strong { color: var(--fishoj-gold-ink); }
+.fishoj-manage__demo span { margin-top: 3px; color: var(--fishoj-gold-ink-2); font-size: 13px; }
+.fishoj-manage__switches {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--fishoj-surface-2);
+  color: var(--fishoj-text-strong);
+  font-weight: 600;
+}
+.fishoj-manage__editor > p { margin-bottom: 7px; color: var(--fishoj-text-strong); font-weight: 600; }
+.fishoj-manage__editor > p small { color: var(--fishoj-text-faint); font-weight: 400; }
+.fishoj-manage__editor textarea { width: 100%; font-family: inherit; }
+.fishoj-manage__editor .fishoj-manage__subtitle { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--fishoj-border-soft); }
+
+@media (max-width: 640px) {
+  .fishoj-manage { margin-top: 14px; }
+  .fishoj-manage__body { padding: 20px 16px !important; }
+  .fishoj-manage__toolbar { align-items: stretch; flex-direction: column; }
+  .fishoj-manage__toolbar .button { width: 100%; }
+  .fishoj-manage__demo { align-items: stretch; flex-direction: column; }
+  .fishoj-manage__switches { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+/* ============================================================
+   FishOJ 深海鎏金 · UI 创新补充 Token（叠加于 v3 基线，不改动原 :root）
+   来源：FishOjTheme/frontend/theme.css（fork/main），仅补充缺失变量
+   ============================================================ */
+
+/* —— 亮色补充（含明暗共用几何/品牌 + 亮色语义）—— */
+:root {
+  --fishoj-gold: #ffc45e !important;
+  --fishoj-gold-deep: #f97316 !important;
+  --fishoj-navy: #0b2447 !important;
+  --fishoj-navy-2: #19376d !important;
+  --fishoj-blue: #2f6bff !important;
+  --fishoj-blue-soft: #69b1ff !important;
+  --fishoj-space-1: 4px;
+  --fishoj-space-2: 8px;
+  --fishoj-space-3: 12px;
+  --fishoj-space-4: 16px;
+  --fishoj-space-5: 20px;
+  --fishoj-space-6: 24px;
+  --fishoj-space-8: 32px;
+  --fishoj-space-10: 40px;
+  --fishoj-space-12: 48px;
+  --fishoj-radius-xs: 6px;
+  --fishoj-radius-sm: 8px;
+  --fishoj-radius-md: 10px;
+  --fishoj-radius-lg: 14px;
+  --fishoj-radius-xl: 20px;
+  --fishoj-radius-pill: 999px;
+  --fishoj-font-xs: 12px;
+  --fishoj-font-sm: 13px;
+  --fishoj-font-md: 14px;
+  --fishoj-font-lg: 17px;
+  --fishoj-font-xl: 19px;
+  --fishoj-font-2xl: 24px;
+  --fishoj-leading: 1.7;
+  --fishoj-duration-fast: 0.15s;
+  --fishoj-duration-base: 0.2s;
+  --fishoj-duration-slow: 0.3s;
+  --fishoj-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --fishoj-bg: #f6f8fc !important;
+  --fishoj-surface: #ffffff !important;
+  --fishoj-surface-2: #f6f9ff !important;
+  --fishoj-surface-3: #f1f3f6 !important;
+  --fishoj-border: rgba(23, 42, 84, 0.09) !important;
+  --fishoj-border-soft: #e8edf5 !important;
+  --fishoj-border-strong: #d9e4ff !important;
+  --fishoj-border-input: #d7dfed !important;
+  --fishoj-border-dashed: #cbd5e1 !important;
+  --fishoj-border-table: #e6ebf3 !important;
+  --fishoj-text: #1c2b4a !important;
+  --fishoj-text-strong: #33456b !important;
+  --fishoj-text-muted: #5b6b8c !important;
+  --fishoj-text-faint: #7a879f !important;
+  --fishoj-gold-soft: #fffbeb !important;
+  --fishoj-gold-soft-border: #fde3a7 !important;
+  --fishoj-gold-ink: #92400e !important;
+  --fishoj-gold-ink-2: #9a6b24 !important;
+  --fishoj-success: #166534 !important;
+  --fishoj-success-soft: #dcfce7 !important;
+  --fishoj-shadow-card: 0 14px 34px -16px rgba(23, 42, 84, 0.18) !important;
+  --fishoj-shadow-hover: 0 6px 22px rgba(47, 107, 255, 0.18) !important;
+  --fishoj-focus-ring: 0 0 0 3px rgba(47, 107, 255, 0.12) !important;
+}
+
+/* —— 暗色补充（仅覆盖明暗不同的语义色）—— */
+.theme--dark,
+  [data-mantine-color-scheme="dark"] {
+  --fishoj-bg: #0a1424 !important;
+  --fishoj-surface: #101d33 !important;
+  --fishoj-blue-soft: #9cc4ff !important;
+  --fishoj-surface-2: #14243d !important;
+  --fishoj-surface-3: #182a47 !important;
+  --fishoj-border: rgba(255, 255, 255, 0.09) !important;
+  --fishoj-border-soft: rgba(255, 255, 255, 0.07) !important;
+  --fishoj-border-strong: rgba(255, 196, 94, 0.22) !important;
+  --fishoj-border-input: #22375a !important;
+  --fishoj-border-dashed: #2c4468 !important;
+  --fishoj-border-table: rgba(255, 255, 255, 0.08) !important;
+  --fishoj-text: #e6eefc !important;
+  --fishoj-text-strong: #cdd9f0 !important;
+  --fishoj-text-muted: #93a6c9 !important;
+  --fishoj-text-faint: #6f83a8 !important;
+  --fishoj-gold-soft: rgba(255, 196, 94, 0.10) !important;
+  --fishoj-gold-soft-border: rgba(255, 196, 94, 0.30) !important;
+  --fishoj-gold-ink: #ffd98a !important;
+  --fishoj-gold-ink-2: var(--fishoj-gold) !important;
+  --fishoj-success: #4ade80 !important;
+  --fishoj-success-soft: rgba(74, 222, 128, 0.14) !important;
+  --fishoj-shadow-card: 0 14px 34px -16px rgba(0, 0, 0, 0.55) !important;
+  --fishoj-shadow-hover: 0 8px 26px rgba(255, 196, 94, 0.16) !important;
+  --fishoj-focus-ring: 0 0 0 3px rgba(255, 196, 94, 0.18) !important;
+}
+
+/* —— 补充：gold-2 / text-2 / text-3（gilded 文件引用但此前未定义，此处补齐以统一主题）—— */
+:root {
+  --fishoj-gold-2: #e6c877;
+  --fishoj-text-2: #5a6a8a;
+  --fishoj-text-3: #8d9ab5;
+}
+.theme--dark,
+  [data-mantine-color-scheme="dark"] {
+  --fishoj-gold-2: #ffd98a;
+  --fishoj-text-2: #9aa7c2;
+  --fishoj-text-3: #7c8db0;
+}
+
+/* ===== nav_apple.css ===== */
+/* ============================================================
+   FishOJ · 现代毛玻璃顶部导航栏 (nav_apple.css)
+   设计语言：Apple / macOS 通透毛玻璃 + 微圆角柔光胶囊 + 克制精巧的选中指示
+   兼顾亮色（默认）与暗色模式（.theme--dark），高度保持 46px 与 ProblemIde 严丝合缝。
+   ============================================================ */
+
+/* —— 全局容器与毛玻璃材质 —— */
+.nav {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02), 0 8px 24px -18px rgba(15, 23, 42, 0.16) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme--dark .nav,
+[data-mantine-color-scheme="dark"] .nav {
+  background: rgba(15, 20, 32, 0.80) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 28px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+.nav--shadow {
+  display: none !important;
+}
+
+/* —— 品牌 Logo —— */
+.nav__logo-link {
+  display: inline-flex !important;
+  align-items: center;
+  height: 30px;
+  text-decoration: none !important;
+  padding: 0 14px 0 0 !important;
+  margin-right: 6px;
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+  transition: opacity 0.18s ease;
+}
+
+.nav__logo-link:hover {
+  opacity: 0.85;
+}
+
+.theme--dark .nav__logo-link,
+[data-mantine-color-scheme="dark"] .nav__logo-link {
+  border-right-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav__logo,
+.nav__logo--fishoj {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.nav__logo-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.24));
+}
+
+.nav__logo-text {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+.nav__logo-text > span {
+  color: #0071e3 !important;
+}
+
+.theme--dark .nav__logo-text,
+[data-mantine-color-scheme="dark"] .nav__logo-text {
+  color: #f8fafc !important;
+}
+
+.theme--dark .nav__logo-text > span,
+[data-mantine-color-scheme="dark"] .nav__logo-text > span {
+  color: #60a5fa !important;
+}
+
+/* —— 桌面端 Flex 布局与胶囊导航项（保持 46px 高度与 ProblemIde 对齐） —— */
+@media only screen and (min-width: 601px) {
+  .nav {
+    height: 46px !important;
+  }
+
+  .nav--placeholder {
+    height: 46px !important;
+  }
+
+  .nav > .row {
+    height: 100%;
+  }
+
+  .nav > .row > .columns {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px !important;
+    gap: 12px;
+  }
+
+  .nav > .row > .columns::before,
+  .nav > .row > .columns::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .nav__list--main,
+  .nav__list--secondary {
+    float: none !important;
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+  }
+
+  .nav__list--main::before,
+  .nav__list--main::after,
+  .nav__list--secondary::before,
+  .nav__list--secondary::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .nav__list-item {
+    float: none !important;
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  /* 清除 Hydro 原生粉红顶线 / 发光伪元素 / 粗黄底线 / 生硬灰块 */
+  .nav .nav__item,
+  .nav .nav__item--round {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px !important;
+    line-height: 30px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: rgba(15, 23, 42, 0.72) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.12s ease !important;
+  }
+
+  .nav .nav__item::before,
+  .nav .nav__item.nav--active::before,
+  .nav .nav__item:hover::before {
+    display: none !important;
+    content: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 悬停态：柔和透明灰胶囊，绝不出现通顶大灰块 */
+  .nav .nav__item:hover {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.055) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 选中态：柔和冰蓝胶囊 + 底部居中 16px 精致圆角短指示条 */
+  .nav .nav__item.nav--active,
+  .nav .nav__item.nav--active:hover {
+    color: #0066cc !important;
+    font-weight: 600 !important;
+    background: rgba(0, 113, 227, 0.09) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .nav .nav__item.nav--active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 2px;
+    border-radius: 999px;
+    background: #0071e3;
+    pointer-events: none;
+  }
+
+  /* 暗色模式导航项 */
+  .theme--dark .nav .nav__item,
+  .theme--dark .nav .nav__item--round,
+  [data-mantine-color-scheme="dark"] .nav .nav__item,
+  [data-mantine-color-scheme="dark"] .nav .nav__item--round {
+    color: rgba(241, 245, 249, 0.74) !important;
+  }
+
+  .theme--dark .nav .nav__item:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+  }
+
+  .theme--dark .nav .nav__item.nav--active,
+  .theme--dark .nav .nav__item.nav--active:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active:hover {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.18) !important;
+  }
+
+  .theme--dark .nav .nav__item.nav--active::after,
+  [data-mantine-color-scheme="dark"] .nav .nav__item.nav--active::after {
+    background: #60a5fa;
+  }
+
+  /* 右侧「登录」按钮：Apple 系统蓝精致胶囊主按钮，与普通导航项拉开层级 */
+  .nav .nav__item[name="nav_login"] {
+    background: #0071e3 !important;
+    color: #ffffff !important;
+    padding: 0 15px !important;
+    font-weight: 500 !important;
+  }
+
+  .nav .nav__item[name="nav_login"]:hover {
+    background: #0077ed !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28) !important;
+  }
+
+  .nav .nav__item[name="nav_login"]:active {
+    transform: scale(0.97);
+  }
+
+  .theme--dark .nav .nav__item[name="nav_login"],
+  [data-mantine-color-scheme="dark"] .nav .nav__item[name="nav_login"] {
+    background: #0a84ff !important;
+    color: #ffffff !important;
+  }
+
+  .theme--dark .nav .nav__item[name="nav_login"]:hover,
+  [data-mantine-color-scheme="dark"] .nav .nav__item[name="nav_login"]:hover {
+    background: #2492ff !important;
+    box-shadow: 0 4px 14px rgba(10, 132, 255, 0.35) !important;
+  }
+
+  /* 图标微调 */
+  .nav .nav__item .icon {
+    font-size: 14px;
+    opacity: 0.78;
+    line-height: 1;
+  }
+}
+
+/* —— 下拉菜单：macOS 毛玻璃悬浮卡片风格 —— */
+.nav__dropdown.menu,
+.nav__dropdown .menu {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+  min-width: 156px;
+}
+
+.theme--dark .nav__dropdown.menu,
+.theme--dark .nav__dropdown .menu,
+[data-mantine-color-scheme="dark"] .nav__dropdown.menu,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu {
+  background: rgba(28, 28, 30, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+.nav__dropdown .menu__link {
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  font-size: 13.5px !important;
+  color: #1d1d1f !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.nav__dropdown .menu__link:hover {
+  background: rgba(0, 113, 227, 0.10) !important;
+  color: #0066cc !important;
+}
+
+.theme--dark .nav__dropdown .menu__link,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__link {
+  color: #f5f5f7 !important;
+}
+
+.theme--dark .nav__dropdown .menu__link:hover,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__link:hover {
+  background: rgba(10, 132, 255, 0.22) !important;
+  color: #60a5fa !important;
+}
+
+.nav__dropdown .menu__seperator {
+  margin: 5px 8px !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+.theme--dark .nav__dropdown .menu__seperator,
+[data-mantine-color-scheme="dark"] .nav__dropdown .menu__seperator {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* —— 移动端顶栏与侧滑抽屉 —— */
+.header--mobile-fishoj {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.header--mobile-fishoj .header--mobile__brand {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  text-decoration: none !important;
+}
+
+.header--mobile-fishoj .hamburger-inner,
+.header--mobile-fishoj .hamburger-inner::before,
+.header--mobile-fishoj .hamburger-inner::after {
+  background-color: #1d1d1f !important;
+}
+
+.theme--dark .header--mobile-fishoj,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj {
+  background: rgba(15, 20, 32, 0.86) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.theme--dark .header--mobile-fishoj .hamburger-inner,
+.theme--dark .header--mobile-fishoj .hamburger-inner::before,
+.theme--dark .header--mobile-fishoj .hamburger-inner::after,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner::before,
+[data-mantine-color-scheme="dark"] .header--mobile-fishoj .hamburger-inner::after {
+  background-color: #f5f5f7 !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .nav.slideout-menu {
+    background: #161b26 !important;
+    border-bottom: 0 !important;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.35) !important;
+    padding-top: 8px;
+  }
+
+  .nav.slideout-menu .nav__logo-link {
+    display: none !important;
+  }
+
+  .nav.slideout-menu .nav__item {
+    color: rgba(241, 245, 249, 0.82) !important;
+    border: 0 !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .nav.slideout-menu .nav__item::before,
+  .nav.slideout-menu .nav__item::after {
+    display: none !important;
+  }
+
+  .nav.slideout-menu .nav__item:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .nav.slideout-menu .nav__item.nav--active {
+    color: #60a5fa !important;
+    border-left-color: #0a84ff !important;
+    background: rgba(10, 132, 255, 0.14) !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* ===== tags_sidebar.css ===== */
+/* ============================================================
+   FishOJ 题库标签 · 三维分组样式（来源/赛事/知识点）
+   配色：来源→灰(弱)  赛事→蓝  知识点→金(重点)
+   ============================================================ */
+
+.fishoj-tag-group {
+  margin: 10px 0 !important;
+  border: 1px solid rgba(140, 150, 170, 0.22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  overflow: hidden !important;
+}
+html.theme--dark .fishoj-tag-group,
+[data-mantine-color-scheme="dark"] .fishoj-tag-group {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.fishoj-tag-group__head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+  text-align: left !important;
+}
+.fishoj-tag-group__dot {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  flex: none !important;
+}
+.fishoj-tag-group__title {
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em !important;
+}
+.fishoj-tag-group__count {
+  font-size: 11px !important;
+  color: #8a93a6 !important;
+  background: rgba(140, 150, 170, 0.16) !important;
+  border-radius: 999px !important;
+  padding: 1px 7px !important;
+}
+.fishoj-tag-group__chevron {
+  margin-left: auto !important;
+  transition: transform 0.2s !important;
+  color: #8a93a6 !important;
+}
+.fishoj-tag-group.collapsed .fishoj-tag-group__chevron {
+  transform: rotate(-90deg) !important;
+}
+.fishoj-tag-group__body {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 0 12px 12px !important;
+}
+.fishoj-tag-group.collapsed .fishoj-tag-group__body {
+  display: none !important;
+}
+
+/* 标签 chip 基础（覆盖 Hydro 默认 tag 配色） */
+.fishoj-tag-group__body > * {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.15s !important;
+}
+.fishoj-tag__prefix {
+  opacity: 0.5 !important;
+  font-weight: 400 !important;
+  margin-right: 1px !important;
+}
+
+/* —— 各维度分色 —— */
+.fishoj-tag-group--source .fishoj-tag-group__dot { background: #8a93a6 !important; }
+.fishoj-tag-group--source .fishoj-tag-group__body > * {
+  color: #5b6577 !important;
+  background: rgba(140, 150, 170, 0.14) !important;
+  border-color: rgba(140, 150, 170, 0.30) !important;
+}
+.fishoj-tag-group--event .fishoj-tag-group__dot { background: #2f6bff !important; }
+.fishoj-tag-group--event .fishoj-tag-group__body > * {
+  color: #1f57e6 !important;
+  background: rgba(47, 107, 255, 0.12) !important;
+  border-color: rgba(47, 107, 255, 0.34) !important;
+}
+.fishoj-tag-group--knowledge .fishoj-tag-group__dot { background: #f97316 !important; }
+.fishoj-tag-group--knowledge .fishoj-tag-group__body > * {
+  color: #b45309 !important;
+  background: rgba(255, 196, 94, 0.18) !important;
+  border-color: rgba(249, 115, 22, 0.40) !important;
+  font-weight: 600 !important;
+}
+
+/* —— 暗色微调 —— */
+html.theme--dark .fishoj-tag-group--source .fishoj-tag-group__body > *,
+[data-mantine-color-scheme="dark"] .fishoj-tag-group--source .fishoj-tag-group__body > * {
+  color: #c2c9d6 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html.theme--dark .fishoj-tag-group--event .fishoj-tag-group__body > *,
+[data-mantine-color-scheme="dark"] .fishoj-tag-group--event .fishoj-tag-group__body > * {
+  color: #9bc0ff !important;
+  background: rgba(47, 107, 255, 0.18) !important;
+  border-color: rgba(47, 107, 255, 0.40) !important;
+}
+html.theme--dark .fishoj-tag-group--knowledge .fishoj-tag-group__body > *,
+[data-mantine-color-scheme="dark"] .fishoj-tag-group--knowledge .fishoj-tag-group__body > * {
+  color: #ffd27a !important;
+  background: rgba(255, 196, 94, 0.16) !important;
+  border-color: rgba(249, 115, 22, 0.45) !important;
+}
+
+/* hover */
+.fishoj-tag-group__body > *:hover {
+  filter: brightness(1.05) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ===== pages_gilded.css ===== */
+/* ============================================================
+   FishOJ · 深海鎏金 · 通用共享覆盖层（pages_gilded.css）
+   作用：全站公共壳组件（表格 / 输入框 / 警示条 / 侧栏菜单激活态）
+   边界：题库列表页(problem_main) 由 yujun 负责，此处不覆盖它的
+        专属样式；卡片形状变化放到各页专属 *_gilded.css 中。
+   原则：仅覆盖 Hydro 稳定语义类，不改 DOM、不改内核；
+         全部 !important，最坏回退为原生样式。
+   ============================================================ */
+
+/* —— 表格行 hover 鎏金高亮（通用） —— */
+.data-table tbody tr {
+  transition: background-color var(--fishoj-duration-fast) var(--fishoj-ease),
+              box-shadow var(--fishoj-duration-fast) var(--fishoj-ease);
+}
+.data-table tbody tr:hover {
+  background-color: var(--fishoj-gold-soft) !important;
+  box-shadow: inset 3px 0 0 var(--fishoj-gold) !important;
+}
+
+/* —— 输入框 / 下拉 / 文本域 聚焦淡金描边（通用） —— */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: 0 0 0 3px rgba(255, 196, 94, 0.18) !important;
+}
+
+/* —— 警示条柔化为暖琥珀（保留警示语义，不再刺眼） —— */
+.message--warning,
+.message--error,
+.message--danger,
+[class*="alert"]:not(button):not(.badge) {
+  background: var(--fishoj-gold-soft) !important;
+  border: 1px solid var(--fishoj-gold-soft-border) !important;
+  border-left: 4px solid var(--fishoj-gold-deep) !important;
+  border-radius: var(--fishoj-radius-md) !important;
+  color: var(--fishoj-gold-ink) !important;
+}
+.theme--dark .message--warning,
+.theme--dark .message--error,
+.theme--dark .message--danger,
+.theme--dark [class*="alert"]:not(button):not(.badge),
+[data-mantine-color-scheme="dark"] .message--warning,
+[data-mantine-color-scheme="dark"] .message--error,
+[data-mantine-color-scheme="dark"] .message--danger,
+[data-mantine-color-scheme="dark"] [class*="alert"]:not(button):not(.badge) {
+  background: rgba(255, 196, 94, 0.10) !important;
+  border-color: rgba(255, 196, 94, 0.30) !important;
+  border-left: 4px solid var(--fishoj-gold) !important;
+  color: #ffd98a !important;
+}
+
+/* —— 侧栏菜单激活态（详情页通用） —— */
+.side .menu__item--active > .menu__link,
+.menu .menu__item--active > .menu__link,
+.side a.active,
+.menu a.active {
+  color: var(--fishoj-gold-deep) !important;
+  box-shadow: inset 3px 0 0 var(--fishoj-gold) !important;
+  background: var(--fishoj-gold-soft) !important;
+}
+.side .menu__link:hover,
+.menu .menu__link:hover {
+  color: var(--fishoj-gold-deep) !important;
+  background: var(--fishoj-gold-soft) !important;
+}
+.theme--dark .side .menu__item--active > .menu__link,
+.theme--dark .menu .menu__item--active > .menu__link,
+.theme--dark .side a.active,
+.theme--dark .menu a.active,
+[data-mantine-color-scheme="dark"] .side .menu__item--active > .menu__link,
+[data-mantine-color-scheme="dark"] .menu .menu__item--active > .menu__link,
+[data-mantine-color-scheme="dark"] .side a.active,
+[data-mantine-color-scheme="dark"] .menu a.active {
+  background: rgba(255, 196, 94, 0.10) !important;
+  color: #ffd98a !important;
+}
+
+/* ===== train_gilded.css ===== */
+/* ============================================================
+   FishOJ · 深海鎏金 · 训练页专属覆盖层（train_gilded.css）
+   真实 DOM（Hydro packages/ui-default/templates/training_main.html）：
+     ol.section__list.all.primary.training__list
+       > li.section__list__item.training__item
+         > .media > .media__left(.training__participants.numbox)
+                  + .media__body(.training__title / .training__intro / ul.training__progress)
+     .training-status--text 自带 outside / progress / done 三态类
+     右栏 .section.side ×2（创建训练计划 / 已参加 .training__progress-bar）
+   改造点：
+     ① 横向 media 长条 → 竖版鎏金卡片（顶部金条 + 大圆角 + 阴影）
+     ② 人数块 → 右上角鎏金圆徽
+     ③ 元信息徽标化（小节 / 题数 / 规模分级）+ 三态状态徽标 + 进度条
+     ④ 右栏创建卡鎏金化、已参加进度条鎏金化
+     ⑤ 筛选 Tab / 空结果提示
+   主题一致性：颜色字号一律引用 theme.css 的 --fishoj-* token，
+   与比赛页(contest_gilded.css)、讨论页(discussion_gilded.css)同源；
+   徽标不使用 contest 的 .fish-badge（其 color:#fff !important 会染白浅底徽标）。
+   边界：只作用于训练页主列表与右栏，不动 Hydro 内核。
+   ============================================================ */
+
+/* —— 训练卡片：竖版方块化 —— */
+.section__list.all > .training__item,
+.training__list.primary > .training__item {
+  position: relative !important;
+  display: block !important;
+  margin: 0 0 var(--fishoj-space-4) !important;
+  padding: var(--fishoj-space-5) var(--fishoj-space-5) var(--fishoj-space-4) !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+  overflow: hidden !important;
+  transition: transform var(--fishoj-duration-base) var(--fishoj-ease),
+              box-shadow var(--fishoj-duration-base) var(--fishoj-ease),
+              border-color var(--fishoj-duration-base) var(--fishoj-ease) !important;
+}
+
+/* 顶部鎏金条（页面辨识度最强的一笔） */
+.section__list.all > .training__item::before,
+.training__list.primary > .training__item::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0; left: 0; right: 0;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* 横向 media → 纵向堆叠 */
+.section__list.all > .training__item .media,
+.training__list.primary > .training__item .media {
+  display: block !important;
+}
+
+/* 人数块 → 右上角鎏金圆徽 */
+.section__list.all > .training__item .media__left,
+.training__list.primary > .training__item .media__left {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: right !important;
+  margin: 0 0 var(--fishoj-space-2) var(--fishoj-space-3) !important;
+  padding: 6px 14px !important;
+  border-radius: var(--fishoj-radius-md) !important;
+  background: var(--fishoj-gold-soft) !important;
+  border: 1px solid var(--fishoj-gold-soft-border) !important;
+}
+.section__list.all > .training__item .training__participants .numbox__num,
+.training__list.primary > .training__item .training__participants .numbox__num {
+  color: var(--fishoj-gold-ink) !important;
+  font-weight: 800 !important;
+  font-size: var(--fishoj-font-xl) !important;
+  line-height: 1 !important;
+}
+.section__list.all > .training__item .training__participants .numbox__text,
+.training__list.primary > .training__item .training__participants .numbox__text {
+  color: var(--fishoj-gold-ink-2) !important;
+  font-size: var(--fishoj-font-xs) !important;
+  letter-spacing: .5px !important;
+}
+
+/* 标题 / 简介 */
+.section__list.all > .training__item .media__body,
+.training__list.primary > .training__item .media__body {
+  display: block !important;
+}
+.section__list.all > .training__item .training__title,
+.training__list.primary > .training__item .training__title {
+  font-size: var(--fishoj-font-2xl) !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  margin: 2px 0 0 !important;
+}
+.section__list.all > .training__item .training__title a,
+.training__list.primary > .training__item .training__title a {
+  color: var(--fishoj-navy) !important;
+}
+.section__list.all > .training__item .training__title a:hover,
+.training__list.primary > .training__item .training__title a:hover {
+  color: var(--fishoj-gold-deep) !important;
+}
+.section__list.all > .training__item .training__intro,
+.training__list.primary > .training__item .training__intro {
+  color: var(--fishoj-text-muted) !important;
+  font-size: var(--fishoj-font-md) !important;
+  line-height: var(--fishoj-leading) !important;
+  margin-top: var(--fishoj-space-2) !important;
+}
+
+/* hover：金光抬升 */
+.section__list.all > .training__item:hover,
+.training__list.primary > .training__item:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: var(--fishoj-shadow-hover) !important;
+}
+
+/* —— 徽标行 —— */
+.fish-train-foot {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: var(--fishoj-space-2) !important;
+  margin-top: var(--fishoj-space-3) !important;
+}
+
+.fish-train-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: var(--fishoj-font-xs) !important;
+  font-weight: 700 !important;
+  line-height: 1.7 !important;
+  padding: 3px 11px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  white-space: nowrap !important;
+}
+
+/* 小节 / 题数 */
+.fish-train-badge--sec {
+  background: var(--fishoj-surface-2) !important;
+  border-color: var(--fishoj-border) !important;
+  color: var(--fishoj-text-2) !important;
+}
+.fish-train-badge--prob {
+  background: var(--fishoj-blue-soft) !important;
+  border-color: var(--fishoj-border) !important;
+  color: var(--fishoj-navy-2) !important;
+}
+
+/* 规模分级：入门青碧 / 进阶深海蓝 / 挑战鎏金 */
+.fish-train-badge--scale-easy {
+  background: var(--fishoj-success-soft) !important;
+  border-color: var(--fishoj-border) !important;
+  color: var(--fishoj-success) !important;
+}
+.fish-train-badge--scale-mid {
+  background: var(--fishoj-blue-soft) !important;
+  border-color: var(--fishoj-border-strong) !important;
+  color: var(--fishoj-navy-2) !important;
+}
+.fish-train-badge--scale-hard {
+  background: var(--fishoj-gold-soft) !important;
+  border-color: var(--fishoj-gold-soft-border) !important;
+  color: var(--fishoj-gold-ink) !important;
+}
+
+/* 三态状态：未参加灰 / 进行中鎏金 / 已完成青碧 */
+.fish-train-badge--state-outside {
+  background: var(--fishoj-surface-3) !important;
+  border-color: var(--fishoj-border) !important;
+  color: var(--fishoj-text-faint) !important;
+}
+.fish-train-badge--state-progress {
+  background: var(--fishoj-gold-soft) !important;
+  border-color: var(--fishoj-gold-soft-border) !important;
+  color: var(--fishoj-gold-ink) !important;
+}
+.fish-train-badge--state-done {
+  background: var(--fishoj-success-soft) !important;
+  border-color: var(--fishoj-border) !important;
+  color: var(--fishoj-success) !important;
+}
+
+/* —— 进度条 —— */
+.fish-train-bar {
+  height: 7px !important;
+  margin-top: var(--fishoj-space-3) !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: var(--fishoj-surface-3) !important;
+  overflow: hidden !important;
+}
+.fish-train-bar__fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+  transition: width var(--fishoj-duration-slow) var(--fishoj-ease) !important;
+}
+.fish-train-bar.is-done .fish-train-bar__fill {
+  background: var(--fishoj-success) !important;
+}
+
+/* 原始元信息行（已被徽标化替代，识别成功后隐藏） */
+.fish-train-meta-hidden {
+  display: none !important;
+}
+
+/* —— 筛选 Tab —— */
+.fish-train-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: var(--fishoj-space-2) !important;
+  margin-top: var(--fishoj-space-3) !important;
+}
+.fish-train-tab {
+  cursor: pointer !important;
+  user-select: none !important;
+  font-size: var(--fishoj-font-sm) !important;
+  font-weight: 700 !important;
+  padding: 5px 14px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  background: var(--fishoj-surface) !important;
+  color: var(--fishoj-text-2) !important;
+  transition: all var(--fishoj-duration-fast) var(--fishoj-ease) !important;
+}
+.fish-train-tab:hover {
+  border-color: var(--fishoj-gold) !important;
+  color: var(--fishoj-gold-deep) !important;
+}
+.fish-train-tab.is-on {
+  background: var(--fishoj-navy) !important;
+  border-color: var(--fishoj-navy) !important;
+  color: #fff !important;
+}
+
+/* 筛选无结果提示 */
+.fish-train-empty {
+  margin: var(--fishoj-space-3) 0 !important;
+  padding: var(--fishoj-space-6) !important;
+  text-align: center !important;
+  border: 1px dashed var(--fishoj-gold-soft-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  background: var(--fishoj-gold-soft) !important;
+  color: var(--fishoj-gold-ink) !important;
+  font-size: var(--fishoj-font-md) !important;
+}
+
+/* —— 右栏：创建训练计划 → 深蓝鎏金 CTA —— */
+.fish-side-gold {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(150deg, var(--fishoj-navy) 0%, var(--fishoj-navy-2) 100%) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  padding: var(--fishoj-space-4) !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+}
+.fish-side-gold::after {
+  content: "" !important;
+  position: absolute !important;
+  right: -40px; top: -40px;
+  width: 130px; height: 130px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(255, 196, 94, .32), transparent 70%) !important;
+}
+.fish-side-gold .section__title {
+  color: #fff !important;
+  border-bottom: 0 !important;
+}
+.fish-side-gold .menu__link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: var(--fishoj-space-3) !important;
+  padding: 8px 16px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+  color: #3a2a05 !important;
+  font-weight: 800 !important;
+  font-size: var(--fishoj-font-sm) !important;
+  text-decoration: none !important;
+}
+.fish-side-gold .typo,
+.fish-side-gold .supplementary,
+.fish-side-gold .section__body p {
+  color: rgba(255, 255, 255, .74) !important;
+  font-size: var(--fishoj-font-sm) !important;
+}
+
+/* —— 右栏：已参加进度条鎏金化 —— */
+.fish-track {
+  height: 7px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: var(--fishoj-surface-3) !important;
+  overflow: hidden !important;
+}
+.fish-track__fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+/* 右栏迷你项：标题收紧 + 虚线分隔 */
+.training__list.secondary > .training__item {
+  padding: var(--fishoj-space-2) 0 !important;
+  border-bottom: 1px dashed var(--fishoj-border) !important;
+}
+.training__list.secondary > .training__item:last-child {
+  border-bottom: 0 !important;
+}
+.training__list.secondary .training__title {
+  font-size: var(--fishoj-font-md) !important;
+  font-weight: 700 !important;
+}
+
+/* —— 区块标题：鎏金方块前缀 —— */
+body.page--training_main .section__title {
+  font-size: var(--fishoj-font-2xl) !important;
+  font-weight: 800 !important;
+  padding-left: 14px !important;
+  position: relative !important;
+  border-bottom: 2px solid var(--fishoj-gold) !important;
+}
+body.page--training_main .section__title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0; top: 4px; bottom: 6px;
+  width: 5px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* —— 空状态：居中鎏金虚线引导 —— */
+body.page--training_main .nothing,
+body.page--training_main .empty-line,
+.training .nothing {
+  margin: 0 auto !important;
+  max-width: 440px !important;
+  text-align: center !important;
+  border: 1px dashed var(--fishoj-gold-soft-border) !important;
+  background: var(--fishoj-gold-soft) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  color: var(--fishoj-gold-ink) !important;
+  padding: var(--fishoj-space-8) !important;
+}
+
+/* —— 暗色适配 —— */
+.theme--dark .section__list.all > .training__item,
+.theme--dark .training__list.primary > .training__item,
+[data-mantine-color-scheme="dark"] .section__list.all > .training__item,
+[data-mantine-color-scheme="dark"] .training__list.primary > .training__item {
+  background: var(--fishoj-surface) !important;
+  border-color: var(--fishoj-border) !important;
+}
+.theme--dark .section__list.all > .training__item .training__title a,
+.theme--dark .training__list.primary > .training__item .training__title a,
+[data-mantine-color-scheme="dark"] .section__list.all > .training__item .training__title a,
+[data-mantine-color-scheme="dark"] .training__list.primary > .training__item .training__title a {
+  color: var(--fishoj-text) !important;
+}
+.theme--dark .fish-train-badge--sec,
+[data-mantine-color-scheme="dark"] .fish-train-badge--sec {
+  color: var(--fishoj-text-2) !important;
+}
+
+/* ===== contest_gilded.css ===== */
+/* ============================================================
+   FishOJ · 深海鎏金 · 比赛页专属覆盖层（contest_gilded.css）
+   真实 DOM（已对照线上）：
+     <li class="section__list__item contest__item contest-type--acm">
+       <div class="media">
+         <div class="media__left medium"> .contest__date(.numbox__num/.numbox__text)
+         <div class="media__body medium"> .contest__title / .supplementary(.contest-type-tag)
+   改造点（明显变化）：
+     ① 横向 media 长条 → 左侧深蓝日期块 + 右侧内容（flex）
+     ② 顶部鎏金条 + hover 金光上浮
+     ③ 三态状态徽标（未开始倒计时 / LIVE脉冲+进度条 / 已结束）—— 由 contest_status.ts 注入
+     ④ 赛制分色（XCPC金 / OI蓝 / IOI绿）
+     ⑤ RATED 火焰徽标 + 人数热门
+   ============================================================ */
+
+.contest__item {
+  position: relative !important;
+  display: block !important;
+  margin: 0 0 18px !important;
+  padding: 22px 22px 18px !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+  overflow: hidden !important;
+  transition: transform var(--fishoj-duration-base) var(--fishoj-ease),
+              box-shadow var(--fishoj-duration-base) var(--fishoj-ease),
+              border-color var(--fishoj-duration-base) var(--fishoj-ease);
+}
+/* 顶部鎏金条 */
+.contest__item::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0; left: 0; right: 0;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* —— media 改为 flex：左日期块 + 右内容 —— */
+.contest__item .media {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+}
+.contest__item .media__left {
+  float: none !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  width: 86px !important;
+  min-height: 86px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 6px !important;
+  border-radius: var(--fishoj-radius-md) !important;
+  background: linear-gradient(160deg, var(--fishoj-navy), #1d3468) !important;
+  border: none !important;
+}
+.contest__item .contest__date .numbox__num {
+  color: var(--fishoj-gold-2, #e6c877) !important;
+  font-weight: 800 !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+}
+.contest__item .contest__date .numbox__text {
+  color: #cfe0ff !important;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+  margin-top: 6px !important;
+}
+.contest__item .media__body {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.contest__item .contest__title {
+  font-size: var(--fishoj-font-2xl) !important;
+  line-height: 1.3 !important;
+  margin: 0 0 10px !important;
+}
+.contest__item .contest__title a { color: var(--fishoj-navy) !important; }
+.contest__item .contest__title a:hover { color: var(--fishoj-gold-deep) !important; }
+
+/* supplementary 内原始徽标统一成小药丸 */
+.contest__item .supplementary {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+.contest__item .supplementary .contest-type-tag {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 3px 10px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: var(--fishoj-gold-soft) !important;
+  color: var(--fishoj-gold-ink) !important;
+  border: 1px solid var(--fishoj-gold-soft-border) !important;
+}
+
+/* —— 赛制分色（优先级高于原始红→金兜底） —— */
+.contest__item .fish-rule--acm {
+  background: #f7edd6 !important; color: #8a6a1c !important; border-color: #e6c877 !important;
+}
+.contest__item .fish-rule--oi {
+  background: #e3ecfb !important; color: #2c55a8 !important; border-color: #b9cdf2 !important;
+}
+.contest__item .fish-rule--ioi {
+  background: #e2f3ea !important; color: #2c7a4b !important; border-color: #b4e0c6 !important;
+}
+.contest__item .fish-rule--homework {
+  background: #f0eafc !important; color: #5b3aa6 !important; border-color: #d6c8f2 !important;
+}
+
+/* —— RATED 火焰 —— */
+.contest__item .fish-rated {
+  background: #fdeee9 !important; color: #c2452f !important; border-color: #f3c0b5 !important;
+}
+.contest__item .fish-rated .fish-flame,
+.contest__item .fish-rated { font-weight: 700 !important; }
+
+/* —— 人数 / 热门 —— */
+.contest__item .fish-people {
+  background: #eef1f7 !important; color: var(--fishoj-text-muted) !important; border-color: transparent !important;
+}
+.contest__item .fish-people.fish-hot {
+  background: #fff3e0 !important; color: #b06a12 !important; border-color: #f3d6a8 !important;
+}
+
+/* —— 状态徽标（contest_status.ts 注入） —— */
+.fish-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.6 !important;
+  padding: 4px 12px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  color: #fff !important;
+  border: none !important;
+}
+.fish-state--coming { background: linear-gradient(135deg, #3a6fd8, #2c55a8) !important; }
+.fish-state--live  { background: linear-gradient(135deg, #d8554f, #b53a35) !important; }
+.fish-state--over  { background: #c4cbda !important; color: #fff !important; }
+.fish-dot {
+  width: 7px !important; height: 7px !important; border-radius: 50% !important;
+  background: #fff !important; display: inline-block !important;
+  animation: fish-pulse 1.2s infinite !important;
+}
+@keyframes fish-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.6); }
+}
+.fish-ico { font-size: 13px !important; }
+
+/* —— LIVE 进度条 —— */
+.fish-live-bar {
+  margin-top: 12px !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: #eef1f7 !important;
+  overflow: hidden !important;
+}
+.fish-live-bar > i {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--fishoj-gold-2, #e6c877), var(--fishoj-gold), #e08b4a) !important;
+  background-size: 200% 100% !important;
+  animation: fish-shine 2.5s linear infinite !important;
+}
+@keyframes fish-shine {
+  0% { background-position: 0 0; }
+  100% { background-position: 200% 0; }
+}
+.fish-live-meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 11px !important;
+  color: var(--fishoj-text-muted) !important;
+  margin-top: 5px !important;
+}
+
+/* —— 区块标题鎏金前缀 —— */
+body.page--contest_main .section__title {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  padding-left: 14px !important;
+  position: relative !important;
+  border-bottom: 2px solid var(--fishoj-gold) !important;
+}
+body.page--contest_main .section__title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0; top: 4px; bottom: 6px;
+  width: 5px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* —— 暗色适配 —— */
+.theme--dark .contest__item,
+[data-mantine-color-scheme="dark"] .contest__item {
+  background: var(--fishoj-surface) !important;
+  border-color: var(--fishoj-border) !important;
+}
+.theme--dark .contest__item .contest__title a,
+[data-mantine-color-scheme="dark"] .contest__item .contest__title a {
+  color: var(--fishoj-text) !important;
+}
+.theme--dark .contest__item .fish-rule--acm,
+[data-mantine-color-scheme="dark"] .contest__item .fish-rule--acm {
+  background: rgba(230,200,119,.16) !important; color: #ffd98a !important; border-color: rgba(230,200,119,.34) !important;
+}
+.theme--dark .contest__item .fish-rule--oi,
+[data-mantine-color-scheme="dark"] .contest__item .fish-rule--oi {
+  background: rgba(58,111,216,.18) !important; color: #9dc0ff !important; border-color: rgba(58,111,216,.4) !important;
+}
+.theme--dark .contest__item .fish-rule--ioi,
+[data-mantine-color-scheme="dark"] .contest__item .fish-rule--ioi {
+  background: rgba(63,157,99,.18) !important; color: #8fe0b0 !important; border-color: rgba(63,157,99,.4) !important;
+}
+.theme--dark .contest__item .fish-rated,
+[data-mantine-color-scheme="dark"] .contest__item .fish-rated {
+  background: rgba(210,85,79,.18) !important; color: #ff9b8f !important; border-color: rgba(210,85,79,.4) !important;
+}
+.theme--dark .contest__item .fish-people,
+[data-mantine-color-scheme="dark"] .contest__item .fish-people {
+  background: rgba(255,255,255,.06) !important; color: var(--fishoj-text-muted) !important;
+}
+.theme--dark .contest__item .fish-people.fish-hot,
+[data-mantine-color-scheme="dark"] .contest__item .fish-people.fish-hot {
+  background: rgba(255,179,71,.16) !important; color: #ffc878 !important; border-color: rgba(255,179,71,.4) !important;
+}
+.theme--dark .fish-live-bar,
+[data-mantine-color-scheme="dark"] .fish-live-bar { background: rgba(255,255,255,.08) !important; }
+
+/* ===== homework_gilded.css ===== */
+/* ============================================================
+   FishOJ · 深海鎏金 · 作业页专属覆盖层（homework_gilded.css）
+   真实 DOM（已对照线上）：
+     <li class="section__list__item homework__item">
+       <div class="media">
+         <div class="media__left medium"> <-- 日期 numbox (.homework__date)
+         <div class="media__body medium"> <-- title / supplementary
+   改造点（明显变化）：
+     ① 横向 media 长条 → 竖版鎏金卡片
+     ② 日期块 → 右上角鎏金角标
+     ③ 顶部过滤条圆角 + 鎏金描边
+     ④ hover 上浮 + 金光
+   ============================================================ */
+
+.homework__item {
+  position: relative !important;
+  display: block !important;
+  margin: 0 0 18px !important;
+  padding: 22px 22px 18px !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+  overflow: hidden !important;
+  transition: transform var(--fishoj-duration-base) var(--fishoj-ease),
+              box-shadow var(--fishoj-duration-base) var(--fishoj-ease),
+              border-color var(--fishoj-duration-base) var(--fishoj-ease);
+}
+.homework__item::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0; left: 0; right: 0;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+.homework__item .media { display: block !important; }
+.homework__item .media__left {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  float: right !important;
+  margin: 0 0 10px 14px !important;
+  padding: 8px 14px !important;
+  border-radius: var(--fishoj-radius-md) !important;
+  background: var(--fishoj-gold-soft) !important;
+  border: 1px solid var(--fishoj-gold-soft-border) !important;
+}
+.homework__item .homework__date .numbox__num {
+  color: var(--fishoj-gold-ink) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+.homework__item .homework__date .numbox__text {
+  color: var(--fishoj-gold-ink-2) !important;
+  font-size: 11px !important;
+}
+.homework__item .media__body { display: block !important; }
+.homework__item .homework__title {
+  font-size: var(--fishoj-font-2xl) !important;
+  line-height: 1.3 !important;
+  margin: 2px 0 10px !important;
+}
+.homework__item .homework__title a { color: var(--fishoj-navy) !important; }
+.homework__item .homework__title a:hover { color: var(--fishoj-gold-deep) !important; }
+.homework__item .supplementary { margin-top: 12px !important; color: var(--fishoj-text-muted) !important; }
+.homework__item:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: 0 20px 42px -18px rgba(255, 196, 94, 0.5) !important;
+}
+
+/* —— 区块标题鎏金前缀 —— */
+body.page--homework_main .section__title {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  padding-left: 14px !important;
+  position: relative !important;
+  border-bottom: 2px solid var(--fishoj-gold) !important;
+}
+body.page--homework_main .section__title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0; top: 4px; bottom: 6px;
+  width: 5px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* —— 顶部过滤条：圆角 + 鎏金描边 —— */
+body.page--homework_main .section__tools,
+body.page--homework_main .section__header .row,
+.homework .section--filter,
+.homework-list .section--filter {
+  border: 1px solid var(--fishoj-border-strong) !important;
+  border-radius: var(--fishoj-radius-md) !important;
+  background: var(--fishoj-surface) !important;
+  padding: 12px 14px !important;
+}
+
+/* —— 暗色适配 —— */
+.theme--dark .homework__item,
+[data-mantine-color-scheme="dark"] .homework__item {
+  background: var(--fishoj-surface) !important;
+  border-color: var(--fishoj-border) !important;
+}
+.theme--dark .homework__item .homework__title a,
+[data-mantine-color-scheme="dark"] .homework__item .homework__title a {
+  color: var(--fishoj-text) !important;
+}
+
+/* ===== discussion_gilded.css ===== */
+/* ============================================================
+   FishOJ · 深海鎏金 · 讨论页专属覆盖层（discussion_gilded.css）
+   真实 DOM（已对照线上）：
+     body.page--discussion_main
+     .section / .section__header / .section__title / .section__body
+     .group-list（节点列表容器）
+   说明：讨论节点需管理员在 /manage 创建；本样式只负责“壳”，
+        节点为空时给出友好引导，不影响功能。
+   改造点（明显变化）：
+     ① 讨论节点 → 方块磁贴（左侧鎏金条 + 大圆角）
+     ② 区块标题鎏金前缀
+     ③ 空状态（无节点）居中鎏金虚线引导
+   ============================================================ */
+
+/* —— 讨论节点：方块磁贴 + 左侧鎏金条 —— */
+body.page--discussion_main .section__list__item,
+body.page--discussion_main .group-list > * {
+  position: relative !important;
+  display: block !important;
+  margin: 0 0 16px !important;
+  padding: 18px 20px 16px !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+  overflow: hidden !important;
+  transition: transform var(--fishoj-duration-base) var(--fishoj-ease),
+              box-shadow var(--fishoj-duration-base) var(--fishoj-ease),
+              border-color var(--fishoj-duration-base) var(--fishoj-ease);
+}
+body.page--discussion_main .section__list__item::before,
+body.page--discussion_main .group-list > *::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0; bottom: 0; left: 0;
+  width: 4px !important;
+  background: linear-gradient(180deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+body.page--discussion_main .section__list__item:hover,
+body.page--discussion_main .group-list > *:hover {
+  transform: translateY(-4px) !important;
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: 0 18px 38px -16px rgba(255, 196, 94, 0.45) !important;
+}
+body.page--discussion_main .section__list__item a,
+body.page--discussion_main .group-list a {
+  color: var(--fishoj-navy) !important;
+  font-weight: 700 !important;
+  font-size: var(--fishoj-font-lg) !important;
+}
+body.page--discussion_main .section__list__item a:hover,
+body.page--discussion_main .group-list a:hover {
+  color: var(--fishoj-gold-deep) !important;
+}
+
+/* —— 区块标题鎏金前缀 —— */
+body.page--discussion_main .section__title {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  padding-left: 14px !important;
+  position: relative !important;
+  border-bottom: 2px solid var(--fishoj-gold) !important;
+}
+body.page--discussion_main .section__title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0; top: 4px; bottom: 6px;
+  width: 5px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+}
+
+/* —— 空状态（无节点 / 暂无讨论）：居中鎏金虚线引导 —— */
+body.page--discussion_main .nothing,
+body.page--discussion_main .empty-line {
+  margin: 0 auto !important;
+  max-width: 480px !important;
+  text-align: center !important;
+  border: 1px dashed var(--fishoj-gold-soft-border) !important;
+  background: var(--fishoj-gold-soft) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  color: var(--fishoj-gold-ink) !important;
+  padding: 32px !important;
+}
+
+/* ============================================================
+   讨论页创新增强（由 discussion_status.ts 注入的 DOM）
+   ============================================================ */
+
+/* —— ① 空状态三步上手指引 —— */
+/* 防御：父级可能是 flex 横排（Hydro 空状态容器），必须显式声明占满整行，
+   否则引导卡会被挤成窄条导致文字竖排。 */
+.fish-discuss-guide {
+  display: block !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  margin: 16px auto 0 !important;
+  max-width: 420px !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  padding: 24px 20px !important;
+  text-align: center !important;
+  position: relative !important;
+}
+.fish-guide-bubble {
+  width: 84px; height: 84px !important;
+  margin: 0 auto 16px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(160deg, var(--fishoj-navy), var(--fishoj-navy-2, #1d3468)) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 40px !important;
+  box-shadow: 0 0 0 8px var(--fishoj-gold-soft), 0 10px 24px rgba(19, 36, 71, 0.2) !important;
+  animation: fish-bubble-float 3.4s ease-in-out infinite !important;
+}
+@keyframes fish-bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.fish-guide-title {
+  font-size: 18px !important; font-weight: 800 !important;
+  color: var(--fishoj-navy) !important; margin-bottom: 6px !important;
+}
+.fish-guide-sub {
+  font-size: 13.5px !important; color: var(--fishoj-text-2, #5a6a8a) !important;
+  max-width: 520px !important; margin: 0 auto 4px !important;
+}
+.fish-guide-steps {
+  display: flex !important; gap: 14px !important; justify-content: center !important;
+  margin: 24px 0 22px !important; flex-wrap: wrap !important;
+}
+.fish-step {
+  width: 220px !important;
+  background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important;
+  border-radius: 12px !important; padding: 16px 14px 14px !important;
+  text-align: left !important; position: relative !important;
+  transition: transform var(--fishoj-duration-base) var(--fishoj-ease),
+              border-color var(--fishoj-duration-base) var(--fishoj-ease) !important;
+}
+.fish-step:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--fishoj-gold) !important;
+  box-shadow: 0 14px 30px -16px rgba(255, 196, 94, 0.5) !important;
+}
+.fish-step-n {
+  position: absolute !important; top: -10px !important; left: 12px !important;
+  background: linear-gradient(135deg, var(--fishoj-gold), var(--fishoj-gold-deep)) !important;
+  color: #fff !important; font-size: 11px !important; font-weight: 800 !important;
+  width: 20px !important; height: 20px !important; border-radius: 6px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.fish-step-ic { font-size: 20px !important; margin-bottom: 6px !important; }
+.fish-step-title { display: block !important; font-size: 13.5px !important; margin-bottom: 3px !important; color: var(--fishoj-navy) !important; }
+.fish-step-desc { font-size: 12px !important; color: var(--fishoj-text-2, #5a6a8a) !important; line-height: 1.5 !important; display: block !important; }
+.fish-step-go {
+  display: inline-block !important; margin-top: 7px !important; font-size: 12px !important;
+  color: var(--fishoj-blue, #3a6fd8) !important; font-weight: 700 !important; text-decoration: none !important;
+}
+.fish-step-go--muted { color: var(--fishoj-text-3, #8d9ab5) !important; font-weight: 600 !important; }
+.fish-guide-btn {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important;
+  background: linear-gradient(135deg, var(--fishoj-navy), var(--fishoj-navy-2, #1d3468)) !important;
+  color: var(--fishoj-gold-2, #e6c877) !important; font-weight: 700 !important; font-size: 14px !important;
+  padding: 10px 26px !important; border-radius: 999px !important; text-decoration: none !important;
+  border: 1px solid rgba(230, 200, 119, 0.5) !important;
+  transition: box-shadow var(--fishoj-duration-base) var(--fishoj-ease), transform var(--fishoj-duration-base) var(--fishoj-ease) !important;
+}
+.fish-guide-btn:hover {
+  box-shadow: 0 8px 20px rgba(19, 36, 71, 0.3) !important; transform: translateY(-2px) !important;
+}
+.fish-guide-hint {
+  font-size: 12px !important; color: var(--fishoj-text-3, #8d9ab5) !important;
+  margin-top: 14px !important;
+}
+
+/* 引导卡内的子元素：禁止被父级 flex 压缩 */
+.fish-guide-title,
+.fish-guide-sub {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.fish-guide-steps,
+.fish-guide-btn {
+  flex: 0 0 auto !important;
+}
+
+/* 原始空状态（"目前没有讨论…"）被引导卡取代后隐藏，避免两个元素挤在一行 */
+.fish-empty-replaced {
+  display: none !important;
+}
+
+/* —— ② 右侧栏鎏金「创建讨论」卡 —— */
+.fish-create-card {
+  background: linear-gradient(160deg, var(--fishoj-navy), var(--fishoj-navy-2, #1d3468)) !important;
+  border-radius: var(--fishoj-radius-lg) !important;
+  padding: 18px !important; color: #fff !important; margin-bottom: 14px !important;
+  position: relative !important; overflow: hidden !important;
+  box-shadow: var(--fishoj-shadow-card) !important;
+}
+.fish-create-card::after {
+  content: "" !important; position: absolute !important; right: -20px !important; top: -20px !important;
+  width: 90px !important; height: 90px !important; border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(230, 200, 119, 0.25), transparent 70%) !important;
+}
+.fish-create-card__title {
+  color: var(--fishoj-gold-2, #e6c877) !important; font-size: 15px !important;
+  margin-bottom: 6px !important; display: flex !important; gap: 8px !important; align-items: center !important;
+  position: relative !important; z-index: 1 !important;
+}
+.fish-create-card__desc {
+  font-size: 12.5px !important; opacity: 0.82 !important; line-height: 1.6 !important;
+  margin-bottom: 12px !important; position: relative !important; z-index: 1 !important; color: #dfe6f5 !important;
+}
+.fish-create-card__btn {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  background: rgba(230, 200, 119, 0.15) !important;
+  border: 1px solid rgba(230, 200, 119, 0.5) !important;
+  color: var(--fishoj-gold-2, #e6c877) !important; font-size: 12.5px !important; font-weight: 700 !important;
+  padding: 6px 14px !important; border-radius: 999px !important; text-decoration: none !important;
+  transition: background var(--fishoj-duration-base) var(--fishoj-ease) !important;
+  position: relative !important; z-index: 1 !important;
+}
+.fish-create-card__btn:hover { background: rgba(230, 200, 119, 0.3) !important; }
+
+/* 主讨论页：各节点的快捷创建入口（Hydro 只认 /discuss/node/<id>/create） */
+.fish-create-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+.fish-create-chip {
+  display: inline-block !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 5px 10px !important;
+  border-radius: var(--fishoj-radius-pill) !important;
+  background: rgba(230, 200, 119, 0.15) !important;
+  border: 1px solid rgba(230, 200, 119, 0.5) !important;
+  color: var(--fishoj-gold-2, #e6c877) !important;
+  text-decoration: none !important;
+}
+.fish-create-chip:hover {
+  background: rgba(230, 200, 119, 0.32) !important;
+}
+
+/* —— ③ 节点磁贴：彩色图标 + 计数徽标 —— */
+.fish-node-ic {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 30px !important; height: 30px !important; border-radius: 9px !important;
+  font-size: 16px !important; margin-right: 10px !important; flex-shrink: 0 !important;
+  background: var(--fishoj-gold-soft) !important; vertical-align: middle !important;
+}
+.fish-node-cnt {
+  float: right !important; font-size: 11px !important; color: var(--fishoj-text-3, #8d9ab5) !important;
+  background: var(--fishoj-gold-soft) !important; border-radius: 999px !important;
+  padding: 2px 8px !important; margin-left: 8px !important; font-weight: 600 !important;
+}
+/* 让节点链接成为一行对齐容器 */
+body.page--discussion_main .group-list > * a,
+body.page--discussion_main .section__list__item a {
+  display: flex !important; align-items: center !important;
+}
+
+/* —— ④ 排序 Tab（有内容后生效） —— */
+.fish-sort-tabs { display: flex !important; gap: 8px !important; margin-bottom: 14px !important; }
+.fish-sort-tab {
+  font-size: 12.5px !important; font-weight: 600 !important; padding: 5px 16px !important;
+  border-radius: 999px !important; background: var(--fishoj-surface) !important;
+  border: 1px solid var(--fishoj-border) !important; color: var(--fishoj-text-2, #5a6a8a) !important;
+  text-decoration: none !important; transition: all var(--fishoj-duration-base) var(--fishoj-ease) !important;
+}
+.fish-sort-tab--on, .fish-sort-tab:hover {
+  background: linear-gradient(135deg, var(--fishoj-navy), var(--fishoj-navy-2, #1d3468)) !important;
+  color: var(--fishoj-gold-2, #e6c877) !important; border-color: transparent !important;
+}
+
+/* —— 暗色适配 —— */
+.theme--dark .fish-discuss-guide,
+[data-mantine-color-scheme="dark"] .fish-discuss-guide,
+.theme--dark .fish-step,
+[data-mantine-color-scheme="dark"] .fish-step {
+  background: var(--fishoj-surface) !important;
+  border-color: var(--fishoj-border) !important;
+}
+.theme--dark .fish-guide-title,
+[data-mantine-color-scheme="dark"] .fish-guide-title,
+.theme--dark .fish-step-title,
+[data-mantine-color-scheme="dark"] .fish-step-title {
+  color: var(--fishoj-text) !important;
+}
+.theme--dark .fish-guide-sub,
+[data-mantine-color-scheme="dark"] .fish-guide-sub,
+.theme--dark .fish-step-desc,
+[data-mantine-color-scheme="dark"] .fish-step-desc {
+  color: var(--fishoj-text-2, #9aa7c2) !important;
+}
+.theme--dark .fish-create-card__desc,
+[data-mantine-color-scheme="dark"] .fish-create-card__desc {
+  color: #cdd6ea !important;
+}
+.theme--dark .fish-node-cnt,
+[data-mantine-color-scheme="dark"] .fish-node-cnt {
+  color: var(--fishoj-text-2, #9aa7c2) !important;
+}
+
+/* ===== apple_global.css ===== */
+/* ============================================================
+   FishOJ · 全站 Apple Studio 统一视觉系统 (apple_global.css)
+   覆盖范围：
+     1. 全站通用基座（卡片 / 标题 / 表格 / 表单 / 按钮 / 分页 / 侧栏 / 页脚）
+     2. 训练页 (/training)、比赛页 (/contest)、作业页 (/homework)、
+        讨论页 (/discuss)、排名页 (/ranking)、记录页 (/record)、用户页与管理页
+   安全边界：
+     - 显式排除 .page--problem_ide（保持做题 IDE 全屏布局与专用配色）
+     - 不干扰 .page--user_login / .page--user_register* / .page--user_lostpass*
+     - 显式排除 .section.transparent（兼容 /vip 透明布局容器）
+   ============================================================ */
+
+:root {
+  --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ap-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ap-bg: #f5f5f7;
+  --ap-card: #ffffff;
+  --ap-card-soft: #f8fafc;
+  --ap-input-bg: #f3f4f7;
+  --ap-text: #0f172a;
+  --ap-text-2: #475569;
+  --ap-muted: #64748b;
+  --ap-border: rgba(15, 23, 42, 0.08);
+  --ap-row-border: rgba(15, 23, 42, 0.055);
+  --ap-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --ap-shadow-hover: 0 18px 40px -22px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --ap-blue: #0071e3;
+  --ap-blue-hover: #0077ed;
+  --ap-blue-link: #0066cc;
+  --ap-blue-soft: rgba(0, 113, 227, 0.085);
+  --ap-row-hover: rgba(0, 113, 227, 0.042);
+  --ap-chip-bg: #f2f4f8;
+  --ap-chip-border: rgba(15, 23, 42, 0.065);
+  --ap-focus-ring: 0 0 0 3.5px rgba(0, 113, 227, 0.16);
+}
+
+.theme--dark,
+[data-mantine-color-scheme="dark"] {
+  --ap-bg: #0b0f19;
+  --ap-card: #121826;
+  --ap-card-soft: #171f31;
+  --ap-input-bg: #1a2336;
+  --ap-text: #f1f5f9;
+  --ap-text-2: #cbd5e1;
+  --ap-muted: #94a3b8;
+  --ap-border: rgba(255, 255, 255, 0.09);
+  --ap-row-border: rgba(255, 255, 255, 0.06);
+  --ap-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --ap-shadow-hover: 0 22px 48px -20px rgba(0, 0, 0, 0.85);
+  --ap-blue: #0a84ff;
+  --ap-blue-hover: #2492ff;
+  --ap-blue-link: #60a5fa;
+  --ap-blue-soft: rgba(10, 132, 255, 0.18);
+  --ap-row-hover: rgba(59, 130, 246, 0.095);
+  --ap-chip-bg: rgba(255, 255, 255, 0.065);
+  --ap-chip-border: rgba(255, 255, 255, 0.10);
+  --ap-focus-ring: 0 0 0 3.5px rgba(10, 132, 255, 0.24);
+}
+
+/* ============================================================
+   1. 全站基础画布、卡片、标题、链接、表单、按钮
+   ============================================================ */
+
+html:not(.page--problem_ide),
+html:not(.page--problem_ide) body {
+  background: var(--ap-bg) !important;
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 所有使用 layout/basic 的页面统一顶部留白，永不被 46px 固定顶栏遮挡 */
+html.layout--basic:not(.page--problem_ide) .main {
+  padding-top: 68px !important;
+  padding-bottom: 44px !important;
+}
+
+@media only screen and (max-width: 600px) {
+  html.layout--basic:not(.page--problem_ide) .main {
+    padding-top: 16px !important;
+  }
+}
+
+/* 全站主卡片与侧栏卡片（排除 IDE 与透明容器） */
+html:not(.page--problem_ide) .section:not(.transparent) {
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--ap-shadow) !important;
+  overflow: hidden;
+}
+
+html:not(.page--problem_ide) .section:not(.transparent) .section__header {
+  padding: 18px 22px 14px !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+  background: transparent !important;
+}
+
+html:not(.page--problem_ide) .section:not(.transparent) .section__body:not(.no-padding) {
+  padding: 18px 22px 22px !important;
+}
+
+/* 区块标题：去掉生硬 2px 粗黄线与粗黄竖条，改为清爽现代排版 */
+html:not(.page--problem_ide) .section__title {
+  border-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-bottom: 0 !important;
+  color: var(--ap-text) !important;
+  font-family: var(--ap-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(.page--problem_ide) .section__title::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 卡片悬停不再发黄描边 */
+html:not(.page--problem_ide) .paper:hover,
+html:not(.page--problem_ide) .card:hover {
+  border-color: var(--ap-border) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+/* 全站正文链接悬停统一为柔和 Apple 蓝（不再刺眼变橙） */
+html:not(.page--problem_ide) a:hover {
+  color: var(--ap-blue-hover) !important;
+}
+
+/* 全站输入框、下拉框、文本域聚焦统一 Apple 蓝光环 */
+html:not(.page--problem_ide) input[type="text"],
+html:not(.page--problem_ide) input[type="search"],
+html:not(.page--problem_ide) input[type="email"],
+html:not(.page--problem_ide) input[type="password"],
+html:not(.page--problem_ide) input[type="number"],
+html:not(.page--problem_ide) select,
+html:not(.page--problem_ide) textarea {
+  border-radius: 10px !important;
+  border-color: var(--ap-border) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+html:not(.page--problem_ide) input:focus,
+html:not(.page--problem_ide) select:focus,
+html:not(.page--problem_ide) textarea:focus {
+  border-color: var(--ap-blue) !important;
+  box-shadow: var(--ap-focus-ring) !important;
+  outline: none !important;
+}
+
+/* 通用按钮圆角与主按钮 Apple 蓝 */
+html:not(.page--problem_ide) .button {
+  border-radius: 10px !important;
+  font-family: var(--ap-font) !important;
+  font-weight: 500 !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease !important;
+}
+
+html:not(.page--problem_ide) .button.primary {
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+html:not(.page--problem_ide) .button.primary:hover {
+  background: var(--ap-blue-hover) !important;
+  border-color: var(--ap-blue-hover) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.25) !important;
+}
+
+/* 全站侧栏菜单：胶囊式激活与悬停（告别黄色左竖条） */
+html:not(.page--problem_ide) .side .menu,
+html:not(.page--problem_ide) .section.side .menu {
+  padding: 6px !important;
+}
+
+html:not(.page--problem_ide) .side .menu__link,
+html:not(.page--problem_ide) .section.side .menu__link {
+  border-radius: 10px !important;
+  margin: 2px 0 !important;
+  padding: 9px 12px !important;
+  color: var(--ap-text-2) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html:not(.page--problem_ide) .side .menu__link:hover,
+html:not(.page--problem_ide) .section.side .menu__link:hover {
+  background: var(--ap-chip-bg) !important;
+  color: var(--ap-text) !important;
+  box-shadow: none !important;
+}
+
+html:not(.page--problem_ide) .side .menu__item--active > .menu__link,
+html:not(.page--problem_ide) .menu .menu__item--active > .menu__link,
+html:not(.page--problem_ide) .side a.active,
+html:not(.page--problem_ide) .menu a.active {
+  background: var(--ap-blue-soft) !important;
+  color: var(--ap-blue-link) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* 全站通用数据表格（排名 / 记录 / 比赛榜单 / 题单 / 管理表） */
+html:not(.page--problem_ide) .data-table {
+  border-collapse: collapse;
+  background: transparent !important;
+}
+
+html:not(.page--problem_ide) .data-table thead th {
+  background: var(--ap-card-soft) !important;
+  color: var(--ap-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid var(--ap-row-border) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody tr:hover {
+  background-color: var(--ap-row-hover) !important;
+  box-shadow: none !important;
+}
+
+html:not(.page--problem_ide) .data-table tbody td {
+  padding: 13px 16px !important;
+  vertical-align: middle !important;
+  color: var(--ap-text-2);
+}
+
+/* 全站分页栏 */
+html:not(.page--problem_ide) ul.pager {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 18px !important;
+  margin: 0 !important;
+  list-style: none;
+}
+
+html:not(.page--problem_ide) ul.pager .pager__item {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ap-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html:not(.page--problem_ide) ul.pager a.pager__item:hover {
+  background: var(--ap-chip-bg) !important;
+  color: var(--ap-text) !important;
+}
+
+html:not(.page--problem_ide) ul.pager .pager__item.current {
+  background: var(--ap-blue) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+
+/* 全站页脚极简克制 */
+html:not(.page--problem_ide) .footer {
+  background: transparent !important;
+  border-top: 1px solid var(--ap-row-border) !important;
+  color: var(--ap-muted) !important;
+  font-size: 12.5px !important;
+}
+
+html:not(.page--problem_ide) .footer a {
+  color: var(--ap-muted) !important;
+}
+
+html:not(.page--problem_ide) .footer a:hover {
+  color: var(--ap-text) !important;
+}
+
+/* ============================================================
+   2. 头部搜索 / 筛选工具条统一（训练 / 比赛 / 作业）
+   ============================================================ */
+
+.page--training_main .section__header,
+.page--contest_main .section__header,
+.page--homework_main .section__header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page--training_main .section__tools,
+.page--contest_main .section__tools,
+.page--homework_main .section__tools {
+  position: static !important;
+  float: none !important;
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.page--training_main .section__tools form,
+.page--contest_main .section__tools form,
+.page--homework_main .section__tools form {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+.page--training_main .section__tools input.textbox,
+.page--contest_main .section__tools input.textbox,
+.page--homework_main .section__tools input.textbox {
+  height: 36px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  background: var(--ap-input-bg) !important;
+  color: var(--ap-text) !important;
+  border: 1px solid transparent !important;
+  font-size: 13.5px !important;
+}
+
+.page--training_main .section__tools input.textbox:focus,
+.page--contest_main .section__tools input.textbox:focus,
+.page--homework_main .section__tools input.textbox:focus {
+  background: var(--ap-card) !important;
+  border-color: var(--ap-blue) !important;
+}
+
+.page--training_main .section__tools select.select,
+.page--contest_main .section__tools select.select,
+.page--homework_main .section__tools select.select {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 26px 0 10px !important;
+  background-color: var(--ap-card) !important;
+  color: var(--ap-text-2) !important;
+  border: 1px solid var(--ap-border) !important;
+  font-size: 13px !important;
+}
+
+.page--training_main .section__tools button.button,
+.page--contest_main .section__tools button.button,
+.page--homework_main .section__tools button.button {
+  height: 36px !important;
+  line-height: 34px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   3. 训练页 (/training) · 比赛页 (/contest) · 作业页 (/homework) 卡片升级
+   ============================================================ */
+
+.training__list,
+.contest__list,
+.homework__list,
+.discussion__list {
+  padding: 16px 20px 20px !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.section__list.all > .training__item,
+.training__list.primary > .training__item,
+.contest__item,
+.homework__item {
+  border-radius: 18px !important;
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.10) !important;
+  padding: 20px 22px !important;
+  margin: 0 0 14px !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+.section__list.all > .training__item:last-child,
+.training__list.primary > .training__item:last-child,
+.contest__item:last-child,
+.homework__item:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 移除粗重的 4px 橙黄顶部条 */
+.section__list.all > .training__item::before,
+.training__list.primary > .training__item::before,
+.contest__item::before,
+.homework__item::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 优雅微浮 + Apple 淡蓝细描边 */
+.section__list.all > .training__item:hover,
+.training__list.primary > .training__item:hover,
+.contest__item:hover,
+.homework__item:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+/* 卡片标题 */
+.training__item .training__title,
+.contest__item .contest__title,
+.homework__item .homework__title {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.35 !important;
+}
+
+.training__item .training__title a,
+.contest__item .contest__title a,
+.homework__item .homework__title a {
+  color: var(--ap-text) !important;
+  text-decoration: none !important;
+}
+
+.training__item .training__title a:hover,
+.contest__item .contest__title a:hover,
+.homework__item .homework__title a:hover {
+  color: var(--ap-blue-link) !important;
+}
+
+/* 比赛页左侧日期块 → Apple 日历柔和方块 */
+.contest__item .media__left {
+  width: 78px !important;
+  min-height: 78px !important;
+  border-radius: 14px !important;
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: none !important;
+}
+
+.contest__item .contest__date .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+}
+
+.contest__item .contest__date .numbox__text {
+  color: var(--ap-blue-link) !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em !important;
+  margin-top: 4px !important;
+}
+
+/* 训练页人数徽标 & 作业页日期徽标 → 清爽中性/冰蓝胶囊 */
+.section__list.all > .training__item .media__left,
+.training__list.primary > .training__item .media__left,
+.homework__item .media__left {
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+  border-radius: 12px !important;
+  padding: 8px 14px !important;
+}
+
+.training__item .training__participants .numbox__num,
+.homework__item .homework__date .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.training__item .training__participants .numbox__text,
+.homework__item .homework__date .numbox__text {
+  color: var(--ap-muted) !important;
+}
+
+/* 筛选 Tab（train_status / discussion_status 注入）改为 Apple 轻胶囊分段 */
+.fish-train-tabs,
+.fish-sort-tabs {
+  display: inline-flex !important;
+  gap: 6px !important;
+  padding: 4px !important;
+  margin: 12px 20px 0 !important;
+  border-radius: 12px !important;
+  background: var(--ap-input-bg) !important;
+  border: 1px solid var(--ap-row-border) !important;
+}
+
+.fish-train-tab,
+.fish-sort-tab {
+  padding: 6px 14px !important;
+  border-radius: 9px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ap-muted) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.fish-train-tab--on,
+.fish-sort-tab--on,
+.fish-train-tab.is-active {
+  background: var(--ap-card) !important;
+  color: var(--ap-text) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* ============================================================
+   4. 讨论页 (/discuss) · 现代社区卡片
+   ============================================================ */
+
+.page--discussion_main .discussion__item,
+body.page--discussion_main .section__list__item,
+body.page--discussion_main .group-list > * {
+  border-radius: 16px !important;
+  background: var(--ap-card) !important;
+  border: 1px solid var(--ap-border) !important;
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.10) !important;
+  padding: 18px 20px !important;
+  margin: 0 0 12px !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* 移除 4px 粗黄左侧条 */
+.page--discussion_main .discussion__item::before,
+body.page--discussion_main .section__list__item::before,
+body.page--discussion_main .group-list > *::before {
+  display: none !important;
+  content: none !important;
+}
+
+.page--discussion_main .discussion__item:hover,
+body.page--discussion_main .section__list__item:hover,
+body.page--discussion_main .group-list > *:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+
+.page--discussion_main .discussion__replies.numbox {
+  min-width: 60px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--ap-card-soft);
+  border: 1px solid var(--ap-border);
+  text-align: center;
+}
+
+.page--discussion_main .discussion__replies .numbox__num {
+  color: var(--ap-text) !important;
+  font-family: var(--ap-mono);
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+}
+
+.page--discussion_main .discussion__replies .numbox__text {
+  color: var(--ap-muted) !important;
+  font-size: 11px !important;
+  margin-top: 3px;
+}
+
+.page--discussion_main .discussion__title a {
+  color: var(--ap-text) !important;
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.page--discussion_main .discussion__title a:hover {
+  color: var(--ap-blue-link) !important;
+}
+
+.discussion-node-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px !important;
+  border-radius: 999px !important;
+  background: var(--ap-blue-soft) !important;
+  border: 1px solid rgba(0, 113, 227, 0.18) !important;
+  color: var(--ap-blue-link) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.discussion-node-tag:hover {
+  background: var(--ap-blue) !important;
+  border-color: var(--ap-blue) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   5. 排名页 (/ranking) · 前三名奖牌圆标 + 等宽清晰排行表
+   ============================================================ */
+
+.page--ranking [data-fragment-id="ranking"] .data-table thead th {
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.page--ranking td.col--rank {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ap-muted) !important;
+  text-align: center;
+  width: 68px;
+}
+
+/* 前三名精致奖牌微标 */
+.page--ranking tbody tr:nth-child(1) td.col--rank {
+  color: #b45309 !important;
+  background: radial-gradient(circle at center, rgba(251, 191, 36, 0.24) 0%, rgba(251, 191, 36, 0.08) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.page--ranking tbody tr:nth-child(2) td.col--rank {
+  color: #475569 !important;
+  background: radial-gradient(circle at center, rgba(148, 163, 184, 0.24) 0%, rgba(148, 163, 184, 0.08) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.page--ranking tbody tr:nth-child(3) td.col--rank {
+  color: #9a3412 !important;
+  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.22) 0%, rgba(251, 146, 60, 0.07) 55%, transparent 60%);
+  font-size: 15px;
+}
+
+.theme--dark.page--ranking tbody tr:nth-child(1) td.col--rank { color: #fcd34d !important; }
+.theme--dark.page--ranking tbody tr:nth-child(2) td.col--rank { color: #cbd5e1 !important; }
+.theme--dark.page--ranking tbody tr:nth-child(3) td.col--rank { color: #fdba74 !important; }
+
+.page--ranking td.col--rp {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ap-blue-link) !important;
+}
+
+.page--ranking td.col--detail,
+.page--ranking td.col--ac {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-text-2) !important;
+}
+
+.page--ranking td.col--bio {
+  color: var(--ap-muted) !important;
+  font-size: 13px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page--ranking .user-profile-avatar {
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 2px var(--ap-card), 0 0 0 3px var(--ap-border);
+}
+
+/* ============================================================
+   6. 评测记录页 (/record) & 详情页状态胶囊润色
+   ============================================================ */
+
+.page--record_main td.col--status,
+.page--record_detail .record-status--text {
+  font-weight: 600;
+}
+
+.page--record_main td.col--memory,
+.page--record_main td.col--time,
+.page--record_main td.col--submit-at {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+/* ============================================================
+   7. 用户主页 (/user/:uid) 头像与卡片质感
+   ============================================================ */
+
+.page--user_detail .profile-header {
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: var(--ap-shadow) !important;
+}
+
+.page--user_detail .user-profile-avatar {
+  border-radius: 50% !important;
+}
+
+/* ============================================================
+   8. 安全设置页 (/home/security) 列表卡片与提示框润色
+   ============================================================ */
+
+.page--home_security .platform-list,
+.page--home_security .autherlist,
+.page--home_security .sessionlist {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page--home_security .platform-list__item,
+.page--home_security .autherlist__item,
+.page--home_security .sessionlist__item {
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  background: var(--ap-card-soft) !important;
+  border: 1px solid var(--ap-border) !important;
+}
+
+.page--home_security .sessionlist__current-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme--dark.page--home_security .sessionlist__current-session,
+[data-mantine-color-scheme="dark"].page--home_security .sessionlist__current-session {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+/* ===== manage_gilded.css ===== */
+/* ============================================================
+   FishOJ · Apple System Settings 风格控制面板 (/manage & /domain)
+   覆盖范围：
+     - 系统控制面板：html[class*="page--manage"]（概览 / 系统设置 / 用户 / 脚本 / AI 插件 / 辅助编码 / 题解管理等）
+     - 域管理面板：html[class*="page--domain"]（域概览 / 角色 / 权限 / 用户 / 域设置等）
+   设计语言：macOS 系统设置质感 —— 稳定大圆角卡片、清爽分层侧栏、
+             结构化表单行、键值概况卡、精致表格与 Apple 系统蓝主操作。
+   ============================================================ */
+
+html[class*="page--manage"],
+html[class*="page--domain"] {
+  --cp-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --cp-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --cp-card: #ffffff;
+  --cp-card-soft: #f8fafc;
+  --cp-input-bg: #f4f5f8;
+  --cp-text: #0f172a;
+  --cp-text-2: #475569;
+  --cp-muted: #64748b;
+  --cp-border: rgba(15, 23, 42, 0.08);
+  --cp-row-border: rgba(15, 23, 42, 0.06);
+  --cp-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --cp-blue: #0071e3;
+  --cp-blue-hover: #0077ed;
+  --cp-blue-link: #0066cc;
+  --cp-blue-soft: rgba(0, 113, 227, 0.09);
+  --cp-chip-bg: rgba(15, 23, 42, 0.05);
+  --cp-focus-ring: 0 0 0 3.5px rgba(0, 113, 227, 0.16);
+}
+
+html.theme--dark[class*="page--manage"],
+html.theme--dark[class*="page--domain"],
+html[data-mantine-color-scheme="dark"][class*="page--manage"],
+html[data-mantine-color-scheme="dark"][class*="page--domain"] {
+  --cp-card: #121826;
+  --cp-card-soft: #171f31;
+  --cp-input-bg: #1a2336;
+  --cp-text: #f1f5f9;
+  --cp-text-2: #cbd5e1;
+  --cp-muted: #94a3b8;
+  --cp-border: rgba(255, 255, 255, 0.09);
+  --cp-row-border: rgba(255, 255, 255, 0.065);
+  --cp-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --cp-blue: #0a84ff;
+  --cp-blue-hover: #2492ff;
+  --cp-blue-link: #60a5fa;
+  --cp-blue-soft: rgba(10, 132, 255, 0.18);
+  --cp-chip-bg: rgba(255, 255, 255, 0.075);
+  --cp-focus-ring: 0 0 0 3.5px rgba(10, 132, 255, 0.24);
+}
+
+/* —— 1. 稳定优雅的后台卡片（禁止 hover 弹跳干扰表单输入） —— */
+html[class*="page--manage"] .section:not(.transparent),
+html[class*="page--domain"] .section:not(.transparent) {
+  background: var(--cp-card) !important;
+  border: 1px solid var(--cp-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cp-shadow) !important;
+  margin-bottom: 18px !important;
+  overflow: hidden;
+  transform: none !important;
+}
+
+html[class*="page--manage"] .section:not(.transparent):hover,
+html[class*="page--domain"] .section:not(.transparent):hover {
+  transform: none !important;
+  border-color: var(--cp-border) !important;
+  box-shadow: var(--cp-shadow) !important;
+}
+
+html[class*="page--manage"] .section__header,
+html[class*="page--domain"] .section__header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px 15px !important;
+  border-bottom: 1px solid var(--cp-row-border) !important;
+  background: transparent !important;
+}
+
+html[class*="page--manage"] .section__title,
+html[class*="page--domain"] .section__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--cp-font) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--cp-text) !important;
+}
+
+html[class*="page--manage"] .section__title::before,
+html[class*="page--domain"] .section__title::before {
+  display: none !important;
+  content: none !important;
+}
+
+html[class*="page--manage"] .section__tools,
+html[class*="page--domain"] .section__tools {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[class*="page--manage"] .section__body,
+html[class*="page--domain"] .section__body {
+  padding: 20px 24px 24px !important;
+  color: var(--cp-text-2);
+  font-family: var(--cp-font);
+  line-height: 1.65;
+}
+
+html[class*="page--manage"] .section__body.no-padding,
+html[class*="page--domain"] .section__body.no-padding {
+  padding: 0 !important;
+}
+
+/* —— 2. macOS 风格右侧导航侧栏（Sticky 避开 46px 顶栏） —— */
+html[class*="page--manage"] [data-sticky],
+html[class*="page--domain"] [data-sticky] {
+  top: 66px !important;
+}
+
+html[class*="page--manage"] .section.side,
+html[class*="page--domain"] .section.side {
+  background: var(--cp-card) !important;
+  border: 1px solid var(--cp-border) !important;
+  border-radius: 20px !important;
+  padding: 10px 8px !important;
+  box-shadow: var(--cp-shadow) !important;
+}
+
+html[class*="page--manage"] .section.side .menu,
+html[class*="page--domain"] .section.side .menu {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+html[class*="page--manage"] .section.side .menu__item,
+html[class*="page--domain"] .section.side .menu__item {
+  margin: 2px 0 !important;
+  padding: 0 !important;
+}
+
+/* 侧栏分组折叠标题 */
+html[class*="page--manage"] .section.side .menu__link.expandable,
+html[class*="page--domain"] .section.side .menu__link.expandable {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px !important;
+  margin: 4px 2px 2px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  color: var(--cp-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[class*="page--manage"] .section.side .menu__link.expandable:hover,
+html[class*="page--domain"] .section.side .menu__link.expandable:hover {
+  background: var(--cp-chip-bg) !important;
+  color: var(--cp-text) !important;
+}
+
+/* 侧栏子菜单项 */
+html[class*="page--manage"] .section.side ol.menu ol.menu,
+html[class*="page--domain"] .section.side ol.menu ol.menu {
+  padding: 2px 0 6px 8px !important;
+}
+
+html[class*="page--manage"] .section.side .menu__link:not(.expandable),
+html[class*="page--domain"] .section.side .menu__link:not(.expandable) {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px !important;
+  margin: 2px 2px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--cp-text-2) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html[class*="page--manage"] .section.side .menu__link:not(.expandable):hover,
+html[class*="page--domain"] .section.side .menu__link:not(.expandable):hover {
+  background: var(--cp-chip-bg) !important;
+  color: var(--cp-text) !important;
+}
+
+html[class*="page--manage"] .section.side .menu__item--active > .menu__link,
+html[class*="page--manage"] .section.side .menu__link.active,
+html[class*="page--domain"] .section.side .menu__item--active > .menu__link,
+html[class*="page--domain"] .section.side .menu__link.active {
+  background: var(--cp-blue-soft) !important;
+  color: var(--cp-blue-link) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+html[class*="page--manage"] .section.side .menu__link .icon,
+html[class*="page--domain"] .section.side .menu__link .icon {
+  opacity: 0.78;
+  font-size: 14px;
+}
+
+/* —— 3. 后台表单、输入框、复选框行与按钮 —— */
+html[class*="page--manage"] .section__body form,
+html[class*="page--domain"] .section__body form {
+  margin-bottom: 18px;
+}
+
+html[class*="page--manage"] .section__body > form > label,
+html[class*="page--domain"] .section__body > form > label {
+  display: block;
+  margin: 0 0 14px !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cp-text);
+}
+
+/* 复选框行 → macOS 设置开关条质感 */
+html[class*="page--manage"] .section__body > form > label:has(> input[type="checkbox"]),
+html[class*="page--domain"] .section__body > form > label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--cp-card-soft);
+  border: 1px solid var(--cp-border);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+html[class*="page--manage"] .section__body > form > label:has(> input[type="checkbox"]):hover,
+html[class*="page--domain"] .section__body > form > label:has(> input[type="checkbox"]):hover {
+  border-color: rgba(0, 113, 227, 0.30);
+}
+
+html[class*="page--manage"] input[type="checkbox"],
+html[class*="page--domain"] input[type="checkbox"] {
+  accent-color: var(--cp-blue);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* 文本 / 数字 / 密码输入框与下拉框 */
+html[class*="page--manage"] .section__body input[type="text"],
+html[class*="page--manage"] .section__body input[type="password"],
+html[class*="page--manage"] .section__body input[type="number"],
+html[class*="page--manage"] .section__body input[type="email"],
+html[class*="page--manage"] .section__body input[type="url"],
+html[class*="page--manage"] .section__body select,
+html[class*="page--manage"] .section__body textarea,
+html[class*="page--domain"] .section__body input[type="text"],
+html[class*="page--domain"] .section__body input[type="password"],
+html[class*="page--domain"] .section__body input[type="number"],
+html[class*="page--domain"] .section__body input[type="email"],
+html[class*="page--domain"] .section__body input[type="url"],
+html[class*="page--domain"] .section__body select,
+html[class*="page--domain"] .section__body textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 9px 13px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--cp-border) !important;
+  background: var(--cp-input-bg) !important;
+  color: var(--cp-text) !important;
+  font-family: var(--cp-font) !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html[class*="page--manage"] .section__body input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+html[class*="page--manage"] .section__body select:focus,
+html[class*="page--manage"] .section__body textarea:focus,
+html[class*="page--domain"] .section__body input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+html[class*="page--domain"] .section__body select:focus,
+html[class*="page--domain"] .section__body textarea:focus {
+  background: var(--cp-card) !important;
+  border-color: var(--cp-blue) !important;
+  box-shadow: var(--cp-focus-ring) !important;
+  outline: none !important;
+}
+
+html[class*="page--manage"] .section__body textarea,
+html[class*="page--domain"] .section__body textarea {
+  min-height: 96px;
+  font-family: var(--cp-mono) !important;
+  font-size: 13px !important;
+}
+
+html[class*="page--manage"] .help-text,
+html[class*="page--domain"] .help-text {
+  color: var(--cp-muted) !important;
+  font-size: 12.5px !important;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+
+/* 后台按钮层级 */
+html[class*="page--manage"] .button,
+html[class*="page--domain"] .button {
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  height: auto !important;
+  cursor: pointer;
+}
+
+html[class*="page--manage"] .button:not(.primary):not(.button--primary),
+html[class*="page--domain"] .button:not(.primary):not(.button--primary) {
+  background: var(--cp-card-soft) !important;
+  border: 1px solid var(--cp-border) !important;
+  color: var(--cp-text) !important;
+}
+
+html[class*="page--manage"] .button:not(.primary):not(.button--primary):hover,
+html[class*="page--domain"] .button:not(.primary):not(.button--primary):hover {
+  background: var(--cp-chip-bg) !important;
+  border-color: rgba(0, 113, 227, 0.30) !important;
+  color: var(--cp-blue-link) !important;
+}
+
+html[class*="page--manage"] .button.primary,
+html[class*="page--manage"] .button.button--primary,
+html[class*="page--domain"] .button.primary,
+html[class*="page--domain"] .button.button--primary {
+  background: var(--cp-blue) !important;
+  border: 1px solid var(--cp-blue) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(0, 113, 227, 0.24) !important;
+}
+
+html[class*="page--manage"] .button.primary:hover,
+html[class*="page--manage"] .button.button--primary:hover,
+html[class*="page--domain"] .button.primary:hover,
+html[class*="page--domain"] .button.button--primary:hover {
+  background: var(--cp-blue-hover) !important;
+  border-color: var(--cp-blue-hover) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.30) !important;
+}
+
+/* —— 4. 概况卡片、二级标题、行内代码与表格 —— */
+html[class*="page--manage"] .section__body h2,
+html[class*="page--domain"] .section__body h2 {
+  margin: 24px 0 12px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid var(--cp-row-border) !important;
+  border-bottom: 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  color: var(--cp-text) !important;
+}
+
+/* 概况列表 & Dashboard 键值表 → 结构化设置信息卡片 */
+html[class*="page--manage"] .section__body > ul,
+html[class*="page--domain"] .section__body > ul {
+  list-style: none !important;
+  margin: 0 0 18px !important;
+  padding: 6px 16px !important;
+  border-radius: 14px;
+  background: var(--cp-card-soft);
+  border: 1px solid var(--cp-border);
+}
+
+html[class*="page--manage"] .section__body > ul > li,
+html[class*="page--domain"] .section__body > ul > li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--cp-row-border);
+  font-size: 13.5px;
+  color: var(--cp-text-2);
+}
+
+html[class*="page--manage"] .section__body > ul > li:last-child,
+html[class*="page--domain"] .section__body > ul > li:last-child {
+  border-bottom: 0;
+}
+
+html[class*="page--manage"] dl.large.horizontal,
+html[class*="page--domain"] dl.large.horizontal {
+  margin: 0 !important;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: var(--cp-card-soft);
+  border: 1px solid var(--cp-border);
+}
+
+html[class*="page--manage"] dl.large.horizontal dt,
+html[class*="page--domain"] dl.large.horizontal dt {
+  color: var(--cp-muted) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+html[class*="page--manage"] dl.large.horizontal dd,
+html[class*="page--domain"] dl.large.horizontal dd {
+  color: var(--cp-text) !important;
+  font-weight: 500;
+}
+
+html[class*="page--manage"] .section__body code,
+html[class*="page--domain"] .section__body code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--cp-chip-bg);
+  color: var(--cp-text);
+  font-family: var(--cp-mono);
+  font-size: 12.5px;
+}
+
+/* 后台表格 */
+html[class*="page--manage"] .data-table,
+html[class*="page--domain"] .data-table {
+  width: 100%;
+  border-radius: 14px !important;
+  overflow: hidden;
+  border: 1px solid var(--cp-border) !important;
+  margin-top: 8px !important;
+}
+
+html[class*="page--manage"] .data-table th,
+html[class*="page--domain"] .data-table th {
+  background: var(--cp-card-soft) !important;
+  color: var(--cp-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 11px 14px !important;
+}
+
+html[class*="page--manage"] .data-table td,
+html[class*="page--domain"] .data-table td {
+  padding: 12px 14px !important;
+  font-size: 13.5px;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  html[class*="page--manage"] .section__header,
+  html[class*="page--domain"] .section__header {
+    padding: 15px 16px 12px !important;
+  }
+
+  html[class*="page--manage"] .section__body,
+  html[class*="page--domain"] .section__body {
+    padding: 16px !important;
+  }
+}
+
+/* ===== login_apple.css ===== */
+/* ============================================================
+   FishOJ · Apple 官网风格登录 / 注册 / 找回密码页 & 登录弹窗 (login_apple.css)
+   作用范围：
+     1. 独立认证页 html.page--user_login / .page--user_register / .page--user_register_with_code
+        / .page--user_lostpass / .page--user_lostpass_with_code
+     2. 站内登录弹窗 .dialog--signin.apple-signin-dialog
+   设计语言：Apple ID (account.apple.com) 极简光感卡片 + 浮动标签 + 系统蓝 #0071e3
+   ============================================================ */
+
+.apple-auth,
+.apple-signin-dialog {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --apple-bg: #f5f5f7;
+  --apple-card: #ffffff;
+  --apple-text: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-subtle: #86868b;
+  --apple-border: #d2d2d7;
+  --apple-border-hover: #86868b;
+  --apple-divider: rgba(0, 0, 0, 0.08);
+  --apple-card-border: rgba(0, 0, 0, 0.06);
+  --apple-card-shadow: 0 20px 56px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.03);
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-link: #0066cc;
+  --apple-focus-ring: 0 0 0 4px rgba(0, 113, 227, 0.16);
+  --apple-secondary-bg: #f5f5f7;
+  --apple-secondary-hover: #ebebf0;
+  font-family: var(--apple-font);
+}
+
+.theme--dark .apple-auth,
+.theme--dark .apple-signin-dialog,
+[data-mantine-color-scheme="dark"] .apple-auth,
+[data-mantine-color-scheme="dark"] .apple-signin-dialog {
+  --apple-bg: #000000;
+  --apple-card: #1c1c1e;
+  --apple-text: #f5f5f7;
+  --apple-muted: #a1a1a6;
+  --apple-subtle: #86868b;
+  --apple-border: #3a3a3c;
+  --apple-border-hover: #636366;
+  --apple-divider: rgba(255, 255, 255, 0.12);
+  --apple-card-border: rgba(255, 255, 255, 0.12);
+  --apple-card-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --apple-blue: #0a84ff;
+  --apple-blue-hover: #2492ff;
+  --apple-blue-link: #2997ff;
+  --apple-focus-ring: 0 0 0 4px rgba(10, 132, 255, 0.24);
+  --apple-secondary-bg: #2c2c2e;
+  --apple-secondary-hover: #3a3a3c;
+}
+
+/* —— 独立登录/注册/找回密码页：覆盖 Hydro layout/immersive 默认深色渐变背景 —— */
+html.page--user_login,
+html.page--user_login body,
+.page--user_login #panel,
+.page--user_login .main,
+html.page--user_register,
+html.page--user_register body,
+.page--user_register #panel,
+.page--user_register .main,
+html.page--user_register_with_code,
+html.page--user_register_with_code body,
+.page--user_register_with_code #panel,
+.page--user_register_with_code .main,
+html.page--user_lostpass,
+html.page--user_lostpass body,
+.page--user_lostpass #panel,
+.page--user_lostpass .main,
+html.page--user_lostpass_with_code,
+html.page--user_lostpass_with_code body,
+.page--user_lostpass_with_code #panel,
+.page--user_lostpass_with_code .main,
+html.page--user_sudo,
+html.page--user_sudo body,
+.page--user_sudo #panel,
+.page--user_sudo .main {
+  background: #f5f5f7 !important;
+  background-image: none !important;
+}
+
+.theme--dark.page--user_login,
+.theme--dark.page--user_login body,
+.theme--dark.page--user_login #panel,
+.theme--dark.page--user_login .main,
+.theme--dark.page--user_register,
+.theme--dark.page--user_register body,
+.theme--dark.page--user_register #panel,
+.theme--dark.page--user_register .main,
+.theme--dark.page--user_register_with_code,
+.theme--dark.page--user_register_with_code body,
+.theme--dark.page--user_register_with_code #panel,
+.theme--dark.page--user_register_with_code .main,
+.theme--dark.page--user_lostpass,
+.theme--dark.page--user_lostpass body,
+.theme--dark.page--user_lostpass #panel,
+.theme--dark.page--user_lostpass .main,
+.theme--dark.page--user_lostpass_with_code,
+.theme--dark.page--user_lostpass_with_code body,
+.theme--dark.page--user_lostpass_with_code #panel,
+.theme--dark.page--user_lostpass_with_code .main,
+.theme--dark.page--user_sudo,
+.theme--dark.page--user_sudo body,
+.theme--dark.page--user_sudo #panel,
+.theme--dark.page--user_sudo .main,
+[data-mantine-color-scheme="dark"].page--user_login,
+[data-mantine-color-scheme="dark"].page--user_login body,
+[data-mantine-color-scheme="dark"].page--user_login #panel,
+[data-mantine-color-scheme="dark"].page--user_login .main,
+[data-mantine-color-scheme="dark"].page--user_register,
+[data-mantine-color-scheme="dark"].page--user_register body,
+[data-mantine-color-scheme="dark"].page--user_register #panel,
+[data-mantine-color-scheme="dark"].page--user_register .main,
+[data-mantine-color-scheme="dark"].page--user_register_with_code,
+[data-mantine-color-scheme="dark"].page--user_register_with_code body,
+[data-mantine-color-scheme="dark"].page--user_register_with_code #panel,
+[data-mantine-color-scheme="dark"].page--user_register_with_code .main,
+[data-mantine-color-scheme="dark"].page--user_lostpass,
+[data-mantine-color-scheme="dark"].page--user_lostpass body,
+[data-mantine-color-scheme="dark"].page--user_lostpass #panel,
+[data-mantine-color-scheme="dark"].page--user_lostpass .main,
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code,
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code body,
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code #panel,
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .main,
+[data-mantine-color-scheme="dark"].page--user_sudo,
+[data-mantine-color-scheme="dark"].page--user_sudo body,
+[data-mantine-color-scheme="dark"].page--user_sudo #panel,
+[data-mantine-color-scheme="dark"].page--user_sudo .main {
+  background: #000000 !important;
+  background-image: none !important;
+}
+
+.page--user_login .main,
+.page--user_register .main,
+.page--user_register_with_code .main,
+.page--user_lostpass .main,
+.page--user_lostpass_with_code .main,
+.page--user_sudo .main {
+  min-height: calc(100vh - 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 16px 40px !important;
+}
+
+.page--user_login .footer,
+.page--user_register .footer,
+.page--user_register_with_code .footer,
+.page--user_lostpass .footer,
+.page--user_lostpass_with_code .footer,
+.page--user_sudo .footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #6e6e73 !important;
+}
+
+.theme--dark.page--user_login .footer,
+.theme--dark.page--user_register .footer,
+.theme--dark.page--user_register_with_code .footer,
+.theme--dark.page--user_lostpass .footer,
+.theme--dark.page--user_lostpass_with_code .footer,
+.theme--dark.page--user_sudo .footer,
+[data-mantine-color-scheme="dark"].page--user_login .footer,
+[data-mantine-color-scheme="dark"].page--user_register .footer,
+[data-mantine-color-scheme="dark"].page--user_register_with_code .footer,
+[data-mantine-color-scheme="dark"].page--user_lostpass .footer,
+[data-mantine-color-scheme="dark"].page--user_lostpass_with_code .footer,
+[data-mantine-color-scheme="dark"].page--user_sudo .footer {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+  color: #a1a1a6 !important;
+}
+
+/* —— 居中容器与卡片 —— */
+.apple-auth {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.apple-auth__card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 40px 36px;
+  background: var(--apple-card);
+  color: var(--apple-text);
+  border: 1px solid var(--apple-card-border);
+  border-radius: 24px;
+  box-shadow: var(--apple-card-shadow);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.apple-auth__card--modal {
+  max-width: 420px;
+  padding: 40px 36px 32px;
+}
+
+/* —— 头部品牌与标题 —— */
+.apple-auth__header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.apple-auth__header--compact {
+  margin-bottom: 24px;
+}
+
+.apple-auth__emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--apple-text);
+  margin-bottom: 14px;
+}
+
+.apple-auth__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--apple-font) !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.022em !important;
+  color: var(--apple-text) !important;
+}
+
+.apple-auth__card--modal .apple-auth__title {
+  font-size: 25px !important;
+}
+
+.apple-auth__subtitle {
+  margin: 8px 0 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--apple-muted) !important;
+  letter-spacing: -0.005em;
+}
+
+/* —— Apple 浮动标签输入框 —— */
+.apple-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apple-auth__field {
+  position: relative;
+  width: 100%;
+}
+
+.apple-auth__input {
+  width: 100% !important;
+  height: 54px !important;
+  margin: 0 !important;
+  padding: 20px 16px 6px !important;
+  box-sizing: border-box !important;
+  background: var(--apple-card) !important;
+  color: var(--apple-text) !important;
+  font-family: var(--apple-font) !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  border: 1px solid var(--apple-border) !important;
+  border-radius: 12px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.apple-auth__field--password .apple-auth__input {
+  padding-right: 46px !important;
+}
+
+.apple-auth__input:hover {
+  border-color: var(--apple-border-hover) !important;
+}
+
+.apple-auth__input:disabled,
+.apple-auth__input[readonly] {
+  background: var(--apple-secondary-bg) !important;
+  color: var(--apple-muted) !important;
+  border-color: var(--apple-card-border) !important;
+  cursor: default;
+}
+
+.apple-auth__captcha {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* 覆盖 pages_gilded.css 的全局金边 focus */
+.apple-auth .apple-auth__input:focus,
+.apple-signin-dialog .apple-auth__input:focus {
+  border-color: var(--apple-blue) !important;
+  box-shadow: var(--apple-focus-ring) !important;
+}
+
+.apple-auth__label {
+  position: absolute !important;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: var(--apple-subtle) !important;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.16s ease;
+}
+
+.apple-auth__input:focus ~ .apple-auth__label,
+.apple-auth__input:not(:placeholder-shown) ~ .apple-auth__label,
+.apple-auth__input:-webkit-autofill ~ .apple-auth__label,
+.apple-auth__field.is-filled .apple-auth__label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 11.5px !important;
+  color: var(--apple-muted) !important;
+}
+
+.apple-auth__input:focus ~ .apple-auth__label {
+  color: var(--apple-blue) !important;
+}
+
+/* —— 密码显隐切换按钮 —— */
+.apple-auth__pw-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--apple-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.apple-auth__pw-toggle:hover {
+  color: var(--apple-text);
+  background: var(--apple-secondary-bg);
+}
+
+.apple-auth__pw-toggle .apple-auth__eye--hide {
+  display: none;
+}
+
+.apple-auth__pw-toggle[data-visible="true"] .apple-auth__eye--show {
+  display: none;
+}
+
+.apple-auth__pw-toggle[data-visible="true"] .apple-auth__eye--hide {
+  display: block;
+}
+
+/* —— 保持登录状态勾选框 —— */
+.apple-auth__options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.apple-auth__remember {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 0 !important;
+  padding: 4px 2px;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--apple-text) !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.apple-auth__checkbox {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+.apple-auth__checkbox-ui {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid var(--apple-border);
+  background: var(--apple-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple-auth__checkbox:focus-visible + .apple-auth__checkbox-ui {
+  border-color: var(--apple-blue);
+  box-shadow: var(--apple-focus-ring);
+}
+
+.apple-auth__checkbox:checked + .apple-auth__checkbox-ui {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+}
+
+.apple-auth__checkbox:checked + .apple-auth__checkbox-ui::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* —— 主按钮 —— */
+.apple-auth__submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--apple-blue);
+  color: #ffffff;
+  font-family: var(--apple-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease;
+}
+
+.apple-auth__submit:hover {
+  background: var(--apple-blue-hover);
+}
+
+.apple-auth__submit:active {
+  transform: scale(0.99);
+}
+
+.apple-auth__submit:focus-visible {
+  outline: none;
+  box-shadow: var(--apple-focus-ring);
+}
+
+.apple-auth__submit--link {
+  text-decoration: none !important;
+  color: #ffffff !important;
+  box-sizing: border-box;
+}
+
+.apple-auth__submit--link:hover {
+  color: #ffffff !important;
+}
+
+/* —— 提示信息卡（如未开启 SMTP 时的找回密码说明） —— */
+.apple-auth__info-box {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--apple-secondary-bg);
+  border: 1px solid var(--apple-card-border);
+  text-align: center;
+}
+
+.apple-auth__info-title {
+  margin: 0 0 6px !important;
+  font-size: 14.5px !important;
+  font-weight: 600;
+  color: var(--apple-text) !important;
+}
+
+.apple-auth__info-desc {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.55;
+  color: var(--apple-muted) !important;
+}
+
+/* —— 安全确认页 (user_sudo) 专属微调 —— */
+.apple-auth__emblem--security {
+  color: var(--apple-blue);
+}
+
+input.apple-auth__submit--input {
+  width: 100% !important;
+  height: 48px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--apple-blue) !important;
+  color: #ffffff !important;
+  font-family: var(--apple-font) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 48px !important;
+  text-align: center;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input.apple-auth__submit--input:hover {
+  background: var(--apple-blue-hover) !important;
+  color: #ffffff !important;
+}
+
+input.apple-auth__submit--input:focus {
+  border: 0 !important;
+  box-shadow: var(--apple-focus-ring) !important;
+}
+
+.apple-sudo__block,
+.apple-sudo__confirm {
+  width: 100%;
+}
+
+.apple-sudo__tip {
+  margin: 22px 0 0 !important;
+  text-align: left;
+  padding: 14px 16px;
+}
+
+.apple-sudo__methods {
+  margin-top: 16px;
+}
+
+.apple-sudo__switch-list {
+  list-style: none !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apple-sudo__switch-list > li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* —— OAuth 第三方登录 —— */
+.apple-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 2px;
+  color: var(--apple-subtle);
+  font-size: 12px;
+}
+
+.apple-auth__divider::before,
+.apple-auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--apple-divider);
+}
+
+.apple-auth__oauth-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apple-auth__oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--apple-secondary-bg);
+  border: 1px solid var(--apple-card-border);
+  color: var(--apple-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease;
+}
+
+.apple-auth__oauth-btn:hover {
+  background: var(--apple-secondary-hover);
+  color: var(--apple-text) !important;
+}
+
+/* —— 底部文字链接 —— */
+.apple-auth__links {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--apple-divider);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--apple-muted);
+}
+
+.apple-auth__signup-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.apple-auth .apple-auth__link,
+.apple-signin-dialog .apple-auth__link {
+  color: var(--apple-blue-link) !important;
+  text-decoration: none !important;
+  font-weight: 400;
+}
+
+.apple-auth .apple-auth__link:hover,
+.apple-signin-dialog .apple-auth__link:hover {
+  color: var(--apple-blue-hover) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* —— 站内登录弹窗覆盖 Hydro 默认 .dialog--signin —— */
+.dialog--signin.apple-signin-dialog {
+  background: rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  padding: 16px !important;
+}
+
+.dialog--signin.apple-signin-dialog .dialog__content.apple-signin-dialog__content {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  justify-content: center;
+}
+
+.apple-signin-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--apple-secondary-bg);
+  color: var(--apple-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-signin-dialog__close:hover {
+  background: var(--apple-secondary-hover);
+  color: var(--apple-text);
+}
+
+/* —— 移动端适配 —— */
+@media (max-width: 640px) {
+  .page--user_login .main,
+  .page--user_register .main,
+  .page--user_register_with_code .main,
+  .page--user_lostpass .main,
+  .page--user_lostpass_with_code .main,
+  .page--user_sudo .main {
+    padding: 16px 12px 28px !important;
+  }
+
+  .apple-auth__card,
+  .apple-auth__card--modal {
+    padding: 34px 22px 28px;
+    border-radius: 20px;
+  }
+
+  .apple-auth__title {
+    font-size: 24px !important;
+  }
+}
+
+/* ===== problem_apple.css ===== */
+/* ============================================================
+   FishOJ · Apple Studio 风格题库列表页 (problem_apple.css)
+   作用范围：html.page--problem_main / html.page--problem_category
+   设计语言：纯净留白大圆角卡片 + 一体化搜索条 + 题号等宽微标
+             + 难度分色胶囊 + 胶囊分页 + 极简分类筛选侧栏
+   兼顾亮色（默认）与暗色模式（.theme--dark），零侵入原生功能。
+   ============================================================ */
+
+.page--problem_main,
+.page--problem_category {
+  --pl-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --pl-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --pl-bg: #f5f5f7;
+  --pl-card: #ffffff;
+  --pl-card-soft: #f8fafc;
+  --pl-input-bg: #f3f4f7;
+  --pl-text: #0f172a;
+  --pl-text-2: #475569;
+  --pl-muted: #64748b;
+  --pl-border: rgba(15, 23, 42, 0.08);
+  --pl-row-border: rgba(15, 23, 42, 0.055);
+  --pl-shadow: 0 12px 34px -20px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --pl-blue: #0071e3;
+  --pl-blue-hover: #0077ed;
+  --pl-blue-link: #0066cc;
+  --pl-blue-soft: rgba(0, 113, 227, 0.08);
+  --pl-row-hover: rgba(0, 113, 227, 0.042);
+  --pl-pid-bg: rgba(15, 23, 42, 0.055);
+  --pl-pid-text: #334155;
+  --pl-chip-bg: #f2f4f8;
+  --pl-chip-border: rgba(15, 23, 42, 0.06);
+  --pl-chip-text: #334155;
+}
+
+.theme--dark.page--problem_main,
+.theme--dark.page--problem_category,
+[data-mantine-color-scheme="dark"].page--problem_main,
+[data-mantine-color-scheme="dark"].page--problem_category {
+  --pl-bg: #0b0f19;
+  --pl-card: #121826;
+  --pl-card-soft: #171f31;
+  --pl-input-bg: #1a2336;
+  --pl-text: #f1f5f9;
+  --pl-text-2: #cbd5e1;
+  --pl-muted: #94a3b8;
+  --pl-border: rgba(255, 255, 255, 0.09);
+  --pl-row-border: rgba(255, 255, 255, 0.06);
+  --pl-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.72);
+  --pl-blue: #0a84ff;
+  --pl-blue-hover: #2492ff;
+  --pl-blue-link: #60a5fa;
+  --pl-blue-soft: rgba(10, 132, 255, 0.16);
+  --pl-row-hover: rgba(59, 130, 246, 0.09);
+  --pl-pid-bg: rgba(255, 255, 255, 0.08);
+  --pl-pid-text: #cbd5e1;
+  --pl-chip-bg: rgba(255, 255, 255, 0.06);
+  --pl-chip-border: rgba(255, 255, 255, 0.09);
+  --pl-chip-text: #cbd5e1;
+}
+
+/* —— 页面底色与主容器留白 —— */
+html.page--problem_main,
+html.page--problem_main body,
+html.page--problem_category,
+html.page--problem_category body {
+  background: var(--pl-bg) !important;
+  font-family: var(--pl-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page--problem_main .main,
+.page--problem_category .main {
+  padding-top: 70px !important;
+  padding-bottom: 40px !important;
+}
+
+/* —— 主卡片与右侧栏卡片 —— */
+.page--problem_main .section,
+.page--problem_category .section {
+  background: var(--pl-card) !important;
+  border: 1px solid var(--pl-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--pl-shadow) !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page--problem_main .section:hover,
+.page--problem_category .section:hover {
+  border-color: var(--pl-border) !important;
+  box-shadow: var(--pl-shadow) !important;
+}
+
+/* —— 一体化现代搜索栏 —— */
+.page--problem_main #searchForm,
+.page--problem_category #searchForm {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  background: var(--pl-card) !important;
+}
+
+.page--problem_main #searchForm .search,
+.page--problem_category #searchForm .search {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  position: relative;
+}
+
+.page--problem_main #searchForm .search input[name="q"],
+.page--problem_category #searchForm .search input[name="q"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 40px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  background: var(--pl-input-bg) !important;
+  color: var(--pl-text) !important;
+  font-family: var(--pl-font) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm .search input[name="q"]::placeholder,
+.page--problem_category #searchForm .search input[name="q"]::placeholder {
+  color: var(--pl-muted) !important;
+}
+
+.page--problem_main #searchForm .search input[name="q"]:focus,
+.page--problem_category #searchForm .search input[name="q"]:focus {
+  background: var(--pl-card) !important;
+  border-color: var(--pl-blue) !important;
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.15) !important;
+  outline: none !important;
+}
+
+.page--problem_main #searchForm .search > div,
+.page--problem_main #searchForm [data-fragment-id="problem_stat"],
+.page--problem_category #searchForm .search > div,
+.page--problem_category #searchForm [data-fragment-id="problem_stat"] {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.page--problem_main #searchForm [data-fragment-id="problem_stat"] p,
+.page--problem_category #searchForm [data-fragment-id="problem_stat"] p {
+  margin: 0 !important;
+  padding: 5px 11px !important;
+  border-radius: 999px;
+  background: var(--pl-chip-bg);
+  color: var(--pl-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  position: static !important;
+  line-height: 1.3 !important;
+}
+
+.page--problem_main #searchForm select.search-sort,
+.page--problem_category #searchForm select.search-sort {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 28px 0 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--pl-border) !important;
+  background-color: var(--pl-card) !important;
+  color: var(--pl-text-2) !important;
+  font-family: var(--pl-font) !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  cursor: pointer;
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm select.search-sort:focus,
+.page--problem_category #searchForm select.search-sort:focus {
+  border-color: var(--pl-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14) !important;
+  outline: none !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"],
+.page--problem_category #searchForm .search button[type="submit"] {
+  flex: 0 0 auto;
+  position: static !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--pl-blue) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.1s ease, box-shadow 0.18s ease !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"]:hover,
+.page--problem_category #searchForm .search button[type="submit"]:hover {
+  background: var(--pl-blue-hover) !important;
+  box-shadow: 0 6px 14px rgba(0, 113, 227, 0.28) !important;
+}
+
+.page--problem_main #searchForm .search button[type="submit"]:active,
+.page--problem_category #searchForm .search button[type="submit"]:active {
+  transform: scale(0.96);
+}
+
+/* —— 题目列表表格 —— */
+.page--problem_main [data-fragment-id="problem_list"] .data-table,
+.page--problem_category [data-fragment-id="problem_list"] .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table thead th,
+.page--problem_category [data-fragment-id="problem_list"] .data-table thead th {
+  background: var(--pl-card-soft) !important;
+  color: var(--pl-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 11px 16px !important;
+  border-top: 1px solid var(--pl-row-border) !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  white-space: nowrap;
+}
+
+/* 表头「显示/隐藏标签」轻胶囊按钮 */
+.page--problem_main .toggle-tag,
+.page--problem_category .toggle-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-text-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.page--problem_main .toggle-tag:hover,
+.page--problem_category .toggle-tag:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.25) !important;
+  color: var(--pl-blue-link) !important;
+}
+
+/* 表格行：舒适行高 + 极细分割线 + Apple 冰蓝悬停（覆盖 pages_gilded 的黄条） */
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr {
+  background: transparent !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:last-child,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover {
+  background-color: var(--pl-row-hover) !important;
+  box-shadow: none !important;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody td,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody td {
+  padding: 13px 16px !important;
+  vertical-align: middle !important;
+  color: var(--pl-text-2);
+  border: 0 !important;
+}
+
+/* 题号微标 + 题目标题排版 */
+.page--problem_main td.col--problem-name > a,
+.page--problem_category td.col--problem-name > a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  color: var(--pl-text) !important;
+  font-size: 14.5px !important;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.page--problem_main td.col--problem-name > a:hover,
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a,
+.page--problem_category td.col--problem-name > a:hover,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a {
+  color: var(--pl-blue-link) !important;
+}
+
+.page--problem_main td.col--problem-name > a > b,
+.page--problem_category td.col--problem-name > a > b {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-right: 4px;
+  border-radius: 6px;
+  background: var(--pl-pid-bg);
+  color: var(--pl-pid-text);
+  font-family: var(--pl-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page--problem_main [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a > b,
+.page--problem_category [data-fragment-id="problem_list"] .data-table tbody tr:hover td.col--problem-name > a > b {
+  background: var(--pl-blue-soft);
+  color: var(--pl-blue-link);
+}
+
+/* 行内题目标签 */
+.page--problem_main .problem__tags,
+.page--problem_category .problem__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 0 8px !important;
+  padding: 0 !important;
+  vertical-align: middle;
+}
+
+.page--problem_main .problem__tag,
+.page--problem_category .problem__tag {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.page--problem_main .problem__tag-link,
+.page--problem_category .problem__tag-link {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.page--problem_main .problem__tag-link:hover,
+.page--problem_category .problem__tag-link:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.25) !important;
+  color: var(--pl-blue-link) !important;
+}
+
+/* AC / Tried 等宽对齐 */
+.page--problem_main td.col--ac-tried,
+.page--problem_category td.col--ac-tried {
+  font-family: var(--pl-mono);
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--pl-muted) !important;
+  white-space: nowrap;
+}
+
+/* 难度列：分档精致胶囊（由 problem_apple.ts 无侵入标注） */
+.page--problem_main td.col--difficulty,
+.page--problem_category td.col--difficulty {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apple-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-family: var(--pl-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.apple-diff-badge--easy {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.apple-diff-badge--medium {
+  background: rgba(0, 113, 227, 0.11);
+  color: #0066cc;
+}
+
+.apple-diff-badge--hard {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+
+.apple-diff-badge--expert {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.apple-diff-badge--none {
+  background: var(--pl-chip-bg);
+  color: var(--pl-muted);
+  font-weight: 500;
+}
+
+.theme--dark .apple-diff-badge--easy,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--easy {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.theme--dark .apple-diff-badge--medium,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--medium {
+  background: rgba(56, 152, 255, 0.2);
+  color: #60a5fa;
+}
+
+.theme--dark .apple-diff-badge--hard,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--hard {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.theme--dark .apple-diff-badge--expert,
+[data-mantine-color-scheme="dark"] .apple-diff-badge--expert {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+/* —— 胶囊分页栏 —— */
+.page--problem_main ul.pager,
+.page--problem_category ul.pager {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  list-style: none;
+  background: var(--pl-card) !important;
+}
+
+.page--problem_main ul.pager.pager-bottom,
+.page--problem_category ul.pager.pager-bottom {
+  border-top: 1px solid var(--pl-row-border) !important;
+}
+
+.page--problem_main ul.pager > li,
+.page--problem_category ul.pager > li {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex;
+}
+
+.page--problem_main ul.pager .pager__item,
+.page--problem_category ul.pager .pager__item {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--pl-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.page--problem_main ul.pager a.pager__item:hover,
+.page--problem_category ul.pager a.pager__item:hover {
+  background: var(--pl-chip-bg) !important;
+  color: var(--pl-text) !important;
+}
+
+.page--problem_main ul.pager .pager__item.current,
+.page--problem_category ul.pager .pager__item.current {
+  background: var(--pl-blue) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
+}
+
+/* —— 右侧分类筛选面板 —— */
+.page--problem_main .section.side .section__header,
+.page--problem_category .section.side .section__header {
+  padding: 18px 20px 12px !important;
+  border-bottom: 1px solid var(--pl-row-border) !important;
+}
+
+.page--problem_main .section.side .section__header > .section__title,
+.page--problem_category .section.side .section__header > .section__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  color: var(--pl-text) !important;
+}
+
+.page--problem_main .section.side .section__body,
+.page--problem_category .section.side .section__body {
+  padding: 14px 18px 20px !important;
+}
+
+.page--problem_main .section.side ul.group-list,
+.page--problem_category .section.side ul.group-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page--problem_main .section.side .group-list__item,
+.page--problem_category .section.side .group-list__item {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid var(--pl-row-border);
+}
+
+.page--problem_main .section.side .group-list__item:last-child,
+.page--problem_category .section.side .group-list__item:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: 0;
+}
+
+/* 清除分类小标题下方杂乱的粗黄底线 */
+.page--problem_main .section.side .group-list__item > h2.section__title,
+.page--problem_category .section.side .group-list__item > h2.section__title {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title::before,
+.page--problem_category .section.side .group-list__item > h2.section__title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pl-blue);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title > a,
+.page--problem_category .section.side .group-list__item > h2.section__title > a {
+  color: var(--pl-text) !important;
+  text-decoration: none !important;
+}
+
+.page--problem_main .section.side .group-list__item > h2.section__title > a:hover,
+.page--problem_category .section.side .group-list__item > h2.section__title > a:hover {
+  color: var(--pl-blue-link) !important;
+}
+
+/* 右侧分类标签胶囊 */
+.page--problem_main .section.side ol.chip-list,
+.page--problem_category .section.side ol.chip-list {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.page--problem_main .section.side .chip-list__item,
+.page--problem_category .section.side .chip-list__item {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex;
+}
+
+.page--problem_main .section.side .chip-list__item > a.typo-a,
+.page--problem_category .section.side .chip-list__item > a.typo-a {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: var(--pl-chip-bg) !important;
+  border: 1px solid var(--pl-chip-border) !important;
+  color: var(--pl-chip-text) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+
+.page--problem_main .section.side .chip-list__item > a.typo-a:hover,
+.page--problem_category .section.side .chip-list__item > a.typo-a:hover {
+  background: var(--pl-blue-soft) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  color: var(--pl-blue-link) !important;
+  transform: translateY(-1px);
+}
+
+/* —— 移动端与窄屏适配 —— */
+@media (max-width: 600px) {
+  .page--problem_main .main,
+  .page--problem_category .main {
+    padding-top: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page--problem_main #searchForm,
+  .page--problem_category #searchForm {
+    padding: 12px 14px !important;
+  }
+
+  .page--problem_main #searchForm .search,
+  .page--problem_category #searchForm .search {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .page--problem_main #searchForm .search input[name="q"],
+  .page--problem_category #searchForm .search input[name="q"] {
+    flex: 1 1 100%;
+  }
+
+  .page--problem_main [data-fragment-id="problem_list"] .data-table tbody td,
+  .page--problem_category [data-fragment-id="problem_list"] .data-table tbody td {
+    padding: 11px 10px !important;
+  }
+}
+

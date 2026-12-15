@@ -1,19 +1,9 @@
 // FishOjTheme 全局主题：导入深海鎏金样式表。
 // 该 CSS 会被 Hydro 前端构建收集进全局 entry.js，对整站所有页面生效。
 // 首屏关键色已在 layout/html5.html 内联，这里补齐其余规则，不再用隐藏 body 防 FOUC。
-import './theme.css';
-import './nav_apple.css';
-import './tags_sidebar.css';
-import './pages_gilded.css';
-import './train_gilded.css';
-import './contest_gilded.css';
-import './homework_gilded.css';
-import './discussion_gilded.css';
-import './apple_global.css';
-import './manage_gilded.css';
-import './login_apple.css';
-import './problem_apple.css';
 // Apple 风格登录页与登录弹窗交互增强（密码显隐/自动填充浮动标签）
+// [FOUC] 12 个主题 CSS 已抽到 public/theme-fishoj.css，由 html5.html 用 <link> 渲染阻塞加载，
+// 不再随 entry.js 在运行时注入（避免「先素颜后上妆」）。改动样式请同步更新该文件。
 import { initAppleLogin } from './login_apple';
 // Apple Studio 风格题库列表增强（难度分色胶囊 + 异步翻页监听）
 import { initAppleProblemList } from './problem_apple';

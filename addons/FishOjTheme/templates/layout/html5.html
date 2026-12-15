@@ -13,7 +13,16 @@
     /* 先于任何外链 CSS 铺目标底色，首屏直接渲染不再整页隐藏 */
     html { background: #f6f8fc; }
     html.theme--dark, html[data-mantine-color-scheme="dark"] { background: #0b1220; }
+  </style>  <style>
+    /* FOUC 兜底：万一某个插件 CSS 没进静态文件（比如忘了跑 build-theme-css.sh），
+       首屏先呈现正确的主题，而不是素颜。正常路径下 entry.js 已不含任何 CSS，
+       这段 transition 不会真正播放。 */
+    #panel .section {
+      transition: transform .5s, opacity .5s;
+      transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
   </style>
+
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
   <meta http-equiv="X-UA-Compatible" content="chrome=1"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
@@ -86,6 +95,12 @@
   {% else %}
     <link rel="stylesheet" media="all" href="{{ UiContext.cdn_prefix }}theme-{{ global.Hydro.version['ui-default'] }}.css">
   {% endif %}
+  {# FishOJ 主题样式改为渲染阻塞的 link：首屏即套壳，消除「先素颜后上妆」的 FOUC #}
+  <link rel="stylesheet" media="all" href="/theme-fishoj.css?v={{ UiContext.constantVersion }}">
+  {# 其余插件的样式（IDE/AI 助教/首页/VIP/题解/脚手架等）同样前置为 link，
+     否则 entry.js 会在运行时再插 229KB 的 <style>，首页与题解页仍会「先素颜后上妆」 #}
+  <link rel="stylesheet" media="all" href="/fishoj-addons.css?v={{ UiContext.constantVersion }}">
+  <link rel="stylesheet" media="all" href="/fishoj-tutor.css?v={{ UiContext.constantVersion }}">
   {# 放在 Hydro theme.css 之后，首屏直接画出毛玻璃顶栏，避免闪烁 #}
   <style>
     html, body { background: #f6f8fc; }

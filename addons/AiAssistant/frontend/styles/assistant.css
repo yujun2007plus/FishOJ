@@ -261,8 +261,10 @@
 
   position: relative;
   width: min(420px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  height: min(720px, calc(100vh - 40px));
+  /* 面板锚在视口底部，高度必须给顶部导航 + 悬浮球留出空间；否则 768/800 高度的笔记本屏幕上
+     面板顶部会被顶出视口，关闭按钮和输入框一起看不见 */
+  max-height: calc(100vh - 150px);
+  height: min(720px, calc(100vh - 150px));
   background: var(--assistant-surface);
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(31, 35, 40, 0.12);

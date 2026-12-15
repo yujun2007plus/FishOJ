@@ -1,8 +1,5 @@
-import './styles/assistant.css';
-import './styles/assistant-code.css';
-import './styles/assistant-welcome-lang.css';
-import './styles/assistant-mobile.css';
-import './styles/assistant-ide.css';
+// [FOUC] 本插件的 CSS 已抽到 FishOjTheme/public/fishoj-addons.css，
+// 由 layout/html5.html 用 <link> 渲染阻塞加载，不再随 entry.js 运行时注入。
 
 import {
   scheduleAssistantHostSync,

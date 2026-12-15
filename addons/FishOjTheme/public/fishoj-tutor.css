@@ -1,0 +1,102 @@
+.fish-tutor {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 100008;
+  font-size: 13px;
+}
+.fish-tutor__fab {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fishoj-blue);
+  color: var(--fishoj-surface);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(24, 144, 255, 0.35);
+}
+.fish-tutor__fab[data-state="hint"] { background: var(--fishoj-gold-deep); }
+.fish-tutor__fab[data-state="ok"] { background: var(--fishoj-success); }
+.fish-tutor__panel {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: min(340px, calc(100vw - 28px));
+  background: var(--fishoj-surface);
+  border-radius: var(--fishoj-radius-lg);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+.theme--dark .fish-tutor__panel { background: #1e1e1e; color: #e8e8e8; }
+.fish-tutor__panel[hidden] { display: none !important; }
+.fish-tutor__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--fishoj-surface-2);
+  font-weight: 650;
+}
+.theme--dark .fish-tutor__head { background: #243044; }
+.fish-tutor__close { border: 0; background: transparent; cursor: pointer; font-size: 16px; color: inherit; }
+.fish-tutor__body { padding: 12px; line-height: 1.55; white-space: pre-wrap; min-height: 80px; }
+.fish-tutor__meta { padding: 0 12px 8px; color: var(--fishoj-text-muted); font-size: var(--fishoj-font-xs); }
+.fish-tutor__actions { display: flex; gap: 8px; padding: 0 12px 12px; flex-wrap: wrap; }
+.fish-tutor__btn {
+  border: 1px solid var(--fishoj-border-input);
+  background: var(--fishoj-surface);
+  border-radius: var(--fishoj-radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.theme--dark .fish-tutor__btn { background: #252526; border-color: #3c3c3c; color: inherit; }
+.fish-tutor__btn--primary {
+  background: var(--fishoj-blue);
+  border-color: var(--fishoj-blue);
+  color: var(--fishoj-surface);
+}
+.fish-tutor__ask {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+.fish-tutor__ask input {
+  flex: 1;
+  border: 1px solid var(--fishoj-border-input);
+  border-radius: var(--fishoj-radius-sm);
+  padding: 6px 8px;
+}
+.fish-tutor-offer {
+  position: fixed;
+  right: 18px;
+  bottom: 76px;
+  z-index: 100009;
+  width: min(300px, calc(100vw - 28px));
+  background: var(--fishoj-surface);
+  border-radius: 12px;
+  padding: var(--fishoj-space-3);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+.theme--dark .fish-tutor-offer { background: #1e1e1e; color: #e8e8e8; }
+.fish-tutor-offer[hidden] { display: none !important; }
+
+/** AI 助教已启用时隐藏右下角机器人，改由助教面板内灯泡按钮打开 */
+.fish-tutor--fab-hidden .fish-tutor__fab {
+  display: none !important;
+}
+.fish-tutor--fab-hidden {
+  right: auto;
+  left: 24px;
+  bottom: 24px;
+}
+.fish-tutor--fab-hidden .fish-tutor__panel {
+  left: 0;
+  right: auto;
+  bottom: 0;
+}
+.fish-tutor--fab-hidden .fish-tutor-offer {
+  left: 0;
+  right: auto;
+  bottom: 0;
+}

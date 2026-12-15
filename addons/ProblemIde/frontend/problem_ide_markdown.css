@@ -2,7 +2,8 @@
    P0016（http://39.106.166.216/ide/P0016）分栏时也用这套，不是只在「放大题面」时才生效。
    Hydro 默认 .typo 是 300 字重 / 更大行高，必须压掉。 */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap');
+/* [FOUC] 移除 Google Fonts @import：国内不可达时这段会阻塞整张样式表 ~2s+，
+   字体回退到系统 Noto Sans SC / 微软雅黑，视觉几乎无差异 */
 
 .problem-ide-left__scroll,
 .problem-ide-left__scroll.markdown-body,

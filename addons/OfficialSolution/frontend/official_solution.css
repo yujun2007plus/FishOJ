@@ -1,5 +1,6 @@
 /* 对齐 CodeFun MarkdownEdit / markdown-body 阅读排版（仅编辑题面与题解页） */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap');
+/* [FOUC] 移除 Google Fonts @import：国内不可达时这段会阻塞整张样式表 ~2s+，
+   字体回退到系统 Noto Sans SC / 微软雅黑，视觉几乎无差异 */
 
 .page--markdown_edit .fish-md-edit__nav {
   margin: 8px 0 16px;

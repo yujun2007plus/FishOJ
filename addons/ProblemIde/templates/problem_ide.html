@@ -73,8 +73,8 @@
 <script>
 {{ set(UiContext, 'problemId', pdoc.pid|default(pdoc.docId)) }}
 {{ set(UiContext, 'problemNumId', pdoc.docId) }}
-{{ set(UiContext, 'codeLang', handler.user.codeLang) }}
-{{ set(UiContext, 'codeTemplate', handler.user.codeTemplate) }}
+{% if handler.user.codeLang %}{{ set(UiContext, 'codeLang', handler.user.codeLang) }}{% endif %}
+{% if handler.user.codeTemplate %}{{ set(UiContext, 'codeTemplate', handler.user.codeTemplate) }}{% endif %}
 {{ set(UiContext, 'problemIdeLoginRequired', problemIdeLoginRequired) }}
 {{ set(UiContext, 'problemIdeCanSubmit', problemIdeCanSubmit) }}
 {{ set(UiContext, 'ideShortCooldown', ideShortCooldown|default(false)) }}

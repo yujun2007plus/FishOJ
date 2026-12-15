@@ -1095,6 +1095,17 @@ html.page--problem_ide body { overflow: hidden !important; height: 100%; margin:
 .problem-ide-select:focus { border-color: var(--fishoj-blue); box-shadow: 0 0 0 2px rgba(24,144,255,.15); }
 .problem-ide-toolbar__spacer { flex: 1; }
 
+/* AI 助教悬浮球：右下角原来是 .omnibar-toggle（Ctrl+K 命令面板按钮）和
+   #problemIdeExpected（预期输出输入框）的位置，悬浮球压上去会把这两个控件点不到。
+   这里把悬浮球挪到左栏左下角（题面区域，纯阅读无交互），面板仍在右下角弹出。 */
+.page--problem_ide .cf-assistant-dock {
+  position: fixed !important;
+  left: 16px;
+  right: auto !important;
+  bottom: 16px !important;
+  z-index: 12050;
+}
+
 /* — 工具栏计时器 — */
 .problem-ide-timer {
   position: relative;
